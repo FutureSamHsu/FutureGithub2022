@@ -1,0 +1,18 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="prjBayaCareContral_WeakControl_CathayWeakControl" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://api.future-center.com.tw/CathayWeakControl.asmx</Value>
+    </Setting>
+    <Setting Name="prjBayaCareContral_WebRtspA_IoTControl" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://api.future-center.com.tw/WEBIOT/IoTControl.asmx</Value>
+    </Setting>
+    <Setting Name="prjBayaCareContral_WebRtspB_IoTControl" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://api.future-center.com.tw/WEBIOTB/IoTControl.asmx</Value>
+    </Setting>
+    <Setting Name="prjBayaCareContral_WebRtspC_IoTControl" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://api.future-center.com.tw/WEBIOTC/IoTControl.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

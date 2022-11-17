@@ -1,0 +1,2512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="A01_SetDoorlight">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nR" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nG" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nB" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nL" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="A01_SetDoorlightResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="A01_SetDoorlightResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="A02_SetCardInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sRoomNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStartTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEndTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="A02_SetCardInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="A02_SetCardInfoResult" type="tns:DoorCardInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="DoorCardInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sRoomName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sGuestName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardData" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="B01_GetEnvironmentalData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="B01_GetEnvironmentalDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="B01_GetEnvironmentalDataResult" type="tns:ArrayOfEnvironmentalInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEnvironmentalInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="EnvironmentalInfo" nillable="true" type="tns:EnvironmentalInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EnvironmentalInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sMsg" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sDetectorType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sDetectorStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sDetectionValue" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sHighWarningValue" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sLowWarningValue" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="B02_SetEnvironmentalData">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sHighWarningValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sLowWarningValue" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="B02_SetEnvironmentalDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="B02_SetEnvironmentalDataResult" type="tns:ResultInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sMsg" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="C01_GetTemperatureData">
+        <s:complexType />
+      </s:element>
+      <s:element name="C01_GetTemperatureDataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="C01_GetTemperatureDataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="D01_GetCallLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhoneNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="D01_GetCallLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="D01_GetCallLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="D02_WebSocketResponser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIP" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="D02_WebSocketResponserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="D02_WebSocketResponserResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E01_ReadOldestEnentLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardReader" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E01_ReadOldestEnentLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E01_ReadOldestEnentLogResult" type="tns:EventLogInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="EventLogInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sIP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardIDA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardIDB" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sNodeId" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sDoorNum" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sSubCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="dLogDateTime" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="E02_DelOldestEventLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E02_DelOldestEventLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E02_DelOldestEventLogResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sMsg" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="E03_SetAttendanceMachineCardContent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sGroupCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPinNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E03_SetAttendanceMachineCardContentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E03_SetAttendanceMachineCardContentResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E04_DelAttendanceMachineCardContent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStartSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEndSerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E04_DelAttendanceMachineCardContentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E04_DelAttendanceMachineCardContentResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E05_SetAccessControlMachineCardContent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sGroupCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPinNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sZone" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E05_SetAccessControlMachineCardContentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E05_SetAccessControlMachineCardContentResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E06_DelAllAccessControlMachineCardContent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sGroupCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardNum" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPinNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E06_DelAllAccessControlMachineCardContentResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E06_DelAllAccessControlMachineCardContentResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E07_ReadUserInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sCardReader" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E07_ReadUserInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E07_ReadUserInfoResult" type="tns:UserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="UserInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="bReturnFlag" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="sUserStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sIP" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardIDA" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="sCardIDB" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="E08_SetOntimeByPc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E08_SetOntimeByPcResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E08_SetOntimeByPcResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E09_SetDoorOpen">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E09_SetDoorOpenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E09_SetDoorOpenResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E10_SetDoorClose">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E10_SetDoorCloseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E10_SetDoorCloseResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E11_Clearn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E11_ClearnResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E11_ClearnResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E12_SetOpen">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E12_SetOpenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E12_SetOpenResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E13_SetName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E13_SetNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E13_SetNameResult" type="tns:ReturnInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E14_ReadZoneInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sSerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E14_ReadZoneInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E14_ReadZoneInfoResult" type="tns:UserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E15_SetZoneInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="nPort" type="s:short" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStartTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEndTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="E15_SetZoneInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="E15_SetZoneInfoResult" type="tns:UserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F01_GetUrgCallLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sRequest" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sStartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sEndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F01_GetUrgCallLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="F01_GetUrgCallLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F02_CancelUrgCallLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sPhoneNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F02_CancelUrgCallLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="F02_CancelUrgCallLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F03_Pux_Request">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIpA" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sIpB" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F03_Pux_RequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="F03_Pux_RequestResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F04_Pux_Request">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sFile" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="F04_Pux_RequestResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="F04_Pux_RequestResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="G01_ICMP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="G01_ICMPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="G01_ICMPResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="boolean" type="s:boolean" />
+      <s:element name="DoorCardInfo" nillable="true" type="tns:DoorCardInfo" />
+      <s:element name="ArrayOfEnvironmentalInfo" nillable="true" type="tns:ArrayOfEnvironmentalInfo" />
+      <s:element name="ResultInfo" nillable="true" type="tns:ResultInfo" />
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="EventLogInfo" nillable="true" type="tns:EventLogInfo" />
+      <s:element name="ReturnInfo" nillable="true" type="tns:ReturnInfo" />
+      <s:element name="UserInfo" nillable="true" type="tns:UserInfo" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="A01_SetDoorlightSoapIn">
+    <wsdl:part name="parameters" element="tns:A01_SetDoorlight" />
+  </wsdl:message>
+  <wsdl:message name="A01_SetDoorlightSoapOut">
+    <wsdl:part name="parameters" element="tns:A01_SetDoorlightResponse" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:A02_SetCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:A02_SetCardInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataSoapIn">
+    <wsdl:part name="parameters" element="tns:B01_GetEnvironmentalData" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataSoapOut">
+    <wsdl:part name="parameters" element="tns:B01_GetEnvironmentalDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataSoapIn">
+    <wsdl:part name="parameters" element="tns:B02_SetEnvironmentalData" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataSoapOut">
+    <wsdl:part name="parameters" element="tns:B02_SetEnvironmentalDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="C01_GetTemperatureDataSoapIn">
+    <wsdl:part name="parameters" element="tns:C01_GetTemperatureData" />
+  </wsdl:message>
+  <wsdl:message name="C01_GetTemperatureDataSoapOut">
+    <wsdl:part name="parameters" element="tns:C01_GetTemperatureDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogSoapIn">
+    <wsdl:part name="parameters" element="tns:D01_GetCallLog" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogSoapOut">
+    <wsdl:part name="parameters" element="tns:D01_GetCallLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserSoapIn">
+    <wsdl:part name="parameters" element="tns:D02_WebSocketResponser" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserSoapOut">
+    <wsdl:part name="parameters" element="tns:D02_WebSocketResponserResponse" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogSoapIn">
+    <wsdl:part name="parameters" element="tns:E01_ReadOldestEnentLog" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogSoapOut">
+    <wsdl:part name="parameters" element="tns:E01_ReadOldestEnentLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogSoapIn">
+    <wsdl:part name="parameters" element="tns:E02_DelOldestEventLog" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogSoapOut">
+    <wsdl:part name="parameters" element="tns:E02_DelOldestEventLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentSoapIn">
+    <wsdl:part name="parameters" element="tns:E03_SetAttendanceMachineCardContent" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentSoapOut">
+    <wsdl:part name="parameters" element="tns:E03_SetAttendanceMachineCardContentResponse" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentSoapIn">
+    <wsdl:part name="parameters" element="tns:E04_DelAttendanceMachineCardContent" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentSoapOut">
+    <wsdl:part name="parameters" element="tns:E04_DelAttendanceMachineCardContentResponse" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentSoapIn">
+    <wsdl:part name="parameters" element="tns:E05_SetAccessControlMachineCardContent" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentSoapOut">
+    <wsdl:part name="parameters" element="tns:E05_SetAccessControlMachineCardContentResponse" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentSoapIn">
+    <wsdl:part name="parameters" element="tns:E06_DelAllAccessControlMachineCardContent" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentSoapOut">
+    <wsdl:part name="parameters" element="tns:E06_DelAllAccessControlMachineCardContentResponse" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:E07_ReadUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:E07_ReadUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcSoapIn">
+    <wsdl:part name="parameters" element="tns:E08_SetOntimeByPc" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcSoapOut">
+    <wsdl:part name="parameters" element="tns:E08_SetOntimeByPcResponse" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenSoapIn">
+    <wsdl:part name="parameters" element="tns:E09_SetDoorOpen" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenSoapOut">
+    <wsdl:part name="parameters" element="tns:E09_SetDoorOpenResponse" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseSoapIn">
+    <wsdl:part name="parameters" element="tns:E10_SetDoorClose" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseSoapOut">
+    <wsdl:part name="parameters" element="tns:E10_SetDoorCloseResponse" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnSoapIn">
+    <wsdl:part name="parameters" element="tns:E11_Clearn" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnSoapOut">
+    <wsdl:part name="parameters" element="tns:E11_ClearnResponse" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenSoapIn">
+    <wsdl:part name="parameters" element="tns:E12_SetOpen" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenSoapOut">
+    <wsdl:part name="parameters" element="tns:E12_SetOpenResponse" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameSoapIn">
+    <wsdl:part name="parameters" element="tns:E13_SetName" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameSoapOut">
+    <wsdl:part name="parameters" element="tns:E13_SetNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:E14_ReadZoneInfo" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:E14_ReadZoneInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:E15_SetZoneInfo" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:E15_SetZoneInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogSoapIn">
+    <wsdl:part name="parameters" element="tns:F01_GetUrgCallLog" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogSoapOut">
+    <wsdl:part name="parameters" element="tns:F01_GetUrgCallLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogSoapIn">
+    <wsdl:part name="parameters" element="tns:F02_CancelUrgCallLog" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogSoapOut">
+    <wsdl:part name="parameters" element="tns:F02_CancelUrgCallLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestSoapIn">
+    <wsdl:part name="parameters" element="tns:F03_Pux_Request" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestSoapOut">
+    <wsdl:part name="parameters" element="tns:F03_Pux_RequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestSoapIn">
+    <wsdl:part name="parameters" element="tns:F04_Pux_Request" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestSoapOut">
+    <wsdl:part name="parameters" element="tns:F04_Pux_RequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPSoapIn">
+    <wsdl:part name="parameters" element="tns:G01_ICMP" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPSoapOut">
+    <wsdl:part name="parameters" element="tns:G01_ICMPResponse" />
+  </wsdl:message>
+  <wsdl:message name="A01_SetDoorlightHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nR" type="s:string" />
+    <wsdl:part name="nG" type="s:string" />
+    <wsdl:part name="nB" type="s:string" />
+    <wsdl:part name="nL" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="A01_SetDoorlightHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoHttpGetIn">
+    <wsdl:part name="sRoomNo" type="s:string" />
+    <wsdl:part name="sStartTime" type="s:string" />
+    <wsdl:part name="sEndTime" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DoorCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:ArrayOfEnvironmentalInfo" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sType" type="s:string" />
+    <wsdl:part name="sHighWarningValue" type="s:string" />
+    <wsdl:part name="sLowWarningValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:ResultInfo" />
+  </wsdl:message>
+  <wsdl:message name="C01_GetTemperatureDataHttpGetIn" />
+  <wsdl:message name="C01_GetTemperatureDataHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sPhoneNum" type="s:string" />
+    <wsdl:part name="sStartDate" type="s:string" />
+    <wsdl:part name="sEndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserHttpGetIn">
+    <wsdl:part name="sIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sCardReader" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:EventLogInfo" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sStartSerialNumber" type="s:string" />
+    <wsdl:part name="sEndSerialNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+    <wsdl:part name="sZone" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sCardReader" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sStartTime" type="s:string" />
+    <wsdl:part name="sEndTime" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sRequest" type="s:string" />
+    <wsdl:part name="sStartDate" type="s:string" />
+    <wsdl:part name="sEndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sPhoneNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestHttpGetIn">
+    <wsdl:part name="sIpA" type="s:string" />
+    <wsdl:part name="sIpB" type="s:string" />
+    <wsdl:part name="sFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="A01_SetDoorlightHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nR" type="s:string" />
+    <wsdl:part name="nG" type="s:string" />
+    <wsdl:part name="nB" type="s:string" />
+    <wsdl:part name="nL" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="A01_SetDoorlightHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoHttpPostIn">
+    <wsdl:part name="sRoomNo" type="s:string" />
+    <wsdl:part name="sStartTime" type="s:string" />
+    <wsdl:part name="sEndTime" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="A02_SetCardInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DoorCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="B01_GetEnvironmentalDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:ArrayOfEnvironmentalInfo" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sType" type="s:string" />
+    <wsdl:part name="sHighWarningValue" type="s:string" />
+    <wsdl:part name="sLowWarningValue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="B02_SetEnvironmentalDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:ResultInfo" />
+  </wsdl:message>
+  <wsdl:message name="C01_GetTemperatureDataHttpPostIn" />
+  <wsdl:message name="C01_GetTemperatureDataHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sPhoneNum" type="s:string" />
+    <wsdl:part name="sStartDate" type="s:string" />
+    <wsdl:part name="sEndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="D01_GetCallLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserHttpPostIn">
+    <wsdl:part name="sIP" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="D02_WebSocketResponserHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sCardReader" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E01_ReadOldestEnentLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:EventLogInfo" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E02_DelOldestEventLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E03_SetAttendanceMachineCardContentHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sStartSerialNumber" type="s:string" />
+    <wsdl:part name="sEndSerialNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E04_DelAttendanceMachineCardContentHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+    <wsdl:part name="sZone" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E05_SetAccessControlMachineCardContentHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sGroupCardNum" type="s:string" />
+    <wsdl:part name="sCardNum" type="s:string" />
+    <wsdl:part name="sPinNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E06_DelAllAccessControlMachineCardContentHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sCardReader" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E07_ReadUserInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E08_SetOntimeByPcHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E09_SetDoorOpenHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E10_SetDoorCloseHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E11_ClearnHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E12_SetOpenHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+    <wsdl:part name="sName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E13_SetNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:ReturnInfo" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sSerialNumber" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E14_ReadZoneInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="nPort" type="s:string" />
+    <wsdl:part name="sStartTime" type="s:string" />
+    <wsdl:part name="sEndTime" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="E15_SetZoneInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:UserInfo" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sRequest" type="s:string" />
+    <wsdl:part name="sStartDate" type="s:string" />
+    <wsdl:part name="sEndDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F01_GetUrgCallLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sPhoneNum" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F02_CancelUrgCallLogHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestHttpPostIn">
+    <wsdl:part name="sIpA" type="s:string" />
+    <wsdl:part name="sIpB" type="s:string" />
+    <wsdl:part name="sFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F03_Pux_RequestHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+    <wsdl:part name="sFile" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="F04_Pux_RequestHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="G01_ICMPHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="CathayWeakControlSoap">
+    <wsdl:operation name="A01_SetDoorlight">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門燈設定</wsdl:documentation>
+      <wsdl:input message="tns:A01_SetDoorlightSoapIn" />
+      <wsdl:output message="tns:A01_SetDoorlightSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門鎖設定</wsdl:documentation>
+      <wsdl:input message="tns:A02_SetCardInfoSoapIn" />
+      <wsdl:output message="tns:A02_SetCardInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得環控資料</wsdl:documentation>
+      <wsdl:input message="tns:B01_GetEnvironmentalDataSoapIn" />
+      <wsdl:output message="tns:B01_GetEnvironmentalDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定環控警告值</wsdl:documentation>
+      <wsdl:input message="tns:B02_SetEnvironmentalDataSoapIn" />
+      <wsdl:output message="tns:B02_SetEnvironmentalDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得體溫偵測告警值</wsdl:documentation>
+      <wsdl:input message="tns:C01_GetTemperatureDataSoapIn" />
+      <wsdl:output message="tns:C01_GetTemperatureDataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得話務紀錄</wsdl:documentation>
+      <wsdl:input message="tns:D01_GetCallLogSoapIn" />
+      <wsdl:output message="tns:D01_GetCallLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">訂閱緊急求救</wsdl:documentation>
+      <wsdl:input message="tns:D02_WebSocketResponserSoapIn" />
+      <wsdl:output message="tns:D02_WebSocketResponserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E01_ReadOldestEnentLogSoapIn" />
+      <wsdl:output message="tns:E01_ReadOldestEnentLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E02_DelOldestEventLogSoapIn" />
+      <wsdl:output message="tns:E02_DelOldestEventLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E03_SetAttendanceMachineCardContentSoapIn" />
+      <wsdl:output message="tns:E03_SetAttendanceMachineCardContentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除考勤機卡資料</wsdl:documentation>
+      <wsdl:input message="tns:E04_DelAttendanceMachineCardContentSoapIn" />
+      <wsdl:output message="tns:E04_DelAttendanceMachineCardContentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E05_SetAccessControlMachineCardContentSoapIn" />
+      <wsdl:output message="tns:E05_SetAccessControlMachineCardContentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E06_DelAllAccessControlMachineCardContentSoapIn" />
+      <wsdl:output message="tns:E06_DelAllAccessControlMachineCardContentSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E07_ReadUserInfoSoapIn" />
+      <wsdl:output message="tns:E07_ReadUserInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E08_SetOntimeByPcSoapIn" />
+      <wsdl:output message="tns:E08_SetOntimeByPcSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開關門5秒</wsdl:documentation>
+      <wsdl:input message="tns:E09_SetDoorOpenSoapIn" />
+      <wsdl:output message="tns:E09_SetDoorOpenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端關門</wsdl:documentation>
+      <wsdl:input message="tns:E10_SetDoorCloseSoapIn" />
+      <wsdl:output message="tns:E10_SetDoorCloseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">清除考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E11_ClearnSoapIn" />
+      <wsdl:output message="tns:E11_ClearnSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開門</wsdl:documentation>
+      <wsdl:input message="tns:E12_SetOpenSoapIn" />
+      <wsdl:output message="tns:E12_SetOpenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E13_SetNameSoapIn" />
+      <wsdl:output message="tns:E13_SetNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E14_ReadZoneInfoSoapIn" />
+      <wsdl:output message="tns:E14_ReadZoneInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E15_SetZoneInfoSoapIn" />
+      <wsdl:output message="tns:E15_SetZoneInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F01_GetUrgCallLogSoapIn" />
+      <wsdl:output message="tns:F01_GetUrgCallLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取消緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F02_CancelUrgCallLogSoapIn" />
+      <wsdl:output message="tns:F02_CancelUrgCallLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F03_Pux_RequestSoapIn" />
+      <wsdl:output message="tns:F03_Pux_RequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">下載錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F04_Pux_RequestSoapIn" />
+      <wsdl:output message="tns:F04_Pux_RequestSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ICMP</wsdl:documentation>
+      <wsdl:input message="tns:G01_ICMPSoapIn" />
+      <wsdl:output message="tns:G01_ICMPSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CathayWeakControlHttpGet">
+    <wsdl:operation name="A01_SetDoorlight">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門燈設定</wsdl:documentation>
+      <wsdl:input message="tns:A01_SetDoorlightHttpGetIn" />
+      <wsdl:output message="tns:A01_SetDoorlightHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門鎖設定</wsdl:documentation>
+      <wsdl:input message="tns:A02_SetCardInfoHttpGetIn" />
+      <wsdl:output message="tns:A02_SetCardInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得環控資料</wsdl:documentation>
+      <wsdl:input message="tns:B01_GetEnvironmentalDataHttpGetIn" />
+      <wsdl:output message="tns:B01_GetEnvironmentalDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定環控警告值</wsdl:documentation>
+      <wsdl:input message="tns:B02_SetEnvironmentalDataHttpGetIn" />
+      <wsdl:output message="tns:B02_SetEnvironmentalDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得體溫偵測告警值</wsdl:documentation>
+      <wsdl:input message="tns:C01_GetTemperatureDataHttpGetIn" />
+      <wsdl:output message="tns:C01_GetTemperatureDataHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得話務紀錄</wsdl:documentation>
+      <wsdl:input message="tns:D01_GetCallLogHttpGetIn" />
+      <wsdl:output message="tns:D01_GetCallLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">訂閱緊急求救</wsdl:documentation>
+      <wsdl:input message="tns:D02_WebSocketResponserHttpGetIn" />
+      <wsdl:output message="tns:D02_WebSocketResponserHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E01_ReadOldestEnentLogHttpGetIn" />
+      <wsdl:output message="tns:E01_ReadOldestEnentLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E02_DelOldestEventLogHttpGetIn" />
+      <wsdl:output message="tns:E02_DelOldestEventLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E03_SetAttendanceMachineCardContentHttpGetIn" />
+      <wsdl:output message="tns:E03_SetAttendanceMachineCardContentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除考勤機卡資料</wsdl:documentation>
+      <wsdl:input message="tns:E04_DelAttendanceMachineCardContentHttpGetIn" />
+      <wsdl:output message="tns:E04_DelAttendanceMachineCardContentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E05_SetAccessControlMachineCardContentHttpGetIn" />
+      <wsdl:output message="tns:E05_SetAccessControlMachineCardContentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E06_DelAllAccessControlMachineCardContentHttpGetIn" />
+      <wsdl:output message="tns:E06_DelAllAccessControlMachineCardContentHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E07_ReadUserInfoHttpGetIn" />
+      <wsdl:output message="tns:E07_ReadUserInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E08_SetOntimeByPcHttpGetIn" />
+      <wsdl:output message="tns:E08_SetOntimeByPcHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開關門5秒</wsdl:documentation>
+      <wsdl:input message="tns:E09_SetDoorOpenHttpGetIn" />
+      <wsdl:output message="tns:E09_SetDoorOpenHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端關門</wsdl:documentation>
+      <wsdl:input message="tns:E10_SetDoorCloseHttpGetIn" />
+      <wsdl:output message="tns:E10_SetDoorCloseHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">清除考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E11_ClearnHttpGetIn" />
+      <wsdl:output message="tns:E11_ClearnHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開門</wsdl:documentation>
+      <wsdl:input message="tns:E12_SetOpenHttpGetIn" />
+      <wsdl:output message="tns:E12_SetOpenHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E13_SetNameHttpGetIn" />
+      <wsdl:output message="tns:E13_SetNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E14_ReadZoneInfoHttpGetIn" />
+      <wsdl:output message="tns:E14_ReadZoneInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E15_SetZoneInfoHttpGetIn" />
+      <wsdl:output message="tns:E15_SetZoneInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F01_GetUrgCallLogHttpGetIn" />
+      <wsdl:output message="tns:F01_GetUrgCallLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取消緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F02_CancelUrgCallLogHttpGetIn" />
+      <wsdl:output message="tns:F02_CancelUrgCallLogHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F03_Pux_RequestHttpGetIn" />
+      <wsdl:output message="tns:F03_Pux_RequestHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">下載錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F04_Pux_RequestHttpGetIn" />
+      <wsdl:output message="tns:F04_Pux_RequestHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ICMP</wsdl:documentation>
+      <wsdl:input message="tns:G01_ICMPHttpGetIn" />
+      <wsdl:output message="tns:G01_ICMPHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="CathayWeakControlHttpPost">
+    <wsdl:operation name="A01_SetDoorlight">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門燈設定</wsdl:documentation>
+      <wsdl:input message="tns:A01_SetDoorlightHttpPostIn" />
+      <wsdl:output message="tns:A01_SetDoorlightHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">房門鎖設定</wsdl:documentation>
+      <wsdl:input message="tns:A02_SetCardInfoHttpPostIn" />
+      <wsdl:output message="tns:A02_SetCardInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得環控資料</wsdl:documentation>
+      <wsdl:input message="tns:B01_GetEnvironmentalDataHttpPostIn" />
+      <wsdl:output message="tns:B01_GetEnvironmentalDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定環控警告值</wsdl:documentation>
+      <wsdl:input message="tns:B02_SetEnvironmentalDataHttpPostIn" />
+      <wsdl:output message="tns:B02_SetEnvironmentalDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得體溫偵測告警值</wsdl:documentation>
+      <wsdl:input message="tns:C01_GetTemperatureDataHttpPostIn" />
+      <wsdl:output message="tns:C01_GetTemperatureDataHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得話務紀錄</wsdl:documentation>
+      <wsdl:input message="tns:D01_GetCallLogHttpPostIn" />
+      <wsdl:output message="tns:D01_GetCallLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">訂閱緊急求救</wsdl:documentation>
+      <wsdl:input message="tns:D02_WebSocketResponserHttpPostIn" />
+      <wsdl:output message="tns:D02_WebSocketResponserHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E01_ReadOldestEnentLogHttpPostIn" />
+      <wsdl:output message="tns:E01_ReadOldestEnentLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除EventLog資料</wsdl:documentation>
+      <wsdl:input message="tns:E02_DelOldestEventLogHttpPostIn" />
+      <wsdl:output message="tns:E02_DelOldestEventLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E03_SetAttendanceMachineCardContentHttpPostIn" />
+      <wsdl:output message="tns:E03_SetAttendanceMachineCardContentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除考勤機卡資料</wsdl:documentation>
+      <wsdl:input message="tns:E04_DelAttendanceMachineCardContentHttpPostIn" />
+      <wsdl:output message="tns:E04_DelAttendanceMachineCardContentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E05_SetAccessControlMachineCardContentHttpPostIn" />
+      <wsdl:output message="tns:E05_SetAccessControlMachineCardContentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">刪除門禁機卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E06_DelAllAccessControlMachineCardContentHttpPostIn" />
+      <wsdl:output message="tns:E06_DelAllAccessControlMachineCardContentHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取卡片資料</wsdl:documentation>
+      <wsdl:input message="tns:E07_ReadUserInfoHttpPostIn" />
+      <wsdl:output message="tns:E07_ReadUserInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E08_SetOntimeByPcHttpPostIn" />
+      <wsdl:output message="tns:E08_SetOntimeByPcHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開關門5秒</wsdl:documentation>
+      <wsdl:input message="tns:E09_SetDoorOpenHttpPostIn" />
+      <wsdl:output message="tns:E09_SetDoorOpenHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端關門</wsdl:documentation>
+      <wsdl:input message="tns:E10_SetDoorCloseHttpPostIn" />
+      <wsdl:output message="tns:E10_SetDoorCloseHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">清除考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E11_ClearnHttpPostIn" />
+      <wsdl:output message="tns:E11_ClearnHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">遠端開門</wsdl:documentation>
+      <wsdl:input message="tns:E12_SetOpenHttpPostIn" />
+      <wsdl:output message="tns:E12_SetOpenHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定考勤別名</wsdl:documentation>
+      <wsdl:input message="tns:E13_SetNameHttpPostIn" />
+      <wsdl:output message="tns:E13_SetNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">讀取門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E14_ReadZoneInfoHttpPostIn" />
+      <wsdl:output message="tns:E14_ReadZoneInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定門禁限制時間資料</wsdl:documentation>
+      <wsdl:input message="tns:E15_SetZoneInfoHttpPostIn" />
+      <wsdl:output message="tns:E15_SetZoneInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">設定緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F01_GetUrgCallLogHttpPostIn" />
+      <wsdl:output message="tns:F01_GetUrgCallLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取消緊急紀錄</wsdl:documentation>
+      <wsdl:input message="tns:F02_CancelUrgCallLogHttpPostIn" />
+      <wsdl:output message="tns:F02_CancelUrgCallLogHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">取得錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F03_Pux_RequestHttpPostIn" />
+      <wsdl:output message="tns:F03_Pux_RequestHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">下載錄音檔</wsdl:documentation>
+      <wsdl:input message="tns:F04_Pux_RequestHttpPostIn" />
+      <wsdl:output message="tns:F04_Pux_RequestHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">ICMP</wsdl:documentation>
+      <wsdl:input message="tns:G01_ICMPHttpPostIn" />
+      <wsdl:output message="tns:G01_ICMPHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CathayWeakControlSoap" type="tns:CathayWeakControlSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="A01_SetDoorlight">
+      <soap:operation soapAction="http://tempuri.org/A01_SetDoorlight" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <soap:operation soapAction="http://tempuri.org/A02_SetCardInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <soap:operation soapAction="http://tempuri.org/B01_GetEnvironmentalData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <soap:operation soapAction="http://tempuri.org/B02_SetEnvironmentalData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <soap:operation soapAction="http://tempuri.org/C01_GetTemperatureData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <soap:operation soapAction="http://tempuri.org/D01_GetCallLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <soap:operation soapAction="http://tempuri.org/D02_WebSocketResponser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <soap:operation soapAction="http://tempuri.org/E01_ReadOldestEnentLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <soap:operation soapAction="http://tempuri.org/E02_DelOldestEventLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <soap:operation soapAction="http://tempuri.org/E03_SetAttendanceMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <soap:operation soapAction="http://tempuri.org/E04_DelAttendanceMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <soap:operation soapAction="http://tempuri.org/E05_SetAccessControlMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <soap:operation soapAction="http://tempuri.org/E06_DelAllAccessControlMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <soap:operation soapAction="http://tempuri.org/E07_ReadUserInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <soap:operation soapAction="http://tempuri.org/E08_SetOntimeByPc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <soap:operation soapAction="http://tempuri.org/E09_SetDoorOpen" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <soap:operation soapAction="http://tempuri.org/E10_SetDoorClose" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <soap:operation soapAction="http://tempuri.org/E11_Clearn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <soap:operation soapAction="http://tempuri.org/E12_SetOpen" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <soap:operation soapAction="http://tempuri.org/E13_SetName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <soap:operation soapAction="http://tempuri.org/E14_ReadZoneInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <soap:operation soapAction="http://tempuri.org/E15_SetZoneInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <soap:operation soapAction="http://tempuri.org/F01_GetUrgCallLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <soap:operation soapAction="http://tempuri.org/F02_CancelUrgCallLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <soap:operation soapAction="http://tempuri.org/F03_Pux_Request" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <soap:operation soapAction="http://tempuri.org/F04_Pux_Request" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <soap:operation soapAction="http://tempuri.org/G01_ICMP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CathayWeakControlSoap12" type="tns:CathayWeakControlSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="A01_SetDoorlight">
+      <soap12:operation soapAction="http://tempuri.org/A01_SetDoorlight" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <soap12:operation soapAction="http://tempuri.org/A02_SetCardInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <soap12:operation soapAction="http://tempuri.org/B01_GetEnvironmentalData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <soap12:operation soapAction="http://tempuri.org/B02_SetEnvironmentalData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <soap12:operation soapAction="http://tempuri.org/C01_GetTemperatureData" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <soap12:operation soapAction="http://tempuri.org/D01_GetCallLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <soap12:operation soapAction="http://tempuri.org/D02_WebSocketResponser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <soap12:operation soapAction="http://tempuri.org/E01_ReadOldestEnentLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <soap12:operation soapAction="http://tempuri.org/E02_DelOldestEventLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <soap12:operation soapAction="http://tempuri.org/E03_SetAttendanceMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <soap12:operation soapAction="http://tempuri.org/E04_DelAttendanceMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <soap12:operation soapAction="http://tempuri.org/E05_SetAccessControlMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <soap12:operation soapAction="http://tempuri.org/E06_DelAllAccessControlMachineCardContent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <soap12:operation soapAction="http://tempuri.org/E07_ReadUserInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <soap12:operation soapAction="http://tempuri.org/E08_SetOntimeByPc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <soap12:operation soapAction="http://tempuri.org/E09_SetDoorOpen" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <soap12:operation soapAction="http://tempuri.org/E10_SetDoorClose" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <soap12:operation soapAction="http://tempuri.org/E11_Clearn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <soap12:operation soapAction="http://tempuri.org/E12_SetOpen" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <soap12:operation soapAction="http://tempuri.org/E13_SetName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <soap12:operation soapAction="http://tempuri.org/E14_ReadZoneInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <soap12:operation soapAction="http://tempuri.org/E15_SetZoneInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <soap12:operation soapAction="http://tempuri.org/F01_GetUrgCallLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <soap12:operation soapAction="http://tempuri.org/F02_CancelUrgCallLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <soap12:operation soapAction="http://tempuri.org/F03_Pux_Request" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <soap12:operation soapAction="http://tempuri.org/F04_Pux_Request" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <soap12:operation soapAction="http://tempuri.org/G01_ICMP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CathayWeakControlHttpGet" type="tns:CathayWeakControlHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="A01_SetDoorlight">
+      <http:operation location="/A01_SetDoorlight" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <http:operation location="/A02_SetCardInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <http:operation location="/B01_GetEnvironmentalData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <http:operation location="/B02_SetEnvironmentalData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <http:operation location="/C01_GetTemperatureData" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <http:operation location="/D01_GetCallLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <http:operation location="/D02_WebSocketResponser" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <http:operation location="/E01_ReadOldestEnentLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <http:operation location="/E02_DelOldestEventLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <http:operation location="/E03_SetAttendanceMachineCardContent" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <http:operation location="/E04_DelAttendanceMachineCardContent" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <http:operation location="/E05_SetAccessControlMachineCardContent" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <http:operation location="/E06_DelAllAccessControlMachineCardContent" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <http:operation location="/E07_ReadUserInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <http:operation location="/E08_SetOntimeByPc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <http:operation location="/E09_SetDoorOpen" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <http:operation location="/E10_SetDoorClose" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <http:operation location="/E11_Clearn" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <http:operation location="/E12_SetOpen" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <http:operation location="/E13_SetName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <http:operation location="/E14_ReadZoneInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <http:operation location="/E15_SetZoneInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <http:operation location="/F01_GetUrgCallLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <http:operation location="/F02_CancelUrgCallLog" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <http:operation location="/F03_Pux_Request" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <http:operation location="/F04_Pux_Request" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <http:operation location="/G01_ICMP" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CathayWeakControlHttpPost" type="tns:CathayWeakControlHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="A01_SetDoorlight">
+      <http:operation location="/A01_SetDoorlight" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="A02_SetCardInfo">
+      <http:operation location="/A02_SetCardInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B01_GetEnvironmentalData">
+      <http:operation location="/B01_GetEnvironmentalData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="B02_SetEnvironmentalData">
+      <http:operation location="/B02_SetEnvironmentalData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="C01_GetTemperatureData">
+      <http:operation location="/C01_GetTemperatureData" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D01_GetCallLog">
+      <http:operation location="/D01_GetCallLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="D02_WebSocketResponser">
+      <http:operation location="/D02_WebSocketResponser" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E01_ReadOldestEnentLog">
+      <http:operation location="/E01_ReadOldestEnentLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E02_DelOldestEventLog">
+      <http:operation location="/E02_DelOldestEventLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E03_SetAttendanceMachineCardContent">
+      <http:operation location="/E03_SetAttendanceMachineCardContent" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E04_DelAttendanceMachineCardContent">
+      <http:operation location="/E04_DelAttendanceMachineCardContent" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E05_SetAccessControlMachineCardContent">
+      <http:operation location="/E05_SetAccessControlMachineCardContent" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E06_DelAllAccessControlMachineCardContent">
+      <http:operation location="/E06_DelAllAccessControlMachineCardContent" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E07_ReadUserInfo">
+      <http:operation location="/E07_ReadUserInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E08_SetOntimeByPc">
+      <http:operation location="/E08_SetOntimeByPc" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E09_SetDoorOpen">
+      <http:operation location="/E09_SetDoorOpen" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E10_SetDoorClose">
+      <http:operation location="/E10_SetDoorClose" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E11_Clearn">
+      <http:operation location="/E11_Clearn" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E12_SetOpen">
+      <http:operation location="/E12_SetOpen" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E13_SetName">
+      <http:operation location="/E13_SetName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E14_ReadZoneInfo">
+      <http:operation location="/E14_ReadZoneInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="E15_SetZoneInfo">
+      <http:operation location="/E15_SetZoneInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F01_GetUrgCallLog">
+      <http:operation location="/F01_GetUrgCallLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F02_CancelUrgCallLog">
+      <http:operation location="/F02_CancelUrgCallLog" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F03_Pux_Request">
+      <http:operation location="/F03_Pux_Request" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="F04_Pux_Request">
+      <http:operation location="/F04_Pux_Request" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="G01_ICMP">
+      <http:operation location="/G01_ICMP" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CathayWeakControl">
+    <wsdl:port name="CathayWeakControlSoap" binding="tns:CathayWeakControlSoap">
+      <soap:address location="http://api.future-center.com.tw/CathayWeakControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CathayWeakControlSoap12" binding="tns:CathayWeakControlSoap12">
+      <soap12:address location="http://api.future-center.com.tw/CathayWeakControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CathayWeakControlHttpGet" binding="tns:CathayWeakControlHttpGet">
+      <http:address location="http://api.future-center.com.tw/CathayWeakControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CathayWeakControlHttpPost" binding="tns:CathayWeakControlHttpPost">
+      <http:address location="http://api.future-center.com.tw/CathayWeakControl.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

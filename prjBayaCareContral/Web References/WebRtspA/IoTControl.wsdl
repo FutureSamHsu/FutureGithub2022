@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="OpenRtspByNode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sIp" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OpenRtspByNodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OpenRtspByNodeResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="OpenRtspByNodeSoapIn">
+    <wsdl:part name="parameters" element="tns:OpenRtspByNode" />
+  </wsdl:message>
+  <wsdl:message name="OpenRtspByNodeSoapOut">
+    <wsdl:part name="parameters" element="tns:OpenRtspByNodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="OpenRtspByNodeHttpGetIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenRtspByNodeHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenRtspByNodeHttpPostIn">
+    <wsdl:part name="sIp" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OpenRtspByNodeHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:portType name="IoTControlSoap">
+    <wsdl:operation name="OpenRtspByNode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">重啟RTSP</wsdl:documentation>
+      <wsdl:input message="tns:OpenRtspByNodeSoapIn" />
+      <wsdl:output message="tns:OpenRtspByNodeSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="IoTControlHttpGet">
+    <wsdl:operation name="OpenRtspByNode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">重啟RTSP</wsdl:documentation>
+      <wsdl:input message="tns:OpenRtspByNodeHttpGetIn" />
+      <wsdl:output message="tns:OpenRtspByNodeHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="IoTControlHttpPost">
+    <wsdl:operation name="OpenRtspByNode">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">重啟RTSP</wsdl:documentation>
+      <wsdl:input message="tns:OpenRtspByNodeHttpPostIn" />
+      <wsdl:output message="tns:OpenRtspByNodeHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="IoTControlSoap" type="tns:IoTControlSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="OpenRtspByNode">
+      <soap:operation soapAction="http://tempuri.org/OpenRtspByNode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="IoTControlSoap12" type="tns:IoTControlSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="OpenRtspByNode">
+      <soap12:operation soapAction="http://tempuri.org/OpenRtspByNode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="IoTControlHttpGet" type="tns:IoTControlHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="OpenRtspByNode">
+      <http:operation location="/OpenRtspByNode" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="IoTControlHttpPost" type="tns:IoTControlHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="OpenRtspByNode">
+      <http:operation location="/OpenRtspByNode" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="IoTControl">
+    <wsdl:port name="IoTControlSoap" binding="tns:IoTControlSoap">
+      <soap:address location="http://api.future-center.com.tw/WEBIOT/IoTControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="IoTControlSoap12" binding="tns:IoTControlSoap12">
+      <soap12:address location="http://api.future-center.com.tw/WEBIOT/IoTControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="IoTControlHttpGet" binding="tns:IoTControlHttpGet">
+      <http:address location="http://api.future-center.com.tw/WEBIOT/IoTControl.asmx" />
+    </wsdl:port>
+    <wsdl:port name="IoTControlHttpPost" binding="tns:IoTControlHttpPost">
+      <http:address location="http://api.future-center.com.tw/WEBIOT/IoTControl.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
