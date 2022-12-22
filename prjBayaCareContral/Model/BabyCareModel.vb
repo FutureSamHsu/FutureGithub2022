@@ -3,6 +3,11 @@
     Public Property returndescription As String
 
 End Class
+Public Class GetReturnSatusUrlModel
+    Public Property returnstatus As Int32
+    Public Property returndescription As String
+    Public Property materialurl As String
+End Class
 Public Class GetDeCodeModel
     Public Property decode As String
 End Class

@@ -26,6 +26,7 @@ Public Class CathayBabyCare
     Dim smForeignUrl As String = WebConfigurationManager.AppSettings("ForeignUrl").ToString()
     Dim smAppDomain As String = WebConfigurationManager.AppSettings("AppDomain").ToString()
     Dim smBabyDomain As String = WebConfigurationManager.AppSettings("BabyDomain").ToString()
+    Dim smHostDomain As String = WebConfigurationManager.AppSettings("HostDomain").ToString()
     Dim smAreaNmae As String = WebConfigurationManager.AppSettings("AreaName").ToString()
     Dim smForeignMode As String = WebConfigurationManager.AppSettings("ForeignMode").ToString()
     <WebMethod(Description:="登入")>
@@ -11771,7 +11772,7 @@ Public Class CathayBabyCare
     <WebMethod(Description:="素材設定")>
     <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
     Public Function K_02_MaterialSet(sJsonString As String) As String
-        Dim mReturn As New GetReturnSatusModel
+        Dim mReturn As New GetReturnSatusUrlModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -11782,6 +11783,7 @@ Public Class CathayBabyCare
             If String.IsNullOrEmpty(sJsonString) Then
                 mReturn.returnstatus = 0
                 mReturn.returndescription = "編輯資料錯誤，請輸入編輯資料"
+                mReturn.materialurl = ""
                 Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             Else
@@ -11791,6 +11793,7 @@ Public Class CathayBabyCare
                 If objJoson("operatemode").ToString <> "C" And objJoson("operatemode").ToString <> "U" And objJoson("operatemode").ToString <> "D" And objJoson("operatemode").ToString <> "R" Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式"
+                    mReturn.materialurl = ""
                     Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
@@ -11804,6 +11807,7 @@ Public Class CathayBabyCare
                 If nSpecialCnt > 0 Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "上傳檔名不可有特殊符號 ^%!&+?<>/\\ "
+                    mReturn.materialurl = ""
                     Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
@@ -11831,6 +11835,7 @@ Public Class CathayBabyCare
                 If objJoson("operatemode").ToString <> "C" And mSetMaterial.no <= 0 Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "素材編號錯誤，請輸入正確素材編號 "
+                    mReturn.materialurl = ""
                     Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
@@ -11839,6 +11844,7 @@ Public Class CathayBabyCare
                     If String.IsNullOrEmpty(mSetMaterial.titlename.Trim) Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "標題名稱錯誤，請輸入標題名稱，標題名稱不可超過100個文字長度"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
@@ -11847,6 +11853,7 @@ Public Class CathayBabyCare
                     If mSetMaterial.titlename.Trim.Length > 100 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "標題名稱錯誤，請輸入標題名稱，標題名稱不可超過100個文字長度"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
@@ -11854,18 +11861,21 @@ Public Class CathayBabyCare
                     If mSetMaterial.materialtype <> 0 And mSetMaterial.materialtype <> 1 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "素材類型錯誤，請輸入正確素材類型(圖片/影片)"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                     If mSetMaterial.playtime < 5 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "素材播放時間長度不可小於5秒"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                     If mSetMaterial.playtime > 3600 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "素材播放時間長度不可大於3600秒"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
@@ -11875,6 +11885,7 @@ Public Class CathayBabyCare
                         If UCase(Path.GetExtension(mSetMaterial.filename)) <> ".JPG" And UCase(Path.GetExtension(mSetMaterial.filename)) <> ".PNG" Then
                             mReturn.returnstatus = 0
                             mReturn.returndescription = "素材圖片副檔名請為 PNG、JPG"
+                            mReturn.materialurl = ""
                             Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
@@ -11882,6 +11893,7 @@ Public Class CathayBabyCare
                         If UCase(Path.GetExtension(mSetMaterial.filename)) <> ".MP4" Then
                             mReturn.returnstatus = 0
                             mReturn.returndescription = "素材影片副檔名請為 MP4"
+                            mReturn.materialurl = ""
                             Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
@@ -11903,6 +11915,7 @@ Public Class CathayBabyCare
                         adoConnection = Nothing
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "查無操作員工工號"
+                        mReturn.materialurl = ""
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
@@ -11911,6 +11924,7 @@ Public Class CathayBabyCare
                         If GetMaterial(adoConnection, mSetMaterial.titlename.Trim, mMaterial) Then
                             mReturn.returnstatus = 0
                             mReturn.returndescription = "新增失敗：標題名稱重複設定"
+                            mReturn.materialurl = ""
                             Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
@@ -11986,15 +12000,19 @@ Public Class CathayBabyCare
                         Case "C"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料新增完成"
+                            mReturn.materialurl = smHostDomain & "/upload/" & mSetMaterial.filename
                         Case "U"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料更新完成"
+                            mReturn.materialurl = smHostDomain & "/upload/" & mSetMaterial.filename
                         Case "D"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料刪除完成"
+                            mReturn.materialurl = ""
                         Case "R"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料取消刪除完成"
+                            mReturn.materialurl = ""
                     End Select
 
                     Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
@@ -12005,6 +12023,7 @@ Public Class CathayBabyCare
                     adoConnection = Nothing
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "資料庫開啟失敗"
+                    mReturn.materialurl = ""
                     Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
@@ -12015,6 +12034,7 @@ Public Class CathayBabyCare
             mReturn.returnstatus = 0
             'mReturn.returndescription = "編輯素材設定資料異常 :" & ex.Message
             mReturn.returndescription = "編輯素材設定資料異常 : 請聯絡維護工程師"
+            mReturn.materialurl = ""
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
