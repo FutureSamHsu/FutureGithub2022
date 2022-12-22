@@ -27,6 +27,8 @@ Public Class CathayBabyCare
     Dim smAppDomain As String = WebConfigurationManager.AppSettings("AppDomain").ToString()
     Dim smBabyDomain As String = WebConfigurationManager.AppSettings("BabyDomain").ToString()
     Dim smHostDomain As String = WebConfigurationManager.AppSettings("HostDomain").ToString()
+    Dim smPhysicalPath As String = WebConfigurationManager.AppSettings("HostDomain").ToString()
+    Dim smUrlPath As String = WebConfigurationManager.AppSettings("HostDomain").ToString()
     Dim smAreaNmae As String = WebConfigurationManager.AppSettings("AreaName").ToString()
     Dim smForeignMode As String = WebConfigurationManager.AppSettings("ForeignMode").ToString()
     <WebMethod(Description:="登入")>
@@ -11848,8 +11850,6 @@ Public Class CathayBabyCare
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
-
-
                     If mSetMaterial.titlename.Trim.Length > 100 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "標題名稱錯誤，請輸入標題名稱，標題名稱不可超過100個文字長度"
@@ -11857,7 +11857,6 @@ Public Class CathayBabyCare
                         Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
-
                     If mSetMaterial.materialtype <> 0 And mSetMaterial.materialtype <> 1 Then
                         mReturn.returnstatus = 0
                         mReturn.returndescription = "素材類型錯誤，請輸入正確素材類型(圖片/影片)"
@@ -11880,7 +11879,6 @@ Public Class CathayBabyCare
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                     '檢查圖片解析度及大小
-
                     If mSetMaterial.materialtype = 0 Then
                         If UCase(Path.GetExtension(mSetMaterial.filename)) <> ".JPG" And UCase(Path.GetExtension(mSetMaterial.filename)) <> ".PNG" Then
                             mReturn.returnstatus = 0
@@ -11897,6 +11895,14 @@ Public Class CathayBabyCare
                             Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
+                    End If
+                    '檢查上傳檔案是否存在
+                    If File.Exists(smPhysicalPath & mSetMaterial.filename) Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "上傳檔案失敗(上傳檔案不存在)"
+                        mReturn.materialurl = ""
+                        Call WriteLogFile(smLogFilePath, "[K_02_MaterialSet]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
                     End If
                 End If
 
@@ -12000,11 +12006,11 @@ Public Class CathayBabyCare
                         Case "C"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料新增完成"
-                            mReturn.materialurl = smHostDomain & "/upload/" & mSetMaterial.filename
+                            mReturn.materialurl = smUrlPath & mSetMaterial.filename
                         Case "U"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料更新完成"
-                            mReturn.materialurl = smHostDomain & "/upload/" & mSetMaterial.filename
+                            mReturn.materialurl = smUrlPath & mSetMaterial.filename
                         Case "D"
                             mReturn.returnstatus = 1
                             mReturn.returndescription = "資料刪除完成"
