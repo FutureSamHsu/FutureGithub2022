@@ -12887,6 +12887,7 @@ Public Class CathayBabyCare
         Dim NewPlayList As New GetNewPlayListModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
+        Dim sReUpdateSql As String = ""
 
         Try
             Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "step1." & "[Input] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode)
@@ -12937,6 +12938,7 @@ Public Class CathayBabyCare
                     adoPlayUpateCommand.ExecuteNonQuery()
                     adoPlayUpateCommand.Dispose()
                     adoPlayUpateCommand = Nothing
+                    sReUpdateSql = sUSql
                     'adoConnection.Close()
                     'adoConnection.Open()
                 End If
@@ -13049,6 +13051,7 @@ Public Class CathayBabyCare
                                     .filename = ""
                                     })
                         End If
+                        sReUpdateSql = "Update material_set_t"
                         adoDaMaterial.UpdateCommand = adoCbMaterial.GetUpdateCommand
                         adoDataRowMaterial = adoDsMaterial.Tables("material_set_t").Rows(li)
                         adoDataRowMaterial("mod_t") = DateTime.Now.AddSeconds(li + 6).ToString("yyyy-MM-dd HH:mm:ss")
@@ -13098,6 +13101,7 @@ Public Class CathayBabyCare
                     ElseIf playlistmode = 2 Then
                         sUpdateSql = "UPDATE material_set_t SET  mod_t='" & sModdate & "' WHERE update_info_no=" & nUpdateNo & " AND material_no = " & updateinfono
                     End If
+                    sReUpdateSql = sUpdateSql
                     adoTraUpateCommand.CommandText = sUpdateSql
                     adoTraUpateCommand.ExecuteNonQuery()
                     adoTraUpateCommand.Dispose()
@@ -13133,7 +13137,7 @@ Public Class CathayBabyCare
                 Return JsonConvert.SerializeObject(NewPlayList)
             End If
         Catch ex As Exception
-            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message)
+            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message & ";" & sUpdateSql)
             NewPlayList.returnstatus = 0
             'NewPlayList.returndescription = "取得最新播放清單異常 :" & ex.Message
             NewPlayList.returndescription = "取得最新播放清單異常,請聯絡維護工程師"
