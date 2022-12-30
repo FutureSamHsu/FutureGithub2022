@@ -13137,7 +13137,7 @@ Public Class CathayBabyCare
                 Return JsonConvert.SerializeObject(NewPlayList)
             End If
         Catch ex As Exception
-            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message & ";" & sUpdateSql)
+            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message & ";" & sReUpdateSql)
             NewPlayList.returnstatus = 0
             'NewPlayList.returndescription = "取得最新播放清單異常 :" & ex.Message
             NewPlayList.returndescription = "取得最新播放清單異常,請聯絡維護工程師"
