@@ -1024,3 +1024,29 @@ Public Class BabyListDataModel
     Public Property check_out_t As String
 
 End Class
+Public Class GetGetBabyBasicListModel
+    Public Property returnstatus As Int32
+    Public Property returndescription As String
+    Public Property babybasiclist As List(Of BabyBasicListDataModel)
+
+End Class
+Public Class BabyBasicListDataModel
+    Public Property baby_no As Int32
+    Public Property Babybasic_no As Int32
+    Public Property record_t As String
+    Public Property weight_gm As Int32
+    Public Property height_cm As Double
+    Public Property head_cm As Double
+    Public Property temperature As Double
+    Public Property heartbeat As Int32
+    Public Property breathe As Int32
+    Public Property breathe_type As String
+    Public Property activity_level As String
+    Public Property umbilical_descr As String
+    Public Property skin_descr As String
+    Public Property birthmark_descr As String
+    Public Property rash_descr As String
+    Public Property modr_descr As String
+    Public Property infect_descr As String
+    Public Property take_care_descr As String
+End Class
