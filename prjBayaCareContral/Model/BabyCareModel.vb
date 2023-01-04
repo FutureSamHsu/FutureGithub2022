@@ -1001,3 +1001,26 @@ Public Class GetIotDataModel
     Public Property humidity_alert As Double
 
 End Class
+Public Class GetGetBabyListModel
+    Public Property returnstatus As Int32
+    Public Property returndescription As String
+    Public Property babylist As List(Of BabyListDataModel)
+
+End Class
+Public Class BabyListDataModel
+    Public Property room_no As String
+    Public Property mama_id As String
+    Public Property mama_name As String
+    Public Property baby_name As String
+    Public Property baby_no As Int32
+    Public Property gender As String
+    Public Property temperature As Double
+    Public Property heartbeat As Int32
+    Public Property breathe As Int32
+    Public Property excretion_record_t As String
+    Public Property milk_record_t As String
+    Public Property days_of_birth As String
+    Public Property check_in_t As String
+    Public Property check_out_t As String
+
+End Class
