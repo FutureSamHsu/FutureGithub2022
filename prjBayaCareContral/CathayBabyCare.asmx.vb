@@ -14091,6 +14091,85 @@ Public Class CathayBabyCare
                         sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_descr").ToString.Trim & " / "
                     End If
                     '皮膚狀態
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_peeling") = 0 Then
+                        sSkin_descr = sUmbilical_descr & ""
+                    Else
+                        sSkin_descr = sUmbilical_descr & "脫皮 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_dry") = 0 Then
+                        sSkin_descr = sUmbilical_descr & ""
+                    Else
+                        sSkin_descr = sUmbilical_descr & "乾燥 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_plump") = 0 Then
+                        sSkin_descr = sUmbilical_descr & ""
+                    Else
+                        sSkin_descr = sUmbilical_descr & "飽滿 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_et") = 0 Then
+                        sSkin_descr = sUmbilical_descr & ""
+                    Else
+                        sSkin_descr = sUmbilical_descr & "毒性紅斑 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_pustules") = 0 Then
+                        sSkin_descr = sUmbilical_descr & ""
+                    Else
+                        sSkin_descr = sUmbilical_descr & "膿疱  / "
+                    End If
+                    Select Case adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_color")
+                        Case "Y"
+                            sUmbilical_descr = sUmbilical_descr & "黃 / "
+                        Case "PY"
+                            sUmbilical_descr = sUmbilical_descr & "粉黃 / "
+                        Case "P"
+                            sUmbilical_descr = sUmbilical_descr & "粉紅 / "
+                        Case "W "
+                            sUmbilical_descr = sUmbilical_descr & " 蒼白/ "
+                        Case Else
+                            sUmbilical_descr = sUmbilical_descr & ""
+                    End Select
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice") = 0 Then
+                        sUmbilical_descr = sUmbilical_descr & ""
+                    Else
+                        sUmbilical_descr = sUmbilical_descr & "黃疸指數(mg/dl)" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice").ToString.Trim & " / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim = "" Then
+                        sUmbilical_descr = sUmbilical_descr & ""
+                    Else
+                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim & " / "
+                    End If
+                    '胎記紀錄
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("acrocyanosis_flag") = 0 Then
+                        sBirthmark_descr = sUmbilical_descr & ""
+                    Else
+                        sBirthmark_descr = sUmbilical_descr & "肢端發紺 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("hemangioma_flag") = 0 Then
+                        sBirthmark_descr = sUmbilical_descr & ""
+                    Else
+                        sBirthmark_descr = sUmbilical_descr & "血管瘤 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("vp_flag") = 0 Then
+                        sBirthmark_descr = sUmbilical_descr & ""
+                    Else
+                        sBirthmark_descr = sUmbilical_descr & "血管斑 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("cal_macules_flag") = 0 Then
+                        sBirthmark_descr = sUmbilical_descr & ""
+                    Else
+                        sBirthmark_descr = sUmbilical_descr & "咖啡牛奶斑 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("pigmentation_flag") = 0 Then
+                        sBirthmark_descr = sUmbilical_descr & ""
+                    Else
+                        sBirthmark_descr = sUmbilical_descr & "色斑 / "
+                    End If
+                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim = "" Then
+                        sUmbilical_descr = sUmbilical_descr & ""
+                    Else
+                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim & " / "
+                    End If
+                    '紅疹紀錄
 
                     dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
                     mListBabyBasic.Add(New BabyBasicListDataModel() With {
