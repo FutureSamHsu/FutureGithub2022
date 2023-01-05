@@ -13989,6 +13989,7 @@ Public Class CathayBabyCare
     Public Function N_02_GetBabyBasicList(baby_no As Int32, start_t As String, end_t As String) As String
         '變數宣告
         Dim sSql As String 'SQL 語法
+        Dim sSqlWhere As String = ""
         Dim mBabyBasicList As New GetGetBabyBasicListModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
 
@@ -14000,286 +14001,306 @@ Public Class CathayBabyCare
                 mBabyBasicList.returndescription = "寶寶編號錯誤，請設定一個寶寶編號"
                 Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
                 Return JsonConvert.SerializeObject(mBabyBasicList)
+            Else
+                sSqlWhere = sSqlWhere & " AND bm_no=" & baby_no
             End If
             If String.IsNullOrEmpty(start_t) Then
                 mBabyBasicList.returnstatus = 0
                 mBabyBasicList.returndescription = "查詢起始時間錯誤，請設定一個查詢起始時間"
                 Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
                 Return JsonConvert.SerializeObject(mBabyBasicList)
+            Else
+                If Mid(start_t, 1, 4) <> "1911" Then
+                    sSqlWhere = sSqlWhere & " AND record_t>='" & start_t.Trim & "'"
+                End If
             End If
             If String.IsNullOrEmpty(end_t) Then
                 mBabyBasicList.returnstatus = 0
                 mBabyBasicList.returndescription = "查詢結束時間錯誤，請設定一個查詢結束時間"
                 Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
                 Return JsonConvert.SerializeObject(mBabyBasicList)
+            Else
+                If Mid(end_t, 1, 4) <> "1911" Then
+                    sSqlWhere = sSqlWhere & " AND record_t<='" & end_t.Trim & "'"
+                End If
             End If
             adoConnection.ConnectionString = DbConString(smDbIP)
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
                 '取得寶寶護理紀錄
-                sSql = "SELECT * FROM baby_basic_t ORDER BY record_t DESC"
+                sSql = "SELECT * FROM baby_basic_t WHERE 0=0 " & sSqlWhere & " ORDER BY record_t DESC "
                 Dim adoBabyBasic As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoBabyBasicDataSet As New DataSet
                 Dim nBabyBasicCount As Int32
                 Dim mListBabyBasic As New List(Of BabyBasicListDataModel)
                 adoBabyBasic.Fill(adoBabyBasicDataSet, "baby_basic_t")
                 nBabyBasicCount = adoBabyBasicDataSet.Tables("baby_basic_t").Rows.Count
-                For ni = 0 To nBabyBasicCount - 1
-                    Dim dRecord_t As DateTime
-                    Dim sUmbilical_descr As String = ""
-                    Dim sSkin_descr As String = ""
-                    Dim sBirthmark_descr As String = ""
-                    Dim sRash_descr As String = ""
-                    Dim sModr_descr As String = ""
-                    Dim sInfect_descr As String = ""
-                    '臍部檢查紀錄
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_normal") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & "正常 / "
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "不正常 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_fall_off") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & "臍帶未脫落 / "
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "臍帶已脫落 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_hernia") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & " 有疑似臍疝氣 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_wet") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & "乾燥 / "
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "溼 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_wet") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有分泌物 / "
-                        sUmbilical_descr = sUmbilical_descr & "分泌物:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_exudate") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有淡黃滲液 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_oozing_blood") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有滲血 / "
-                        sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_swelling") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有紅腫 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_peculiar_smell") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有異味 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_polyp") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "有瘜肉 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_descr").ToString.Trim = "" Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_descr").ToString.Trim & " / "
-                    End If
-                    '皮膚狀態
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_peeling") = 0 Then
-                        sSkin_descr = sUmbilical_descr & ""
-                    Else
-                        sSkin_descr = sUmbilical_descr & "脫皮 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_dry") = 0 Then
-                        sSkin_descr = sUmbilical_descr & ""
-                    Else
-                        sSkin_descr = sUmbilical_descr & "乾燥 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_plump") = 0 Then
-                        sSkin_descr = sUmbilical_descr & ""
-                    Else
-                        sSkin_descr = sUmbilical_descr & "飽滿 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_et") = 0 Then
-                        sSkin_descr = sUmbilical_descr & ""
-                    Else
-                        sSkin_descr = sUmbilical_descr & "毒性紅斑 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_pustules") = 0 Then
-                        sSkin_descr = sUmbilical_descr & ""
-                    Else
-                        sSkin_descr = sUmbilical_descr & "膿疱  / "
-                    End If
-                    Select Case adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_color")
-                        Case "Y"
-                            sUmbilical_descr = sUmbilical_descr & "黃 / "
-                        Case "PY"
-                            sUmbilical_descr = sUmbilical_descr & "粉黃 / "
-                        Case "P"
-                            sUmbilical_descr = sUmbilical_descr & "粉紅 / "
-                        Case "W "
-                            sUmbilical_descr = sUmbilical_descr & " 蒼白/ "
-                        Case Else
+                If nBabyBasicCount > 0 Then
+                    For ni = 0 To nBabyBasicCount - 1
+                        Dim dRecord_t As DateTime
+                        Dim sUmbilical_descr As String = ""
+                        Dim sSkin_descr As String = ""
+                        Dim sBirthmark_descr As String = ""
+                        Dim sRash_descr As String = ""
+                        Dim sModr_descr As String = ""
+                        Dim sInfect_descr As String = ""
+                        '臍部檢查紀錄
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_normal") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & "正常 / "
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "不正常 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_fall_off") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & "臍帶未脫落 / "
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "臍帶已脫落 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_hernia") = 0 Then
                             sUmbilical_descr = sUmbilical_descr & ""
-                    End Select
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice") = 0 Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & "黃疸指數(mg/dl)" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice").ToString.Trim & " / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim = "" Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim & " / "
-                    End If
-                    '胎記紀錄
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("acrocyanosis_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "肢端發紺 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("hemangioma_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "血管瘤 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("vp_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "血管斑 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("cal_macules_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "咖啡牛奶斑 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("pigmentation_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "色斑 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim = "" Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim & " / "
-                    End If
-                    '紅疹紀錄
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_face") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "臉 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_hand") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "手 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_foot") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "腳 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_body") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "身體 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim = "" Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
-                    End If
-                    '寶寶感染紀錄
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("url_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "上呼吸道感染 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uti_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "泌尿道感染 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("ot_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "鵝口瘡 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("nc_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "新生兒結膜炎 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("enteroviruses_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "腸病毒 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "紅臀 / "
-                        sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b") & " / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("in_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "新生兒膿皰疹 / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim = "" Then
-                        sUmbilical_descr = sUmbilical_descr & ""
-                    Else
-                        sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("infect_descr").Rows(ni)("rash_descr").ToString.Trim & " / "
-                    End If
-                    '其他(有範圍)
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_flag") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "肛門口紅疹 / "
-                        sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b") & " / "
-                    End If
-                    If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken") = 0 Then
-                        sBirthmark_descr = sUmbilical_descr & ""
-                    Else
-                        sBirthmark_descr = sUmbilical_descr & "肛門口破皮 / "
-                        sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b") & " / "
-                    End If
-                    dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
-                    mListBabyBasic.Add(New BabyBasicListDataModel() With {
-                            .baby_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
-                            .Babybasic_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
-                            .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                            .weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
-                            .height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"),
-                            .head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("head_cm"),
-                            .temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"),
-                            .heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("heartbeat"),
-                            .breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe"),
-                            .breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe_type"),
-                            .activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("activity_level"),
-                            .umbilical_descr = sUmbilical_descr,
-                            .skin_descr = sSkin_descr,
-                            .birthmark_descr = sBirthmark_descr,
-                            .rash_descr = sRash_descr,
-                            .modr_descr = sModr_descr,
-                            .infect_descr = sInfect_descr,
-                            .take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("take_care_descr")
-                            })
-                Next
-                adoConnection.Close()
-                adoConnection.Dispose()
-                adoConnection = Nothing
-                mBabyBasicList.returnstatus = 1
-                mBabyBasicList.returndescription = "成功"
-                mBabyBasicList.babybasiclist = mListBabyBasic
-                Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
-                Return JsonConvert.SerializeObject(mBabyBasicList)
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & " 有疑似臍疝氣 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_wet") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & "乾燥 / "
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "溼 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_wet") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有分泌物 / "
+                            sUmbilical_descr = sUmbilical_descr & "分泌物:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_exudate") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有淡黃滲液 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_oozing_blood") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有滲血 / "
+                            sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_swelling") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有紅腫 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_peculiar_smell") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有異味 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_polyp") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "有瘜肉 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_descr").ToString.Trim = "" Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_descr").ToString.Trim & " / "
+                        End If
+                        '皮膚狀態
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_peeling") = 0 Then
+                            sSkin_descr = sUmbilical_descr & ""
+                        Else
+                            sSkin_descr = sUmbilical_descr & "脫皮 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_dry") = 0 Then
+                            sSkin_descr = sUmbilical_descr & ""
+                        Else
+                            sSkin_descr = sUmbilical_descr & "乾燥 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_plump") = 0 Then
+                            sSkin_descr = sUmbilical_descr & ""
+                        Else
+                            sSkin_descr = sUmbilical_descr & "飽滿 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_et") = 0 Then
+                            sSkin_descr = sUmbilical_descr & ""
+                        Else
+                            sSkin_descr = sUmbilical_descr & "毒性紅斑 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_pustules") = 0 Then
+                            sSkin_descr = sUmbilical_descr & ""
+                        Else
+                            sSkin_descr = sUmbilical_descr & "膿疱  / "
+                        End If
+                        Select Case adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_color")
+                            Case "Y"
+                                sUmbilical_descr = sUmbilical_descr & "黃 / "
+                            Case "PY"
+                                sUmbilical_descr = sUmbilical_descr & "粉黃 / "
+                            Case "P"
+                                sUmbilical_descr = sUmbilical_descr & "粉紅 / "
+                            Case "W "
+                                sUmbilical_descr = sUmbilical_descr & " 蒼白/ "
+                            Case Else
+                                sUmbilical_descr = sUmbilical_descr & ""
+                        End Select
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice") = 0 Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & "黃疸指數(mg/dl)" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice").ToString.Trim & " / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim = "" Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim & " / "
+                        End If
+                        '胎記紀錄
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("acrocyanosis_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "肢端發紺 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("hemangioma_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "血管瘤 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("vp_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "血管斑 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("cal_macules_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "咖啡牛奶斑 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("pigmentation_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "色斑 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim = "" Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim & " / "
+                        End If
+                        '紅疹紀錄
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_face") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "臉 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_hand") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "手 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_foot") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "腳 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_body") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "身體 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim = "" Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
+                        End If
+                        '寶寶感染紀錄
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("url_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "上呼吸道感染 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uti_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "泌尿道感染 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("ot_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "鵝口瘡 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("nc_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "新生兒結膜炎 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("enteroviruses_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "腸病毒 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "紅臀 / "
+                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b") & " / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("in_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "新生兒膿皰疹 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim = "" Then
+                            sUmbilical_descr = sUmbilical_descr & ""
+                        Else
+                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("infect_descr").Rows(ni)("rash_descr").ToString.Trim & " / "
+                        End If
+                        '其他(有範圍)
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_flag") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "肛門口紅疹 / "
+                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b") & " / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken") = 0 Then
+                            sBirthmark_descr = sUmbilical_descr & ""
+                        Else
+                            sBirthmark_descr = sUmbilical_descr & "肛門口破皮 / "
+                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b") & " / "
+                        End If
+                        dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
+                        mListBabyBasic.Add(New BabyBasicListDataModel() With {
+                                .baby_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
+                                .Babybasic_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
+                                .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
+                                .weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
+                                .height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"),
+                                .head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("head_cm"),
+                                .temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"),
+                                .heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("heartbeat"),
+                                .breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe"),
+                                .breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe_type"),
+                                .activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("activity_level"),
+                                .umbilical_descr = sUmbilical_descr,
+                                .skin_descr = sSkin_descr,
+                                .birthmark_descr = sBirthmark_descr,
+                                .rash_descr = sRash_descr,
+                                .modr_descr = sModr_descr,
+                                .infect_descr = sInfect_descr,
+                                .take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("take_care_descr")
+                                })
+                    Next
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyBasicList.returnstatus = 1
+                    mBabyBasicList.returndescription = "成功"
+                    mBabyBasicList.babybasiclist = mListBabyBasic
+                    Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
+                    Return JsonConvert.SerializeObject(mBabyBasicList)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyBasicList.returnstatus = 0
+                    mBabyBasicList.returndescription = "查無寶寶照護紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicList))
+                    Return JsonConvert.SerializeObject(mBabyBasicList)
+                End If
             Else
                 adoConnection.Close()
                 adoConnection.Dispose()
@@ -14294,9 +14315,324 @@ Public Class CathayBabyCare
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[N_02_GetBabyBasicList]" & "[Exception] :" & "baby_no:" & baby_no & "start_t:" & start_t & "end_t:" & end_t & ";" & ex.Message)
             mBabyBasicList.returnstatus = 0
-            mBabyBasicList.returndescription = "取得寶寶照護儀表板資訊異常 : 請聯絡維護工程師"
+            mBabyBasicList.returndescription = "取得寶寶護理紀錄列表資訊異常 : 請聯絡維護工程師"
             Return JsonConvert.SerializeObject(mBabyBasicList)
         End Try
     End Function
+    <WebMethod(Description:="取得寶寶護理紀錄")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_03_GetBabyBasicInfo(baby_no As Int32, babybasic_no As Int32) As String
+        '變數宣告
+        Dim sSql As String 'SQL 語法
+        Dim mBabyBasicInfo As New GetGetBabyBasicInfoModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
 
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step1." & "[Input] :" & "baby_no:" & baby_no & "Babybasic_no:" & babybasic_no)
+            '判斷輸入值
+            If baby_no <= 0 Then
+                mBabyBasicInfo.returnstatus = 0
+                mBabyBasicInfo.returndescription = "寶寶編號錯誤，請設定一個寶寶編號"
+                Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicInfo))
+                Return JsonConvert.SerializeObject(mBabyBasicInfo)
+            End If
+            If babybasic_no <= 0 Then
+                mBabyBasicInfo.returnstatus = 0
+                mBabyBasicInfo.returndescription = "寶寶護理編號錯誤，請設定一個寶寶護理編號"
+                Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicInfo))
+                Return JsonConvert.SerializeObject(mBabyBasicInfo)
+            End If
+
+            adoConnection.ConnectionString = DbConString(smDbIP)
+            adoConnection.Open()
+            If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                '取得寶寶護理紀錄
+                sSql = "SELECT * FROM baby_basic_t WHERE bm_no=" & baby_no & " and no=" & babybasic_no
+                Dim adoBabyBasic As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                Dim adoBabyBasicDataSet As New DataSet
+                Dim nBabyBasicCount As Int32
+                adoBabyBasic.Fill(adoBabyBasicDataSet, "baby_basic_t")
+                nBabyBasicCount = adoBabyBasicDataSet.Tables("baby_basic_t").Rows.Count
+                If nBabyBasicCount > 0 Then
+                    Dim dRecord_t As DateTime
+                    dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
+                    mBabyBasicInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
+                    mBabyBasicInfo.weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("weight_gm")
+                    mBabyBasicInfo.height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("height_cm")
+                    mBabyBasicInfo.head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("head_cm")
+                    mBabyBasicInfo.temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("temperature")
+                    mBabyBasicInfo.heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
+                    mBabyBasicInfo.breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
+                    mBabyBasicInfo.breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_type")
+                    mBabyBasicInfo.breathe_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_descr")
+                    mBabyBasicInfo.activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_level")
+                    mBabyBasicInfo.activity_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_descr")
+                    mBabyBasicInfo.uc_normal = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_normal")
+                    mBabyBasicInfo.uc_fall_off = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_fall_off")
+                    mBabyBasicInfo.uc_hernia = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_hernia")
+                    mBabyBasicInfo.uc_wet = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_wet")
+                    mBabyBasicInfo.uc_secretion = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion")
+                    mBabyBasicInfo.uc_secretion_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_color")
+                    mBabyBasicInfo.uc_secretion_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_quantity")
+                    mBabyBasicInfo.uc_oozing_blood = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_oozing_blood")
+                    mBabyBasicInfo.uc_ob_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_color")
+                    mBabyBasicInfo.uc_ob_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
+                    mBabyBasicInfo.uc_swelling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_quantity")
+                    mBabyBasicInfo.uc_peculiar_smell = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_peculiar_smell")
+                    mBabyBasicInfo.uc_polyp = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_polyp")
+                    mBabyBasicInfo.uc_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_descr")
+                    mBabyBasicInfo.umbilical_cord_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("umbilical_cord_descr")
+                    mBabyBasicInfo.skin_peeling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_peeling")
+                    mBabyBasicInfo.skin_dry = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_dry")
+                    mBabyBasicInfo.skin_plump = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_plump")
+                    mBabyBasicInfo.skin_et = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_et")
+                    mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
+                    mBabyBasicInfo.jaundice = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color")
+                    mBabyBasicInfo.skin_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_descr")
+                    mBabyBasicInfo.acrocyanosis_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("acrocyanosis_flag")
+                    mBabyBasicInfo.hemangioma_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("hemangioma_flag")
+                    mBabyBasicInfo.vp_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("vp_flag")
+                    mBabyBasicInfo.cal_macules_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("cal_macules_flag")
+                    mBabyBasicInfo.pigmentation_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("pigmentation_flag")
+                    mBabyBasicInfo.birthmark = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("birthmark")
+                    mBabyBasicInfo.rash_face = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_face")
+                    mBabyBasicInfo.rash_hand = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_hand")
+                    mBabyBasicInfo.rash_foot = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_foot")
+                    mBabyBasicInfo.rash_body = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_body")
+                    mBabyBasicInfo.rash_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_descr")
+                    mBabyBasicInfo.modr_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("modr_flag")
+                    mBabyBasicInfo.buttock_modr_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_a")
+                    mBabyBasicInfo.buttock_modr_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_b")
+                    mBabyBasicInfo.buttock_rash_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
+                    mBabyBasicInfo.buttock_rash_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_flag")
+                    mBabyBasicInfo.buttock_rash_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_b")
+                    mBabyBasicInfo.buttock_broken = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken")
+                    mBabyBasicInfo.buttock_broken_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_a")
+                    mBabyBasicInfo.buttock_broken_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_b")
+                    mBabyBasicInfo.url_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("url_flag")
+                    mBabyBasicInfo.uti_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uti_flag")
+                    mBabyBasicInfo.ot_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("ot_flag")
+                    mBabyBasicInfo.nc_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("nc_flag")
+                    mBabyBasicInfo.enteroviruses_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("enteroviruses_flag")
+                    mBabyBasicInfo.in_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("in_flag")
+                    mBabyBasicInfo.take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("take_care_descr")
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyBasicInfo.returnstatus = 1
+                    mBabyBasicInfo.returndescription = "成功"
+                    Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicInfo))
+                    Return JsonConvert.SerializeObject(mBabyBasicInfo)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyBasicInfo.returnstatus = 0
+                    mBabyBasicInfo.returndescription = "查無寶寶照護紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicInfo))
+                    Return JsonConvert.SerializeObject(mBabyBasicInfo)
+                End If
+            Else
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                mBabyBasicInfo.returnstatus = 0
+                mBabyBasicInfo.returndescription = "開啟資料庫失敗" 'M0002
+                Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyBasicInfo))
+                Return JsonConvert.SerializeObject(mBabyBasicInfo)
+            End If
+
+
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_03_GetBabyBasicInfo]" & "[Exception] :" & "baby_no:" & baby_no & "Babybasic_no:" & babybasic_no & ";" & ex.Message)
+            mBabyBasicInfo.returnstatus = 0
+            mBabyBasicInfo.returndescription = "取得寶寶護理紀錄資訊異常 : 請聯絡維護工程師"
+            Return JsonConvert.SerializeObject(mBabyBasicInfo)
+        End Try
+    End Function
+    <WebMethod(Description:="取得寶寶奶量紀錄列表")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_04_GetBabyMilkList(baby_no As Int32, start_t As String, end_t As String) As String
+        Dim sSql As String 'SQL 語法
+        Dim sSqlWhere As String = ""
+        Dim mBabyMilkList As New GetGetBabyMilkListModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step1." & "[Input] :" & "baby_no:" & baby_no & "start_t:" & start_t & "end_t:" & end_t)
+            '判斷輸入值
+            If baby_no <= 0 Then
+                mBabyMilkList.returnstatus = 0
+                mBabyMilkList.returndescription = "寶寶編號錯誤，請設定一個寶寶編號"
+                Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                Return JsonConvert.SerializeObject(mBabyMilkList)
+            Else
+                sSqlWhere = sSqlWhere & " AND bm_no=" & baby_no
+            End If
+            If String.IsNullOrEmpty(start_t) Then
+                mBabyMilkList.returnstatus = 0
+                mBabyMilkList.returndescription = "查詢起始時間錯誤，請設定一個查詢起始時間"
+                Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                Return JsonConvert.SerializeObject(mBabyMilkList)
+            Else
+                If Mid(start_t, 1, 4) <> "1911" Then
+                    sSqlWhere = sSqlWhere & " AND breastmilk_start>='" & start_t.Trim & "'"
+                End If
+            End If
+            If String.IsNullOrEmpty(end_t) Then
+                mBabyMilkList.returnstatus = 0
+                mBabyMilkList.returndescription = "查詢結束時間錯誤，請設定一個查詢結束時間"
+                Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                Return JsonConvert.SerializeObject(mBabyMilkList)
+            Else
+                If Mid(end_t, 1, 4) <> "1911" Then
+                    sSqlWhere = sSqlWhere & " AND breastmilk_start<='" & end_t.Trim & "'"
+                End If
+            End If
+            adoConnection.ConnectionString = DbConString(smDbIP)
+            adoConnection.Open()
+            If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                '取得寶寶護理紀錄
+                sSql = "SELECT * FROM baby_milk_t WHERE 0=0 " & sSqlWhere & " ORDER BY breastmilk_start DESC"
+                Dim adoBabyMilk As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                Dim adoBabyMilkDataSet As New DataSet
+                Dim nBabyMilkCount As Int32
+                Dim mListBabyMilk As New List(Of BabyMilkListDataModel)
+                adoBabyMilk.Fill(adoBabyMilkDataSet, "baby_milk_t")
+                nBabyMilkCount = adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count
+                If nBabyMilkCount > 0 Then
+                    For ni = 0 To nBabyMilkCount - 1
+                        Dim dRecord_t As DateTime
+                        dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("breastmilk_start")
+                        mListBabyMilk.Add(New BabyMilkListDataModel() With {
+                                .baby_no = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
+                                .babymilk_no = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("no"),
+                                .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
+                                .feeding_setting = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("feeding_setting"),
+                                .milk_minutes = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_minutes"),
+                                .milk_brand = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_brand"),
+                                .milk_type = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_type"),
+                                .milk_total = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_total"),
+                                .milk_way = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_way"),
+                                .overflowing = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("overflowing"),
+                                .spit_milk = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("spit_milk"),
+                                .suck_swallow = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("suck_swallow")
+                                })
+                    Next
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyMilkList.returnstatus = 1
+                    mBabyMilkList.returndescription = "成功"
+                    mBabyMilkList.babymilklist = mListBabyMilk
+                    Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                    Return JsonConvert.SerializeObject(mBabyMilkList)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyMilkList.returnstatus = 0
+                    mBabyMilkList.returndescription = "查無寶寶奶量紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                    Return JsonConvert.SerializeObject(mBabyMilkList)
+                End If
+            Else
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                mBabyMilkList.returnstatus = 0
+                mBabyMilkList.returndescription = "開啟資料庫失敗" 'M0002
+                Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkList))
+                Return JsonConvert.SerializeObject(mBabyMilkList)
+            End If
+
+
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_04_GetBabyMilkList]" & "[Exception] :" & "baby_no:" & baby_no & "start_t:" & start_t & "end_t:" & end_t & ";" & ex.Message)
+            mBabyMilkList.returnstatus = 0
+            mBabyMilkList.returndescription = "取得寶寶奶量紀錄列表資訊異常 : 請聯絡維護工程師"
+            Return JsonConvert.SerializeObject(mBabyMilkList)
+        End Try
+    End Function
+    <WebMethod(Description:="取得寶寶奶量紀錄")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_05_GetBabyMilkInfo(baby_no As Int32, babymilk_no As Int32) As String
+        '變數宣告
+        Dim sSql As String 'SQL 語法
+        Dim mBabyMilkInfo As New GetGetBabyMilkInfoModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step1." & "[Input] :" & "baby_no:" & baby_no & "babymilk_no:" & babymilk_no)
+            '判斷輸入值
+            If baby_no <= 0 Then
+                mBabyMilkInfo.returnstatus = 0
+                mBabyMilkInfo.returndescription = "寶寶編號錯誤，請設定一個寶寶編號"
+                Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkInfo))
+                Return JsonConvert.SerializeObject(mBabyMilkInfo)
+            End If
+            If babymilk_no <= 0 Then
+                mBabyMilkInfo.returnstatus = 0
+                mBabyMilkInfo.returndescription = "寶寶奶量編號錯誤，請設定一個奶量編號"
+                Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkInfo))
+                Return JsonConvert.SerializeObject(mBabyMilkInfo)
+            End If
+
+            adoConnection.ConnectionString = DbConString(smDbIP)
+            adoConnection.Open()
+            If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                '取得奶量紀錄
+                sSql = "SELECT * FROM baby_milk_t WHERE bm_no=" & baby_no & " and no=" & babymilk_no
+                Dim adoBabyMilk As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                Dim adoBabyMilkDataSet As New DataSet
+                Dim nBabyMilkCount As Int32
+                adoBabyMilk.Fill(adoBabyMilkDataSet, "baby_milk_t")
+                nBabyMilkCount = adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count
+                If nBabyMilkCount > 0 Then
+                    Dim dRecord_t As DateTime
+                    dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("dRecord_t")
+                    mBabyMilkInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
+                    mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting")
+                    mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way")
+                    mBabyMilkInfo.milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_brand")
+                    mBabyMilkInfo.milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_type")
+                    mBabyMilkInfo.milk_total = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_total")
+                    mBabyMilkInfo.breastmilk_start = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
+                    mBabyMilkInfo.breastmil_end = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmil_end")
+                    mBabyMilkInfo.milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_minutes")
+                    mBabyMilkInfo.overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("overflowing")
+                    mBabyMilkInfo.spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("spit_milk")
+                    mBabyMilkInfo.suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("suck_swallow")
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyMilkInfo.returnstatus = 1
+                    mBabyMilkInfo.returndescription = "成功"
+                    Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkInfo))
+                    Return JsonConvert.SerializeObject(mBabyMilkInfo)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mBabyMilkInfo.returnstatus = 0
+                    mBabyMilkInfo.returndescription = "查無寶寶奶量紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkInfo))
+                    Return JsonConvert.SerializeObject(mBabyMilkInfo)
+                End If
+            Else
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                mBabyMilkInfo.returnstatus = 0
+                mBabyMilkInfo.returndescription = "開啟資料庫失敗" 'M0002
+                Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyMilkInfo))
+                Return JsonConvert.SerializeObject(mBabyMilkInfo)
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_05_GetBabyMilkInfo]" & "[Exception] :" & "baby_no:" & baby_no & "babymilk_no:" & babymilk_no & ";" & ex.Message)
+            mBabyMilkInfo.returnstatus = 0
+            mBabyMilkInfo.returndescription = "取得寶寶奶量紀錄資訊異常 : 請聯絡維護工程師"
+            Return JsonConvert.SerializeObject(mBabyMilkInfo)
+        End Try
+    End Function
 End Class
