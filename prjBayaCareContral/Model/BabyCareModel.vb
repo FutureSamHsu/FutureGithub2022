@@ -1022,7 +1022,7 @@ Public Class BabyListDataModel
     Public Property days_of_birth As String
     Public Property check_in_t As String
     Public Property check_out_t As String
-
+    Public Property parity_order As Int32
 End Class
 Public Class GetGetBabyBasicListModel
     Public Property returnstatus As Int32
@@ -1150,5 +1150,69 @@ Public Class GetGetBabyMilkInfoModel
     Public Property overflowing As String
     Public Property spit_milk As String
     Public Property suck_swallow As String
-
+End Class
+Public Class SetBabyBasicInfoModel
+    Public Property operatemode As String
+    Public Property baby_no As Int32
+    Public Property babybasic_no As Int32
+    Public Property record_t As String
+    Public Property weight_gm As Int32
+    Public Property height_cm As Double
+    Public Property head_cm As Double
+    Public Property temperature As Double
+    Public Property heartbeat As Int32
+    Public Property breathe As Int32
+    Public Property breathe_type As String
+    Public Property breathe_descr As String
+    Public Property activity_level As String
+    Public Property activity_descr As String
+    Public Property uc_normal As Int32
+    Public Property uc_fall_off As Int32
+    Public Property uc_hernia As Int32
+    Public Property uc_wet As Int32
+    Public Property uc_secretion As Int32
+    Public Property uc_secretion_color As String
+    Public Property uc_secretion_quantity As String
+    Public Property uc_oozing_blood As Int32
+    Public Property uc_ob_color As String
+    Public Property uc_ob_quantity As String
+    Public Property uc_swelling As Int32
+    Public Property uc_peculiar_smell As Int32
+    Public Property uc_polyp As Int32
+    Public Property uc_descr As String
+    Public Property umbilical_cord_descr As String
+    Public Property skin_peeling As Int32
+    Public Property skin_dry As Int32
+    Public Property skin_plump As Int32
+    Public Property skin_et As Int32
+    Public Property skin_color As String
+    Public Property jaundice As Int32
+    Public Property skin_descr As String
+    Public Property acrocyanosis_flag As Int32
+    Public Property hemangioma_flag As Int32
+    Public Property vp_flag As Int32
+    Public Property cal_macules_flag As Int32
+    Public Property pigmentation_flag As Int32
+    Public Property birthmark As String
+    Public Property rash_face As Int32
+    Public Property rash_hand As Int32
+    Public Property rash_foot As Int32
+    Public Property rash_body As Int32
+    Public Property rash_descr As String
+    Public Property modr_flag As Int32
+    Public Property buttock_modr_a As Double
+    Public Property buttock_modr_b As Double
+    Public Property buttock_rash_flag As Int32
+    Public Property buttock_rash_a As Double
+    Public Property buttock_rash_b As Double
+    Public Property buttock_broken As Int32
+    Public Property buttock_broken_a As Double
+    Public Property buttock_broken_b As Double
+    Public Property url_flag As Int32
+    Public Property uti_flag As Int32
+    Public Property ot_flag As Int32
+    Public Property nc_flag As Int32
+    Public Property enteroviruses_flag As Int32
+    Public Property in_flag As Int32
+    Public Property take_care_descr As String
 End Class

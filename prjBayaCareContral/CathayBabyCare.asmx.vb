@@ -13933,7 +13933,8 @@ Public Class CathayBabyCare
                                         .milk_record_t = dMilk_record_t.ToString("yyyy-MM-dd HH:mm:ss"),
                                         .days_of_birth = nDaysOfBirth,
                                         .check_in_t = dCheckIn.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .check_out_t = dCheckOut.ToString("yyyy-MM-dd HH:mm:ss")
+                                        .check_out_t = dCheckOut.ToString("yyyy-MM-dd HH:mm:ss"),
+                                        .parity_order = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("parity_order")
                                         })
                             Next
                         Else
@@ -14635,4 +14636,324 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mBabyMilkInfo)
         End Try
     End Function
+    <WebMethod(Description:="設定寶寶護理資料明細")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_06_SetBabyBasicInfo(sJsonString As String) As String
+        Dim mReturn As New GetReturnSatusModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+        Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim mMessage As New messagecode_t
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step1." & "[Input] :" & sJsonString)
+            '判斷是否有輸入資料
+            If String.IsNullOrEmpty(sJsonString) Then
+                mReturn.returnstatus = 0
+                mReturn.returndescription = "編輯資料錯誤，請輸入編輯資料" 'M1015
+                Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                Return JsonConvert.SerializeObject(mReturn)
+            Else
+                '進行JSON 字串解析
+                Dim objJoson As JObject
+                objJoson = JsonConvert.DeserializeObject(Of JObject)(sJsonString)
+
+                '取得編輯資料
+                Dim mSetBabyBasicInfo As New SetBabyBasicInfoModel
+                mSetBabyBasicInfo.operatemode = objJoson("operatemode")
+                mSetBabyBasicInfo.baby_no = objJoson("baby_no")
+                mSetBabyBasicInfo.babybasic_no = objJoson("babybasic_no")
+                mSetBabyBasicInfo.record_t = objJoson("record_t")
+                mSetBabyBasicInfo.weight_gm = objJoson("weight_gm")
+                mSetBabyBasicInfo.height_cm = objJoson("height_cm")
+                mSetBabyBasicInfo.head_cm = objJoson("head_cm")
+                mSetBabyBasicInfo.temperature = objJoson("temperature")
+                mSetBabyBasicInfo.heartbeat = objJoson("heartbeat")
+                mSetBabyBasicInfo.breathe = objJoson("breathe")
+                mSetBabyBasicInfo.breathe_type = objJoson("breathe_type")
+                mSetBabyBasicInfo.breathe_descr = objJoson("breathe_descr")
+                mSetBabyBasicInfo.activity_level = objJoson("activity_level")
+                mSetBabyBasicInfo.activity_descr = objJoson("activity_descr")
+                mSetBabyBasicInfo.uc_normal = objJoson("uc_normal")
+                mSetBabyBasicInfo.uc_fall_off = objJoson("uc_fall_off")
+                mSetBabyBasicInfo.uc_hernia = objJoson("uc_hernia")
+                mSetBabyBasicInfo.uc_wet = objJoson("uc_wet")
+                mSetBabyBasicInfo.uc_secretion = objJoson("uc_secretion")
+                mSetBabyBasicInfo.uc_secretion_color = objJoson("uc_secretion_color")
+                mSetBabyBasicInfo.uc_secretion_quantity = objJoson("uc_secretion_quantity")
+                mSetBabyBasicInfo.uc_oozing_blood = objJoson("uc_oozing_blood")
+                mSetBabyBasicInfo.uc_ob_color = objJoson("uc_ob_color")
+                mSetBabyBasicInfo.uc_ob_quantity = objJoson("uc_ob_quantity")
+                mSetBabyBasicInfo.uc_swelling = objJoson("uc_swelling")
+                mSetBabyBasicInfo.uc_peculiar_smell = objJoson("uc_peculiar_smell")
+                mSetBabyBasicInfo.uc_polyp = objJoson("uc_polyp")
+                mSetBabyBasicInfo.uc_descr = objJoson("uc_descr")
+                mSetBabyBasicInfo.skin_peeling = objJoson("skin_peeling")
+                mSetBabyBasicInfo.skin_dry = objJoson("skin_dry")
+                mSetBabyBasicInfo.skin_plump = objJoson("skin_plump")
+                mSetBabyBasicInfo.skin_et = objJoson("skin_et")
+                mSetBabyBasicInfo.skin_color = objJoson("skin_color")
+                mSetBabyBasicInfo.jaundice = objJoson("jaundice")
+                mSetBabyBasicInfo.skin_descr = objJoson("skin_descr")
+                mSetBabyBasicInfo.acrocyanosis_flag = objJoson("acrocyanosis_flag")
+                mSetBabyBasicInfo.hemangioma_flag = objJoson("hemangioma_flag")
+                mSetBabyBasicInfo.vp_flag = objJoson("vp_flag")
+                mSetBabyBasicInfo.cal_macules_flag = objJoson("cal_macules_flag")
+                mSetBabyBasicInfo.pigmentation_flag = objJoson("pigmentation_flag")
+                mSetBabyBasicInfo.birthmark = objJoson("birthmark")
+                mSetBabyBasicInfo.rash_face = objJoson("rash_face")
+                mSetBabyBasicInfo.rash_hand = objJoson("rash_hand")
+                mSetBabyBasicInfo.rash_foot = objJoson("rash_foot")
+                mSetBabyBasicInfo.rash_body = objJoson("rash_body")
+                mSetBabyBasicInfo.rash_descr = objJoson("rash_descr")
+                mSetBabyBasicInfo.modr_flag = objJoson("modr_flag")
+                mSetBabyBasicInfo.buttock_modr_a = objJoson("buttock_modr_a")
+                mSetBabyBasicInfo.buttock_modr_b = objJoson("buttock_modr_b")
+                mSetBabyBasicInfo.buttock_rash_flag = objJoson("buttock_rash_flag")
+                mSetBabyBasicInfo.buttock_rash_a = objJoson("buttock_rash_a")
+                mSetBabyBasicInfo.buttock_rash_b = objJoson("buttock_rash_b")
+                mSetBabyBasicInfo.buttock_broken = objJoson("buttock_broken")
+                mSetBabyBasicInfo.buttock_broken_a = objJoson("buttock_broken_a")
+                mSetBabyBasicInfo.buttock_broken_b = objJoson("buttock_broken_b")
+                mSetBabyBasicInfo.url_flag = objJoson("url_flag")
+                mSetBabyBasicInfo.uti_flag = objJoson("uti_flag")
+                mSetBabyBasicInfo.ot_flag = objJoson("ot_flag")
+                mSetBabyBasicInfo.nc_flag = objJoson("nc_flag")
+                mSetBabyBasicInfo.enteroviruses_flag = objJoson("enteroviruses_flag")
+                mSetBabyBasicInfo.in_flag = objJoson("in_flag")
+                mSetBabyBasicInfo.take_care_descr = objJoson("take_care_descr")
+
+                '欄位判斷
+                If mSetBabyBasicInfo.operatemode.Trim <> "C" And mSetBabyBasicInfo.operatemode.Trim <> "U" And mSetBabyBasicInfo.operatemode.Trim <> "D" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式" 'M1017
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyBasicInfo.baby_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶編號錯誤，請輸入正確的寶寶編號"
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyBasicInfo.babybasic_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶護理編號錯誤，請輸入正確的寶寶護理編號"
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If IsDate(mSetBabyBasicInfo.record_t) = False Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶護理時間錯誤，請輸入正確的寶寶護理時間"
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+
+                '編輯資料
+                adoConnection.ConnectionString = DbConString(smDbIP)
+                adoConnection.Open()
+                If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                    Dim sSql As String = ""
+                    If mSetBabyBasicInfo.operatemode = "C" Then
+                        sSql = "SELECT * FROM baby_basic_t WHERE no=0"
+                    ElseIf mSetBabyBasicInfo.operatemode = "U" Or mSetBabyBasicInfo.operatemode = "D" Then
+                        sSql = "SELECT * FROM baby_basic_t WHERE bm_no =" & mSetBabyBasicInfo.baby_no & " AND no=" & mSetBabyBasicInfo.babybasic_no
+                    End If
+
+                    Dim adoDaBabyBasic As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsBabyBasic As New DataSet
+                    Dim adoDataRowBabyBasic As DataRow
+                    Dim adoCbBabyBasic As New MySqlConnector.MySqlCommandBuilder(adoDaBabyBasic)
+                    adoDaBabyBasic.Fill(adoDsBabyBasic, "baby_basic_t")
+                    Dim nBabyBasicCnt As Long = adoDsBabyBasic.Tables("baby_basic_t").Rows.Count
+                    If mSetBabyBasicInfo.operatemode = "U" Or mSetBabyBasicInfo.operatemode = "D" Then
+                        If nBabyBasicCnt = 0 Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReturn.returnstatus = 0
+                            mReturn.returndescription = "查無寶寶護理資料，請重新編輯"
+                            Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                            Return JsonConvert.SerializeObject(mReturn)
+                        End If
+                    End If
+                    If mSetBabyBasicInfo.operatemode = "C" Then
+                        '新增住房資料
+                        adoDaBabyBasic.InsertCommand = adoCbBabyBasic.GetInsertCommand()
+                        adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").NewRow
+                        adoDataRowBabyBasic("bm_no") = mSetBabyBasicInfo.baby_no
+                        adoDataRowBabyBasic("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
+                        adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
+                        adoDataRowBabyBasic("head_cm") = mSetBabyBasicInfo.head_cm
+                        adoDataRowBabyBasic("temperature") = mSetBabyBasicInfo.temperature
+                        adoDataRowBabyBasic("heartbeat") = mSetBabyBasicInfo.heartbeat
+                        adoDataRowBabyBasic("breathe") = mSetBabyBasicInfo.breathe
+                        adoDataRowBabyBasic("breathe_type") = mSetBabyBasicInfo.breathe_type
+                        adoDataRowBabyBasic("breathe_descr") = mSetBabyBasicInfo.breathe_descr
+                        adoDataRowBabyBasic("activity_level") = mSetBabyBasicInfo.activity_level
+                        adoDataRowBabyBasic("activity_descr") = mSetBabyBasicInfo.activity_descr
+                        adoDataRowBabyBasic("uc_normal") = mSetBabyBasicInfo.uc_normal
+                        adoDataRowBabyBasic("uc_fall_off") = mSetBabyBasicInfo.uc_fall_off
+                        adoDataRowBabyBasic("uc_hernia") = mSetBabyBasicInfo.uc_hernia
+                        adoDataRowBabyBasic("uc_wet") = mSetBabyBasicInfo.uc_wet
+                        adoDataRowBabyBasic("uc_secretion") = mSetBabyBasicInfo.uc_secretion
+                        adoDataRowBabyBasic("uc_secretion_color") = mSetBabyBasicInfo.uc_secretion_color
+                        adoDataRowBabyBasic("uc_secretion_quantity") = mSetBabyBasicInfo.uc_secretion_quantity
+                        adoDataRowBabyBasic("uc_oozing_blood") = mSetBabyBasicInfo.uc_oozing_blood
+                        adoDataRowBabyBasic("uc_ob_color") = mSetBabyBasicInfo.uc_ob_color
+                        adoDataRowBabyBasic("uc_ob_quantity") = mSetBabyBasicInfo.uc_ob_quantity
+                        adoDataRowBabyBasic("uc_swelling") = mSetBabyBasicInfo.uc_swelling
+                        adoDataRowBabyBasic("uc_peculiar_smell") = mSetBabyBasicInfo.uc_peculiar_smell
+                        adoDataRowBabyBasic("uc_polyp") = mSetBabyBasicInfo.uc_polyp
+                        adoDataRowBabyBasic("uc_descr") = mSetBabyBasicInfo.uc_descr
+                        adoDataRowBabyBasic("skin_peeling") = mSetBabyBasicInfo.skin_peeling
+                        adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
+                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_plump
+                        adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
+                        adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
+                        adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
+                        adoDataRowBabyBasic("acrocyanosis_flag") = mSetBabyBasicInfo.acrocyanosis_flag
+                        adoDataRowBabyBasic("hemangioma_flag") = mSetBabyBasicInfo.hemangioma_flag
+                        adoDataRowBabyBasic("vp_flag") = mSetBabyBasicInfo.vp_flag
+                        adoDataRowBabyBasic("cal_macules_flag") = mSetBabyBasicInfo.cal_macules_flag
+                        adoDataRowBabyBasic("pigmentation_flag") = mSetBabyBasicInfo.pigmentation_flag
+                        adoDataRowBabyBasic("birthmark") = mSetBabyBasicInfo.birthmark
+                        adoDataRowBabyBasic("rash_face") = mSetBabyBasicInfo.rash_face
+                        adoDataRowBabyBasic("rash_hand") = mSetBabyBasicInfo.rash_hand
+                        adoDataRowBabyBasic("rash_foot") = mSetBabyBasicInfo.rash_foot
+                        adoDataRowBabyBasic("rash_body") = mSetBabyBasicInfo.rash_body
+                        adoDataRowBabyBasic("rash_descr") = mSetBabyBasicInfo.rash_descr
+                        adoDataRowBabyBasic("modr_flag") = mSetBabyBasicInfo.modr_flag
+                        adoDataRowBabyBasic("buttock_modr_a") = mSetBabyBasicInfo.buttock_modr_a
+                        adoDataRowBabyBasic("buttock_modr_b") = mSetBabyBasicInfo.buttock_modr_b
+                        adoDataRowBabyBasic("buttock_rash_flag") = mSetBabyBasicInfo.buttock_rash_flag
+                        adoDataRowBabyBasic("buttock_rash_a") = mSetBabyBasicInfo.buttock_rash_a
+                        adoDataRowBabyBasic("buttock_rash_b") = mSetBabyBasicInfo.buttock_rash_b
+                        adoDataRowBabyBasic("buttock_broken") = mSetBabyBasicInfo.buttock_broken
+                        adoDataRowBabyBasic("buttock_broken_a") = mSetBabyBasicInfo.buttock_broken_a
+                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.buttock_broken_b
+                        adoDataRowBabyBasic("uti_flag") = mSetBabyBasicInfo.uti_flag
+                        adoDataRowBabyBasic("ot_flag") = mSetBabyBasicInfo.ot_flag
+                        adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
+                        adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
+                        adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
+                        adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
+                        adoDsBabyBasic.Tables("baby_basic_t").Rows.Add(adoDataRowBabyBasic)
+                        adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
+                        adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
+                    ElseIf mSetBabyBasicInfo.operatemode = "U" Then
+                        '新更新住房資料
+                        adoDaBabyBasic.UpdateCommand = adoCbBabyBasic.GetUpdateCommand
+                        adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").Rows(0)
+                        adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
+                        adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
+                        adoDataRowBabyBasic("head_cm") = mSetBabyBasicInfo.head_cm
+                        adoDataRowBabyBasic("temperature") = mSetBabyBasicInfo.temperature
+                        adoDataRowBabyBasic("heartbeat") = mSetBabyBasicInfo.heartbeat
+                        adoDataRowBabyBasic("breathe") = mSetBabyBasicInfo.breathe
+                        adoDataRowBabyBasic("breathe_type") = mSetBabyBasicInfo.breathe_type
+                        adoDataRowBabyBasic("breathe_descr") = mSetBabyBasicInfo.breathe_descr
+                        adoDataRowBabyBasic("activity_level") = mSetBabyBasicInfo.activity_level
+                        adoDataRowBabyBasic("activity_descr") = mSetBabyBasicInfo.activity_descr
+                        adoDataRowBabyBasic("uc_normal") = mSetBabyBasicInfo.uc_normal
+                        adoDataRowBabyBasic("uc_fall_off") = mSetBabyBasicInfo.uc_fall_off
+                        adoDataRowBabyBasic("uc_hernia") = mSetBabyBasicInfo.uc_hernia
+                        adoDataRowBabyBasic("uc_wet") = mSetBabyBasicInfo.uc_wet
+                        adoDataRowBabyBasic("uc_secretion") = mSetBabyBasicInfo.uc_secretion
+                        adoDataRowBabyBasic("uc_secretion_color") = mSetBabyBasicInfo.uc_secretion_color
+                        adoDataRowBabyBasic("uc_secretion_quantity") = mSetBabyBasicInfo.uc_secretion_quantity
+                        adoDataRowBabyBasic("uc_oozing_blood") = mSetBabyBasicInfo.uc_oozing_blood
+                        adoDataRowBabyBasic("uc_ob_color") = mSetBabyBasicInfo.uc_ob_color
+                        adoDataRowBabyBasic("uc_ob_quantity") = mSetBabyBasicInfo.uc_ob_quantity
+                        adoDataRowBabyBasic("uc_swelling") = mSetBabyBasicInfo.uc_swelling
+                        adoDataRowBabyBasic("uc_peculiar_smell") = mSetBabyBasicInfo.uc_peculiar_smell
+                        adoDataRowBabyBasic("uc_polyp") = mSetBabyBasicInfo.uc_polyp
+                        adoDataRowBabyBasic("uc_descr") = mSetBabyBasicInfo.uc_descr
+                        adoDataRowBabyBasic("skin_peeling") = mSetBabyBasicInfo.skin_peeling
+                        adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
+                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_plump
+                        adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
+                        adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
+                        adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
+                        adoDataRowBabyBasic("acrocyanosis_flag") = mSetBabyBasicInfo.acrocyanosis_flag
+                        adoDataRowBabyBasic("hemangioma_flag") = mSetBabyBasicInfo.hemangioma_flag
+                        adoDataRowBabyBasic("vp_flag") = mSetBabyBasicInfo.vp_flag
+                        adoDataRowBabyBasic("cal_macules_flag") = mSetBabyBasicInfo.cal_macules_flag
+                        adoDataRowBabyBasic("pigmentation_flag") = mSetBabyBasicInfo.pigmentation_flag
+                        adoDataRowBabyBasic("birthmark") = mSetBabyBasicInfo.birthmark
+                        adoDataRowBabyBasic("rash_face") = mSetBabyBasicInfo.rash_face
+                        adoDataRowBabyBasic("rash_hand") = mSetBabyBasicInfo.rash_hand
+                        adoDataRowBabyBasic("rash_foot") = mSetBabyBasicInfo.rash_foot
+                        adoDataRowBabyBasic("rash_body") = mSetBabyBasicInfo.rash_body
+                        adoDataRowBabyBasic("rash_descr") = mSetBabyBasicInfo.rash_descr
+                        adoDataRowBabyBasic("modr_flag") = mSetBabyBasicInfo.modr_flag
+                        adoDataRowBabyBasic("buttock_modr_a") = mSetBabyBasicInfo.buttock_modr_a
+                        adoDataRowBabyBasic("buttock_modr_b") = mSetBabyBasicInfo.buttock_modr_b
+                        adoDataRowBabyBasic("buttock_rash_flag") = mSetBabyBasicInfo.buttock_rash_flag
+                        adoDataRowBabyBasic("buttock_rash_a") = mSetBabyBasicInfo.buttock_rash_a
+                        adoDataRowBabyBasic("buttock_rash_b") = mSetBabyBasicInfo.buttock_rash_b
+                        adoDataRowBabyBasic("buttock_broken") = mSetBabyBasicInfo.buttock_broken
+                        adoDataRowBabyBasic("buttock_broken_a") = mSetBabyBasicInfo.buttock_broken_a
+                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.buttock_broken_b
+                        adoDataRowBabyBasic("uti_flag") = mSetBabyBasicInfo.uti_flag
+                        adoDataRowBabyBasic("ot_flag") = mSetBabyBasicInfo.ot_flag
+                        adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
+                        adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
+                        adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
+                        adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
+                        adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
+                        adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
+                    ElseIf mSetBabyBasicInfo.operatemode = "D" Then
+                        '新更新住房資料
+                        adoDaBabyBasic.UpdateCommand = adoCbBabyBasic.GetUpdateCommand
+                        adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").Rows(0)
+                        adoDataRowBabyBasic("del_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
+                        adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
+                    End If
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    If mSetBabyBasicInfo.operatemode = "C" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料新增完成"
+                    ElseIf mSetBabyBasicInfo.operatemode = "U" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料更新完成"
+                    Else
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料刪除完成"
+                    End If
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "資料庫開啟失敗" 'M0002
+                    Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "[Exception] :" & sJsonString & ";" & ex.Message)
+            mReturn.returnstatus = 0
+            mReturn.returndescription = "設定寶寶護理資料異常 : 請聯絡維護工程師" 'M0004
+            Return JsonConvert.SerializeObject(mReturn)
+        End Try
+    End Function
+
 End Class
