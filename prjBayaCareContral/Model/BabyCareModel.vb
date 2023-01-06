@@ -1079,7 +1079,6 @@ Public Class GetGetBabyBasicInfoModel
     Public Property uc_peculiar_smell As Int32
     Public Property uc_polyp As Int32
     Public Property uc_descr As String
-    Public Property umbilical_cord_descr As String
     Public Property skin_peeling As Int32
     Public Property skin_dry As Int32
     Public Property skin_plump As Int32
@@ -1180,7 +1179,6 @@ Public Class SetBabyBasicInfoModel
     Public Property uc_peculiar_smell As Int32
     Public Property uc_polyp As Int32
     Public Property uc_descr As String
-    Public Property umbilical_cord_descr As String
     Public Property skin_peeling As Int32
     Public Property skin_dry As Int32
     Public Property skin_plump As Int32

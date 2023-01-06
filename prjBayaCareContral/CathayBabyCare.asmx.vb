@@ -14382,7 +14382,6 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.uc_peculiar_smell = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_peculiar_smell")
                     mBabyBasicInfo.uc_polyp = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_polyp")
                     mBabyBasicInfo.uc_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_descr")
-                    mBabyBasicInfo.umbilical_cord_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("umbilical_cord_descr")
                     mBabyBasicInfo.skin_peeling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_peeling")
                     mBabyBasicInfo.skin_dry = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_dry")
                     mBabyBasicInfo.skin_plump = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_plump")
