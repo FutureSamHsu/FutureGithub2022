@@ -1216,3 +1216,20 @@ Public Class SetBabyBasicInfoModel
     Public Property in_flag As Int32
     Public Property take_care_descr As String
 End Class
+Public Class SetBabyMilkInfoModel
+    Public Property operatemode As String
+    Public Property baby_no As Int32
+    Public Property babymilk_no As Int32
+    Public Property feeding_setting As String
+    Public Property milk_way As String
+    Public Property milk_brand As String
+    Public Property milk_type As String
+    Public Property milk_total As Int32
+    Public Property breastmilk_start As String
+    Public Property breastmil_end As String
+    Public Property milk_minutes As Int32
+    Public Property overflowing As String
+    Public Property spit_milk As String
+    Public Property suck_swallow As String
+
+End Class

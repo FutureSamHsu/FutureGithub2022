@@ -14641,8 +14641,6 @@ Public Class CathayBabyCare
     Public Function N_06_SetBabyBasicInfo(sJsonString As String) As String
         Dim mReturn As New GetReturnSatusModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
-        Dim wsWeakControl As New WeakControl.CathayWeakControl()
-        Dim mMessage As New messagecode_t
 
         Try
             Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "step1." & "[Input] :" & sJsonString)
@@ -14952,6 +14950,179 @@ Public Class CathayBabyCare
             Call WriteLogFile(smLogFilePath, "[N_06_SetBabyBasicInfo]" & "[Exception] :" & sJsonString & ";" & ex.Message)
             mReturn.returnstatus = 0
             mReturn.returndescription = "設定寶寶護理資料異常 : 請聯絡維護工程師" 'M0004
+            Return JsonConvert.SerializeObject(mReturn)
+        End Try
+    End Function
+    <WebMethod(Description:="設定寶寶奶量資料明細")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_07_SetBabyMilkInfo(sJsonString As String) As String
+        Dim mReturn As New GetReturnSatusModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step1." & "[Input] :" & sJsonString)
+            '判斷是否有輸入資料
+            If String.IsNullOrEmpty(sJsonString) Then
+                mReturn.returnstatus = 0
+                mReturn.returndescription = "編輯資料錯誤，請輸入編輯資料" 'M1015
+                Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                Return JsonConvert.SerializeObject(mReturn)
+            Else
+                '進行JSON 字串解析
+                Dim objJoson As JObject
+                objJoson = JsonConvert.DeserializeObject(Of JObject)(sJsonString)
+
+                '取得編輯資料
+                Dim mSetBabyMilkInfo As New SetBabyMilkInfoModel
+                mSetBabyMilkInfo.operatemode = objJoson("operatemode")
+                mSetBabyMilkInfo.baby_no = objJoson("baby_no")
+                mSetBabyMilkInfo.babymilk_no = objJoson("babymilk_no")
+                mSetBabyMilkInfo.feeding_setting = objJoson("feeding_setting")
+                mSetBabyMilkInfo.milk_way = objJoson("milk_way")
+                mSetBabyMilkInfo.milk_brand = objJoson("milk_brand")
+                mSetBabyMilkInfo.milk_type = objJoson("milk_type")
+                mSetBabyMilkInfo.milk_total = objJoson("milk_total")
+                mSetBabyMilkInfo.breastmilk_start = objJoson("breastmilk_start")
+                mSetBabyMilkInfo.breastmil_end = objJoson("breastmil_end")
+                mSetBabyMilkInfo.milk_minutes = objJoson("milk_minutes")
+                mSetBabyMilkInfo.overflowing = objJoson("overflowing")
+                mSetBabyMilkInfo.spit_milk = objJoson("spit_milk")
+                mSetBabyMilkInfo.suck_swallow = objJoson("suck_swallow")
+
+                '欄位判斷
+                If mSetBabyMilkInfo.operatemode.Trim <> "C" And mSetBabyMilkInfo.operatemode.Trim <> "U" And mSetBabyMilkInfo.operatemode.Trim <> "D" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式" 'M1017
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.baby_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶編號錯誤，請輸入正確的寶寶編號"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.babymilk_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶奶量編號錯誤，請輸入正確的寶寶奶量編號"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If IsDate(mSetBabyMilkInfo.breastmilk_start) = False Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "親餵(喝奶)時間錯誤，請輸入正確的親餵(喝奶)時間"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+
+                '編輯資料
+                adoConnection.ConnectionString = DbConString(smDbIP)
+                adoConnection.Open()
+                If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                    Dim sSql As String = ""
+                    If mSetBabyMilkInfo.operatemode = "C" Then
+                        sSql = "SELECT * FROM baby_milk_t WHERE no=0"
+                    ElseIf mSetBabyMilkInfo.operatemode = "U" Or mSetBabyMilkInfo.operatemode = "D" Then
+                        sSql = "SELECT * FROM baby_milk_t WHERE bm_no =" & mSetBabyMilkInfo.baby_no & " AND no=" & mSetBabyMilkInfo.babymilk_no
+                    End If
+
+                    Dim adoDaBabyMilk As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsBabyMilk As New DataSet
+                    Dim adoDataRowBabyMilk As DataRow
+                    Dim adoCbBabyMilk As New MySqlConnector.MySqlCommandBuilder(adoDaBabyMilk)
+                    adoDaBabyMilk.Fill(adoDsBabyMilk, "baby_milk_t")
+                    Dim nBabyMilkCnt As Long = adoDsBabyMilk.Tables("baby_milk_t").Rows.Count
+                    If mSetBabyMilkInfo.operatemode = "U" Or mSetBabyMilkInfo.operatemode = "D" Then
+                        If nBabyMilkCnt = 0 Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReturn.returnstatus = 0
+                            mReturn.returndescription = "查無寶寶奶量資料，請重新編輯"
+                            Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                            Return JsonConvert.SerializeObject(mReturn)
+                        End If
+                    End If
+                    If mSetBabyMilkInfo.operatemode = "C" Then
+                        '新增住房資料
+                        adoDaBabyMilk.InsertCommand = adoCbBabyMilk.GetInsertCommand()
+                        adoDataRowBabyMilk = adoDsBabyMilk.Tables("baby_milk_t").NewRow
+                        adoDataRowBabyMilk("bm_no") = mSetBabyMilkInfo.baby_no
+                        adoDataRowBabyMilk("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyMilk("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyMilk("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyMilk("feeding_setting") = mSetBabyMilkInfo.feeding_setting
+                        adoDataRowBabyMilk("milk_way") = mSetBabyMilkInfo.milk_way
+                        adoDataRowBabyMilk("milk_brand") = mSetBabyMilkInfo.milk_brand
+                        adoDataRowBabyMilk("milk_type") = mSetBabyMilkInfo.milk_type
+                        adoDataRowBabyMilk("milk_total") = mSetBabyMilkInfo.milk_total
+                        adoDataRowBabyMilk("breastmilk_start") = mSetBabyMilkInfo.breastmilk_start
+                        adoDataRowBabyMilk("breastmil_end") = mSetBabyMilkInfo.breastmil_end
+                        adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
+                        adoDataRowBabyMilk("overflowing") = mSetBabyMilkInfo.overflowing
+                        adoDataRowBabyMilk("spit_milk") = mSetBabyMilkInfo.spit_milk
+                        adoDataRowBabyMilk("suck_swallow") = mSetBabyMilkInfo.suck_swallow
+                        adoDsBabyMilk.Tables("baby_milk_t").Rows.Add(adoDataRowBabyMilk)
+                        adoDaBabyMilk.Update(adoDsBabyMilk.Tables("baby_milk_t"))
+                        adoDsBabyMilk.Tables("baby_milk_t").AcceptChanges()
+                    ElseIf mSetBabyMilkInfo.operatemode = "U" Then
+                        '新更新住房資料
+                        adoDaBabyMilk.UpdateCommand = adoCbBabyMilk.GetUpdateCommand
+                        adoDataRowBabyMilk = adoDsBabyMilk.Tables("baby_milk_t").Rows(0)
+                        adoDataRowBabyMilk("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyMilk("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyMilk("feeding_setting") = mSetBabyMilkInfo.feeding_setting
+                        adoDataRowBabyMilk("milk_way") = mSetBabyMilkInfo.milk_way
+                        adoDataRowBabyMilk("milk_brand") = mSetBabyMilkInfo.milk_brand
+                        adoDataRowBabyMilk("milk_type") = mSetBabyMilkInfo.milk_type
+                        adoDataRowBabyMilk("milk_total") = mSetBabyMilkInfo.milk_total
+                        adoDataRowBabyMilk("breastmilk_start") = mSetBabyMilkInfo.breastmilk_start
+                        adoDataRowBabyMilk("breastmil_end") = mSetBabyMilkInfo.breastmil_end
+                        adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
+                        adoDataRowBabyMilk("overflowing") = mSetBabyMilkInfo.overflowing
+                        adoDataRowBabyMilk("spit_milk") = mSetBabyMilkInfo.spit_milk
+                        adoDataRowBabyMilk("suck_swallow") = mSetBabyMilkInfo.suck_swallow
+                        adoDaBabyMilk.Update(adoDsBabyMilk.Tables("baby_milk_t"))
+                        adoDsBabyMilk.Tables("baby_milk_t").AcceptChanges()
+                    ElseIf mSetBabyMilkInfo.operatemode = "D" Then
+                        '新更新住房資料
+                        adoDaBabyMilk.UpdateCommand = adoCbBabyMilk.GetUpdateCommand
+                        adoDataRowBabyMilk = adoDsBabyMilk.Tables("baby_basic_t").Rows(0)
+                        adoDataRowBabyMilk("del_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDaBabyMilk.Update(adoDsBabyMilk.Tables("baby_milk_t"))
+                        adoDsBabyMilk.Tables("baby_milk_t").AcceptChanges()
+                    End If
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    If mSetBabyMilkInfo.operatemode = "C" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料新增完成"
+                    ElseIf mSetBabyMilkInfo.operatemode = "U" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料更新完成"
+                    Else
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料刪除完成"
+                    End If
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "資料庫開啟失敗" 'M0002
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "[Exception] :" & sJsonString & ";" & ex.Message)
+            mReturn.returnstatus = 0
+            mReturn.returndescription = "設定寶寶奶量異常 : 請聯絡維護工程師" 'M0004
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
