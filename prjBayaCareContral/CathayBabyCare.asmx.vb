@@ -14105,163 +14105,163 @@ Public Class CathayBabyCare
                         End If
                         '皮膚狀態
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_peeling") = 0 Then
-                            sSkin_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sSkin_descr = sUmbilical_descr & "脫皮 / "
+                            sSkin_descr = sSkin_descr & "脫皮 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_dry") = 0 Then
-                            sSkin_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sSkin_descr = sUmbilical_descr & "乾燥 / "
+                            sSkin_descr = sSkin_descr & "乾燥 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_plump") = 0 Then
-                            sSkin_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sSkin_descr = sUmbilical_descr & "飽滿 / "
+                            sSkin_descr = sSkin_descr & "飽滿 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_et") = 0 Then
-                            sSkin_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sSkin_descr = sUmbilical_descr & "毒性紅斑 / "
+                            sSkin_descr = sSkin_descr & "毒性紅斑 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_pustules") = 0 Then
-                            sSkin_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sSkin_descr = sUmbilical_descr & "膿疱  / "
+                            sSkin_descr = sSkin_descr & "膿疱  / "
                         End If
                         Select Case adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_color")
                             Case "Y"
-                                sUmbilical_descr = sUmbilical_descr & "黃 / "
+                                sSkin_descr = sSkin_descr & "黃 / "
                             Case "PY"
-                                sUmbilical_descr = sUmbilical_descr & "粉黃 / "
+                                sSkin_descr = sSkin_descr & "粉黃 / "
                             Case "P"
-                                sUmbilical_descr = sUmbilical_descr & "粉紅 / "
+                                sSkin_descr = sSkin_descr & "粉紅 / "
                             Case "W "
-                                sUmbilical_descr = sUmbilical_descr & " 蒼白/ "
+                                sSkin_descr = sSkin_descr & " 蒼白/ "
                             Case Else
-                                sUmbilical_descr = sUmbilical_descr & ""
+                                sSkin_descr = sSkin_descr & ""
                         End Select
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice") = 0 Then
-                            sUmbilical_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sUmbilical_descr = sUmbilical_descr & "黃疸指數(mg/dl)" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice").ToString.Trim & " / "
+                            sSkin_descr = sSkin_descr & "黃疸指數(mg/dl)" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("jaundice").ToString.Trim & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim = "" Then
-                            sUmbilical_descr = sUmbilical_descr & ""
+                            sSkin_descr = sSkin_descr & ""
                         Else
-                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim & " / "
+                            sSkin_descr = sSkin_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("skin_descr").ToString.Trim & " / "
                         End If
                         '胎記紀錄
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("acrocyanosis_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "肢端發紺 / "
+                            sBirthmark_descr = sBirthmark_descr & "肢端發紺 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("hemangioma_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "血管瘤 / "
+                            sBirthmark_descr = sBirthmark_descr & "血管瘤 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("vp_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "血管斑 / "
+                            sBirthmark_descr = sBirthmark_descr & "血管斑 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("cal_macules_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "咖啡牛奶斑 / "
+                            sBirthmark_descr = sBirthmark_descr & "咖啡牛奶斑 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("pigmentation_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "色斑 / "
+                            sBirthmark_descr = sBirthmark_descr & "色斑 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim = "" Then
-                            sUmbilical_descr = sUmbilical_descr & ""
+                            sBirthmark_descr = sBirthmark_descr & ""
                         Else
-                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim & " / "
+                            sBirthmark_descr = sBirthmark_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("birthmark").ToString.Trim & " / "
                         End If
                         '紅疹紀錄
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_face") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sRash_descr = sRash_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "臉 / "
+                            sRash_descr = sRash_descr & "臉 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_hand") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sRash_descr = sRash_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "手 / "
+                            sRash_descr = sRash_descr & "手 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_foot") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sRash_descr = sRash_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "腳 / "
+                            sRash_descr = sRash_descr & "腳 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_body") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sRash_descr = sRash_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "身體 / "
+                            sRash_descr = sRash_descr & "身體 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim = "" Then
-                            sUmbilical_descr = sUmbilical_descr & ""
+                            sRash_descr = sRash_descr & ""
                         Else
-                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
+                            sRash_descr = sRash_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
                         End If
                         '寶寶感染紀錄
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("url_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "上呼吸道感染 / "
+                            sInfect_descr = sInfect_descr & "上呼吸道感染 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uti_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "泌尿道感染 / "
+                            sInfect_descr = sInfect_descr & "泌尿道感染 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("ot_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "鵝口瘡 / "
+                            sInfect_descr = sInfect_descr & "鵝口瘡 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("nc_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "新生兒結膜炎 / "
+                            sInfect_descr = sInfect_descr & "新生兒結膜炎 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("enteroviruses_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "腸病毒 / "
+                            sInfect_descr = sInfect_descr & "腸病毒 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sModr_descr = sModr_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "紅臀 / "
-                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b") & " / "
+                            sModr_descr = sModr_descr & "紅臀 / "
+                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b") & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("in_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "新生兒膿皰疹 / "
+                            sInfect_descr = sInfect_descr & "新生兒膿皰疹 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim = "" Then
-                            sUmbilical_descr = sUmbilical_descr & ""
+                            sInfect_descr = sInfect_descr & ""
                         Else
-                            sUmbilical_descr = sUmbilical_descr & adoBabyBasicDataSet.Tables("infect_descr").Rows(ni)("rash_descr").ToString.Trim & " / "
+                            sInfect_descr = sInfect_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
                         End If
                         '其他(有範圍)
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_flag") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sModr_descr = sModr_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "肛門口紅疹 / "
-                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b") & " / "
+                            sModr_descr = sModr_descr & "肛門口紅疹 / "
+                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b") & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken") = 0 Then
-                            sBirthmark_descr = sUmbilical_descr & ""
+                            sModr_descr = sModr_descr & ""
                         Else
-                            sBirthmark_descr = sUmbilical_descr & "肛門口破皮 / "
-                            sBirthmark_descr = sUmbilical_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b") & " / "
+                            sModr_descr = sModr_descr & "肛門口破皮 / "
+                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b") & " / "
                         End If
                         dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
                         mListBabyBasic.Add(New BabyBasicListDataModel() With {
@@ -14356,12 +14356,12 @@ Public Class CathayBabyCare
                 nBabyBasicCount = adoBabyBasicDataSet.Tables("baby_basic_t").Rows.Count
                 If nBabyBasicCount > 0 Then
                     Dim dRecord_t As DateTime
-                    dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
+                    dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("record_t")
                     mBabyBasicInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyBasicInfo.weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("weight_gm")
                     mBabyBasicInfo.height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("height_cm")
                     mBabyBasicInfo.head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("head_cm")
-                    mBabyBasicInfo.temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("temperature")
+                    mBabyBasicInfo.temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature")
                     mBabyBasicInfo.heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
                     mBabyBasicInfo.breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
                     mBabyBasicInfo.breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_type")
@@ -14377,8 +14377,8 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.uc_secretion_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_quantity")
                     mBabyBasicInfo.uc_oozing_blood = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_oozing_blood")
                     mBabyBasicInfo.uc_ob_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_color")
-                    mBabyBasicInfo.uc_ob_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
-                    mBabyBasicInfo.uc_swelling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_quantity")
+                    mBabyBasicInfo.uc_ob_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_quantity")
+                    mBabyBasicInfo.uc_swelling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_swelling")
                     mBabyBasicInfo.uc_peculiar_smell = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_peculiar_smell")
                     mBabyBasicInfo.uc_polyp = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_polyp")
                     mBabyBasicInfo.uc_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_descr")
@@ -14386,8 +14386,8 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.skin_dry = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_dry")
                     mBabyBasicInfo.skin_plump = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_plump")
                     mBabyBasicInfo.skin_et = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_et")
-                    mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
-                    mBabyBasicInfo.jaundice = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color")
+                    mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color")
+                    mBabyBasicInfo.jaundice = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("jaundice")
                     mBabyBasicInfo.skin_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_descr")
                     mBabyBasicInfo.acrocyanosis_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("acrocyanosis_flag")
                     mBabyBasicInfo.hemangioma_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("hemangioma_flag")
@@ -14403,8 +14403,8 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.modr_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("modr_flag")
                     mBabyBasicInfo.buttock_modr_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_a")
                     mBabyBasicInfo.buttock_modr_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_b")
-                    mBabyBasicInfo.buttock_rash_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("dRecord_t")
-                    mBabyBasicInfo.buttock_rash_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_flag")
+                    mBabyBasicInfo.buttock_rash_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_flag")
+                    mBabyBasicInfo.buttock_rash_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_a")
                     mBabyBasicInfo.buttock_rash_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_b")
                     mBabyBasicInfo.buttock_broken = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken")
                     mBabyBasicInfo.buttock_broken_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_a")
@@ -14505,18 +14505,18 @@ Public Class CathayBabyCare
                         Dim dRecord_t As DateTime
                         dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("breastmilk_start")
                         mListBabyMilk.Add(New BabyMilkListDataModel() With {
-                                .baby_no = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
-                                .babymilk_no = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("no"),
+                                .baby_no = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("bm_no"),
+                                .babymilk_no = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                .feeding_setting = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("feeding_setting"),
-                                .milk_minutes = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_minutes"),
-                                .milk_brand = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_brand"),
-                                .milk_type = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_type"),
-                                .milk_total = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_total"),
-                                .milk_way = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("milk_way"),
-                                .overflowing = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("overflowing"),
-                                .spit_milk = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("spit_milk"),
-                                .suck_swallow = adoBabyMilkDataSet.Tables("baby_basic_t").Rows(ni)("suck_swallow")
+                                .feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("feeding_setting"),
+                                .milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_minutes"),
+                                .milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_brand"),
+                                .milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_type"),
+                                .milk_total = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_total"),
+                                .milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_way"),
+                                .overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("overflowing"),
+                                .spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("spit_milk"),
+                                .suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("suck_swallow")
                                 })
                     Next
                     adoConnection.Close()
@@ -14590,7 +14590,7 @@ Public Class CathayBabyCare
                 nBabyMilkCount = adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count
                 If nBabyMilkCount > 0 Then
                     Dim dRecord_t As DateTime
-                    dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("dRecord_t")
+                    dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
                     mBabyMilkInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting")
                     mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way")
@@ -14786,7 +14786,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
                         adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
                         adoDataRowBabyBasic("head_cm") = mSetBabyBasicInfo.head_cm
-                        adoDataRowBabyBasic("temperature") = mSetBabyBasicInfo.temperature
+                        adoDataRowBabyBasic("body_temperature") = mSetBabyBasicInfo.temperature
                         adoDataRowBabyBasic("heartbeat") = mSetBabyBasicInfo.heartbeat
                         adoDataRowBabyBasic("breathe") = mSetBabyBasicInfo.breathe
                         adoDataRowBabyBasic("breathe_type") = mSetBabyBasicInfo.breathe_type
