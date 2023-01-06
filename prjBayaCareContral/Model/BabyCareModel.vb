@@ -1112,6 +1112,7 @@ Public Class GetGetBabyBasicInfoModel
     Public Property nc_flag As Int32
     Public Property enteroviruses_flag As Int32
     Public Property in_flag As Int32
+    Public Property infect_descr As String
     Public Property take_care_descr As String
 End Class
 Public Class GetGetBabyMilkListModel
@@ -1212,6 +1213,7 @@ Public Class SetBabyBasicInfoModel
     Public Property nc_flag As Int32
     Public Property enteroviruses_flag As Int32
     Public Property in_flag As Int32
+    Public Property infect_descr As String
     Public Property take_care_descr As String
 End Class
 Public Class SetBabyMilkInfoModel

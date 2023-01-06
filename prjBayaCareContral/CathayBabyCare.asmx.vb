@@ -14415,6 +14415,7 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.nc_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("nc_flag")
                     mBabyBasicInfo.enteroviruses_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("enteroviruses_flag")
                     mBabyBasicInfo.in_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("in_flag")
+                    mBabyBasicInfo.infect_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("infect_descr")
                     mBabyBasicInfo.take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("take_care_descr")
                     adoConnection.Close()
                     adoConnection.Dispose()
@@ -14717,6 +14718,7 @@ Public Class CathayBabyCare
                 mSetBabyBasicInfo.nc_flag = objJoson("nc_flag")
                 mSetBabyBasicInfo.enteroviruses_flag = objJoson("enteroviruses_flag")
                 mSetBabyBasicInfo.in_flag = objJoson("in_flag")
+                mSetBabyBasicInfo.infect_descr = objJoson("infect_descr")
                 mSetBabyBasicInfo.take_care_descr = objJoson("take_care_descr")
 
                 '欄位判斷
@@ -14841,6 +14843,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
                         adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
                         adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
+                        adoDataRowBabyBasic("infect_descr") = mSetBabyBasicInfo.infect_descr
                         adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
                         adoDsBabyBasic.Tables("baby_basic_t").Rows.Add(adoDataRowBabyBasic)
                         adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
@@ -14909,6 +14912,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
                         adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
                         adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
+                        adoDataRowBabyBasic("infect_descr") = mSetBabyBasicInfo.infect_descr
                         adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
                         adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
                         adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
