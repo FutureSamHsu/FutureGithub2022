@@ -14775,11 +14775,80 @@ Public Class CathayBabyCare
                         End If
                     End If
                     If mSetBabyBasicInfo.operatemode = "C" Then
-                        '新增住房資料
+                        '新增資料
                         adoDaBabyBasic.InsertCommand = adoCbBabyBasic.GetInsertCommand()
                         adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").NewRow
                         adoDataRowBabyBasic("bm_no") = mSetBabyBasicInfo.baby_no
                         adoDataRowBabyBasic("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
+                        adoDataRowBabyBasic("record_status") = "Y"
+                        adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
+                        adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
+                        adoDataRowBabyBasic("head_cm") = mSetBabyBasicInfo.head_cm
+                        adoDataRowBabyBasic("body_temperature") = mSetBabyBasicInfo.temperature
+                        adoDataRowBabyBasic("heartbeat") = mSetBabyBasicInfo.heartbeat
+                        adoDataRowBabyBasic("breathe") = mSetBabyBasicInfo.breathe
+                        adoDataRowBabyBasic("breathe_type") = mSetBabyBasicInfo.breathe_type
+                        adoDataRowBabyBasic("breathe_descr") = mSetBabyBasicInfo.breathe_descr
+                        adoDataRowBabyBasic("activity_level") = mSetBabyBasicInfo.activity_level
+                        adoDataRowBabyBasic("activity_descr") = mSetBabyBasicInfo.activity_descr
+                        adoDataRowBabyBasic("uc_normal") = mSetBabyBasicInfo.uc_normal
+                        adoDataRowBabyBasic("uc_fall_off") = mSetBabyBasicInfo.uc_fall_off
+                        adoDataRowBabyBasic("uc_hernia") = mSetBabyBasicInfo.uc_hernia
+                        adoDataRowBabyBasic("uc_wet") = mSetBabyBasicInfo.uc_wet
+                        adoDataRowBabyBasic("uc_secretion") = mSetBabyBasicInfo.uc_secretion
+                        adoDataRowBabyBasic("uc_secretion_color") = mSetBabyBasicInfo.uc_secretion_color
+                        adoDataRowBabyBasic("uc_secretion_quantity") = mSetBabyBasicInfo.uc_secretion_quantity
+                        adoDataRowBabyBasic("uc_oozing_blood") = mSetBabyBasicInfo.uc_oozing_blood
+                        adoDataRowBabyBasic("uc_ob_color") = mSetBabyBasicInfo.uc_ob_color
+                        adoDataRowBabyBasic("uc_ob_quantity") = mSetBabyBasicInfo.uc_ob_quantity
+                        adoDataRowBabyBasic("uc_swelling") = mSetBabyBasicInfo.uc_swelling
+                        adoDataRowBabyBasic("uc_peculiar_smell") = mSetBabyBasicInfo.uc_peculiar_smell
+                        adoDataRowBabyBasic("uc_polyp") = mSetBabyBasicInfo.uc_polyp
+                        adoDataRowBabyBasic("uc_descr") = mSetBabyBasicInfo.uc_descr
+                        adoDataRowBabyBasic("skin_peeling") = mSetBabyBasicInfo.skin_peeling
+                        adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
+                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.skin_plump
+                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_et
+                        adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
+                        adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
+                        adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
+                        adoDataRowBabyBasic("acrocyanosis_flag") = mSetBabyBasicInfo.acrocyanosis_flag
+                        adoDataRowBabyBasic("hemangioma_flag") = mSetBabyBasicInfo.hemangioma_flag
+                        adoDataRowBabyBasic("vp_flag") = mSetBabyBasicInfo.vp_flag
+                        adoDataRowBabyBasic("cal_macules_flag") = mSetBabyBasicInfo.cal_macules_flag
+                        adoDataRowBabyBasic("pigmentation_flag") = mSetBabyBasicInfo.pigmentation_flag
+                        adoDataRowBabyBasic("birthmark") = mSetBabyBasicInfo.birthmark
+                        adoDataRowBabyBasic("rash_face") = mSetBabyBasicInfo.rash_face
+                        adoDataRowBabyBasic("rash_hand") = mSetBabyBasicInfo.rash_hand
+                        adoDataRowBabyBasic("rash_foot") = mSetBabyBasicInfo.rash_foot
+                        adoDataRowBabyBasic("rash_body") = mSetBabyBasicInfo.rash_body
+                        adoDataRowBabyBasic("rash_descr") = mSetBabyBasicInfo.rash_descr
+                        adoDataRowBabyBasic("modr_flag") = mSetBabyBasicInfo.modr_flag
+                        adoDataRowBabyBasic("buttock_modr_a") = mSetBabyBasicInfo.buttock_modr_a
+                        adoDataRowBabyBasic("buttock_modr_b") = mSetBabyBasicInfo.buttock_modr_b
+                        adoDataRowBabyBasic("buttock_rash_flag") = mSetBabyBasicInfo.buttock_rash_flag
+                        adoDataRowBabyBasic("buttock_rash_a") = mSetBabyBasicInfo.buttock_rash_a
+                        adoDataRowBabyBasic("buttock_rash_b") = mSetBabyBasicInfo.buttock_rash_b
+                        adoDataRowBabyBasic("buttock_broken") = mSetBabyBasicInfo.buttock_broken
+                        adoDataRowBabyBasic("buttock_broken_a") = mSetBabyBasicInfo.buttock_broken_a
+                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.buttock_broken_b
+                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.url_flag
+                        adoDataRowBabyBasic("uti_flag") = mSetBabyBasicInfo.uti_flag
+                        adoDataRowBabyBasic("ot_flag") = mSetBabyBasicInfo.ot_flag
+                        adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
+                        adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
+                        adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
+                        adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
+                        adoDsBabyBasic.Tables("baby_basic_t").Rows.Add(adoDataRowBabyBasic)
+                        adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
+                        adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
+                    ElseIf mSetBabyBasicInfo.operatemode = "U" Then
+                        '更新資料
+                        adoDaBabyBasic.UpdateCommand = adoCbBabyBasic.GetUpdateCommand
+                        adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").Rows(0)
                         adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
                         adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
@@ -14809,8 +14878,8 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("uc_descr") = mSetBabyBasicInfo.uc_descr
                         adoDataRowBabyBasic("skin_peeling") = mSetBabyBasicInfo.skin_peeling
                         adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
-                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_plump
+                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.skin_plump
+                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_et
                         adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
                         adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
                         adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
@@ -14833,76 +14902,8 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("buttock_rash_b") = mSetBabyBasicInfo.buttock_rash_b
                         adoDataRowBabyBasic("buttock_broken") = mSetBabyBasicInfo.buttock_broken
                         adoDataRowBabyBasic("buttock_broken_a") = mSetBabyBasicInfo.buttock_broken_a
-                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.buttock_broken_b
-                        adoDataRowBabyBasic("uti_flag") = mSetBabyBasicInfo.uti_flag
-                        adoDataRowBabyBasic("ot_flag") = mSetBabyBasicInfo.ot_flag
-                        adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
-                        adoDataRowBabyBasic("enteroviruses_flag") = mSetBabyBasicInfo.enteroviruses_flag
-                        adoDataRowBabyBasic("in_flag") = mSetBabyBasicInfo.in_flag
-                        adoDataRowBabyBasic("take_care_descr") = mSetBabyBasicInfo.take_care_descr
-                        adoDsBabyBasic.Tables("baby_basic_t").Rows.Add(adoDataRowBabyBasic)
-                        adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
-                        adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
-                    ElseIf mSetBabyBasicInfo.operatemode = "U" Then
-                        '新更新住房資料
-                        adoDaBabyBasic.UpdateCommand = adoCbBabyBasic.GetUpdateCommand
-                        adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").Rows(0)
-                        adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
-                        adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
-                        adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
-                        adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
-                        adoDataRowBabyBasic("head_cm") = mSetBabyBasicInfo.head_cm
-                        adoDataRowBabyBasic("temperature") = mSetBabyBasicInfo.temperature
-                        adoDataRowBabyBasic("heartbeat") = mSetBabyBasicInfo.heartbeat
-                        adoDataRowBabyBasic("breathe") = mSetBabyBasicInfo.breathe
-                        adoDataRowBabyBasic("breathe_type") = mSetBabyBasicInfo.breathe_type
-                        adoDataRowBabyBasic("breathe_descr") = mSetBabyBasicInfo.breathe_descr
-                        adoDataRowBabyBasic("activity_level") = mSetBabyBasicInfo.activity_level
-                        adoDataRowBabyBasic("activity_descr") = mSetBabyBasicInfo.activity_descr
-                        adoDataRowBabyBasic("uc_normal") = mSetBabyBasicInfo.uc_normal
-                        adoDataRowBabyBasic("uc_fall_off") = mSetBabyBasicInfo.uc_fall_off
-                        adoDataRowBabyBasic("uc_hernia") = mSetBabyBasicInfo.uc_hernia
-                        adoDataRowBabyBasic("uc_wet") = mSetBabyBasicInfo.uc_wet
-                        adoDataRowBabyBasic("uc_secretion") = mSetBabyBasicInfo.uc_secretion
-                        adoDataRowBabyBasic("uc_secretion_color") = mSetBabyBasicInfo.uc_secretion_color
-                        adoDataRowBabyBasic("uc_secretion_quantity") = mSetBabyBasicInfo.uc_secretion_quantity
-                        adoDataRowBabyBasic("uc_oozing_blood") = mSetBabyBasicInfo.uc_oozing_blood
-                        adoDataRowBabyBasic("uc_ob_color") = mSetBabyBasicInfo.uc_ob_color
-                        adoDataRowBabyBasic("uc_ob_quantity") = mSetBabyBasicInfo.uc_ob_quantity
-                        adoDataRowBabyBasic("uc_swelling") = mSetBabyBasicInfo.uc_swelling
-                        adoDataRowBabyBasic("uc_peculiar_smell") = mSetBabyBasicInfo.uc_peculiar_smell
-                        adoDataRowBabyBasic("uc_polyp") = mSetBabyBasicInfo.uc_polyp
-                        adoDataRowBabyBasic("uc_descr") = mSetBabyBasicInfo.uc_descr
-                        adoDataRowBabyBasic("skin_peeling") = mSetBabyBasicInfo.skin_peeling
-                        adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
-                        adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_plump
-                        adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
-                        adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
-                        adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
-                        adoDataRowBabyBasic("acrocyanosis_flag") = mSetBabyBasicInfo.acrocyanosis_flag
-                        adoDataRowBabyBasic("hemangioma_flag") = mSetBabyBasicInfo.hemangioma_flag
-                        adoDataRowBabyBasic("vp_flag") = mSetBabyBasicInfo.vp_flag
-                        adoDataRowBabyBasic("cal_macules_flag") = mSetBabyBasicInfo.cal_macules_flag
-                        adoDataRowBabyBasic("pigmentation_flag") = mSetBabyBasicInfo.pigmentation_flag
-                        adoDataRowBabyBasic("birthmark") = mSetBabyBasicInfo.birthmark
-                        adoDataRowBabyBasic("rash_face") = mSetBabyBasicInfo.rash_face
-                        adoDataRowBabyBasic("rash_hand") = mSetBabyBasicInfo.rash_hand
-                        adoDataRowBabyBasic("rash_foot") = mSetBabyBasicInfo.rash_foot
-                        adoDataRowBabyBasic("rash_body") = mSetBabyBasicInfo.rash_body
-                        adoDataRowBabyBasic("rash_descr") = mSetBabyBasicInfo.rash_descr
-                        adoDataRowBabyBasic("modr_flag") = mSetBabyBasicInfo.modr_flag
-                        adoDataRowBabyBasic("buttock_modr_a") = mSetBabyBasicInfo.buttock_modr_a
-                        adoDataRowBabyBasic("buttock_modr_b") = mSetBabyBasicInfo.buttock_modr_b
-                        adoDataRowBabyBasic("buttock_rash_flag") = mSetBabyBasicInfo.buttock_rash_flag
-                        adoDataRowBabyBasic("buttock_rash_a") = mSetBabyBasicInfo.buttock_rash_a
-                        adoDataRowBabyBasic("buttock_rash_b") = mSetBabyBasicInfo.buttock_rash_b
-                        adoDataRowBabyBasic("buttock_broken") = mSetBabyBasicInfo.buttock_broken
-                        adoDataRowBabyBasic("buttock_broken_a") = mSetBabyBasicInfo.buttock_broken_a
-                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.buttock_broken_b
+                        adoDataRowBabyBasic("buttock_broken_b") = mSetBabyBasicInfo.buttock_broken_b
+                        adoDataRowBabyBasic("url_flag") = mSetBabyBasicInfo.url_flag
                         adoDataRowBabyBasic("uti_flag") = mSetBabyBasicInfo.uti_flag
                         adoDataRowBabyBasic("ot_flag") = mSetBabyBasicInfo.ot_flag
                         adoDataRowBabyBasic("nc_flag") = mSetBabyBasicInfo.nc_flag
@@ -14912,7 +14913,7 @@ Public Class CathayBabyCare
                         adoDaBabyBasic.Update(adoDsBabyBasic.Tables("baby_basic_t"))
                         adoDsBabyBasic.Tables("baby_basic_t").AcceptChanges()
                     ElseIf mSetBabyBasicInfo.operatemode = "D" Then
-                        '新更新住房資料
+                        '刪除資料
                         adoDaBabyBasic.UpdateCommand = adoCbBabyBasic.GetUpdateCommand
                         adoDataRowBabyBasic = adoDsBabyBasic.Tables("baby_basic_t").Rows(0)
                         adoDataRowBabyBasic("del_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
