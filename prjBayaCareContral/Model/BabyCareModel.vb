@@ -1082,6 +1082,7 @@ Public Class GetGetBabyBasicInfoModel
     Public Property skin_peeling As Int32
     Public Property skin_dry As Int32
     Public Property skin_plump As Int32
+    Public Property skin_pustules As Int32
     Public Property skin_et As Int32
     Public Property skin_color As String
     Public Property jaundice As Int32
@@ -1184,6 +1185,7 @@ Public Class SetBabyBasicInfoModel
     Public Property skin_dry As Int32
     Public Property skin_plump As Int32
     Public Property skin_et As Int32
+    Public Property skin_pustules As Int32
     Public Property skin_color As String
     Public Property jaundice As Int32
     Public Property skin_descr As String

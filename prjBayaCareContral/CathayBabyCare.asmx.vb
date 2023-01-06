@@ -14386,6 +14386,7 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.skin_dry = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_dry")
                     mBabyBasicInfo.skin_plump = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_plump")
                     mBabyBasicInfo.skin_et = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_et")
+                    mBabyBasicInfo.skin_pustules = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_pustules")
                     mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color")
                     mBabyBasicInfo.jaundice = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("jaundice")
                     mBabyBasicInfo.skin_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_descr")
@@ -14689,6 +14690,7 @@ Public Class CathayBabyCare
                 mSetBabyBasicInfo.skin_dry = objJoson("skin_dry")
                 mSetBabyBasicInfo.skin_plump = objJoson("skin_plump")
                 mSetBabyBasicInfo.skin_et = objJoson("skin_et")
+                mSetBabyBasicInfo.skin_pustules = objJoson("skin_pustules")
                 mSetBabyBasicInfo.skin_color = objJoson("skin_color")
                 mSetBabyBasicInfo.jaundice = objJoson("jaundice")
                 mSetBabyBasicInfo.skin_descr = objJoson("skin_descr")
@@ -14814,6 +14816,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
                         adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.skin_plump
                         adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_et
+                        adoDataRowBabyBasic("skin_pustules") = mSetBabyBasicInfo.skin_pustules
                         adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
                         adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
                         adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
@@ -14883,6 +14886,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("skin_dry") = mSetBabyBasicInfo.skin_dry
                         adoDataRowBabyBasic("skin_plump") = mSetBabyBasicInfo.skin_plump
                         adoDataRowBabyBasic("skin_et") = mSetBabyBasicInfo.skin_et
+                        adoDataRowBabyBasic("skin_pustules") = mSetBabyBasicInfo.skin_pustules
                         adoDataRowBabyBasic("skin_color") = mSetBabyBasicInfo.skin_color
                         adoDataRowBabyBasic("jaundice") = mSetBabyBasicInfo.jaundice
                         adoDataRowBabyBasic("skin_descr") = mSetBabyBasicInfo.skin_descr
