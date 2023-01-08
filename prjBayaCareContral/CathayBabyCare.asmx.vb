@@ -14592,15 +14592,20 @@ Public Class CathayBabyCare
                 nBabyMilkCount = adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count
                 If nBabyMilkCount > 0 Then
                     Dim dRecord_t As DateTime
+                    Dim breastmilk_start As DateTime
+                    Dim breastmil_end As DateTime
                     dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
+                    breastmilk_start = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
+                    breastmil_end = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmil_end")
+
                     mBabyMilkInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting")
                     mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way")
                     mBabyMilkInfo.milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_brand")
                     mBabyMilkInfo.milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_type")
                     mBabyMilkInfo.milk_total = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_total")
-                    mBabyMilkInfo.breastmilk_start = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
-                    mBabyMilkInfo.breastmil_end = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmil_end")
+                    mBabyMilkInfo.breastmilk_start = breastmilk_start.ToString("yyyy-MM-dd HH:mm:ss")
+                    mBabyMilkInfo.breastmil_end = breastmil_end.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_minutes")
                     mBabyMilkInfo.overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("overflowing")
                     mBabyMilkInfo.spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("spit_milk")
