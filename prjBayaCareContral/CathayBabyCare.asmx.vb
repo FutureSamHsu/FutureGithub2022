@@ -14266,10 +14266,10 @@ Public Class CathayBabyCare
                         dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
                         mListBabyBasic.Add(New BabyBasicListDataModel() With {
                                 .baby_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
-                                .Babybasic_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
+                                .babybasic_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                .weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
-                                .height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"),
+                                .weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"),
+                                .height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("height_cm"),
                                 .head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("head_cm"),
                                 .temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"),
                                 .heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("heartbeat"),

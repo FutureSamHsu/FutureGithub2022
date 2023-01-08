@@ -1032,7 +1032,7 @@ Public Class GetGetBabyBasicListModel
 End Class
 Public Class BabyBasicListDataModel
     Public Property baby_no As Int32
-    Public Property Babybasic_no As Int32
+    Public Property babybasic_no As Int32
     Public Property record_t As String
     Public Property weight_gm As Int32
     Public Property height_cm As Double
