@@ -1023,6 +1023,8 @@ Public Class BabyListDataModel
     Public Property check_in_t As String
     Public Property check_out_t As String
     Public Property parity_order As Int32
+    Public Property milk_brand As String
+    Public Property milk_type As String
 End Class
 Public Class GetGetBabyBasicListModel
     Public Property returnstatus As Int32

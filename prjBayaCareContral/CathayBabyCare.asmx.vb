@@ -13934,7 +13934,9 @@ Public Class CathayBabyCare
                                         .days_of_birth = nDaysOfBirth,
                                         .check_in_t = dCheckIn.ToString("yyyy-MM-dd HH:mm:ss"),
                                         .check_out_t = dCheckOut.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .parity_order = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("parity_order")
+                                        .parity_order = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("parity_order"),
+                                        .milk_brand = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_brand"),
+                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type")
                                         })
                             Next
                         Else
