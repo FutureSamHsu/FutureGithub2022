@@ -14359,7 +14359,8 @@ Public Class CathayBabyCare
                 If nBabyBasicCount > 0 Then
                     Dim dRecord_t As DateTime
                     dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("record_t")
-                    mBabyBasicInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
+                    'mBabyBasicInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
+                    mBabyBasicInfo.record_t = Now.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyBasicInfo.weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("weight_gm")
                     mBabyBasicInfo.height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("height_cm")
                     mBabyBasicInfo.head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("head_cm")
