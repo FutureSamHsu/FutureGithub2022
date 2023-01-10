@@ -14793,8 +14793,8 @@ Public Class CathayBabyCare
                         adoDataRowBabyBasic("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyBasic("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyBasic("del_t") = "1911-01-01 00:00:00"
-                        'adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
-                        adoDataRowBabyBasic("record_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyBasic("record_t") = mSetBabyBasicInfo.record_t
+                        'adoDataRowBabyBasic("record_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyBasic("record_status") = "Y"
                         adoDataRowBabyBasic("weight_gm") = mSetBabyBasicInfo.weight_gm
                         adoDataRowBabyBasic("height_cm") = mSetBabyBasicInfo.height_cm
@@ -15074,12 +15074,12 @@ Public Class CathayBabyCare
                         adoDataRowBabyMilk("milk_total") = mSetBabyMilkInfo.milk_total
                         adoDataRowBabyMilk("breastmilk_start") = mSetBabyMilkInfo.breastmilk_start
                         adoDataRowBabyMilk("breastmil_end") = mSetBabyMilkInfo.breastmil_end
-                        'adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
-                        If mSetBabyMilkInfo.breastmil_end.ToString().Trim <> "" Then
-                            adoDataRowBabyMilk("milk_minutes") = 30
-                        Else
-                            adoDataRowBabyMilk("milk_minutes") = 0
-                        End If
+                        adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
+                        'If mSetBabyMilkInfo.breastmil_end.ToString().Trim <> "" Then
+                        '    adoDataRowBabyMilk("milk_minutes") = 30
+                        'Else
+                        '    adoDataRowBabyMilk("milk_minutes") = 0
+                        'End If
                         adoDataRowBabyMilk("overflowing") = mSetBabyMilkInfo.overflowing
                         adoDataRowBabyMilk("spit_milk") = mSetBabyMilkInfo.spit_milk
                         adoDataRowBabyMilk("suck_swallow") = mSetBabyMilkInfo.suck_swallow
@@ -15098,12 +15098,12 @@ Public Class CathayBabyCare
                         adoDataRowBabyMilk("milk_total") = mSetBabyMilkInfo.milk_total
                         adoDataRowBabyMilk("breastmilk_start") = mSetBabyMilkInfo.breastmilk_start
                         adoDataRowBabyMilk("breastmil_end") = mSetBabyMilkInfo.breastmil_end
-                        'adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
-                        If mSetBabyMilkInfo.breastmil_end.ToString().Trim <> "" Then
-                            adoDataRowBabyMilk("milk_minutes") = 30
-                        Else
-                            adoDataRowBabyMilk("milk_minutes") = 0
-                        End If
+                        adoDataRowBabyMilk("milk_minutes") = mSetBabyMilkInfo.milk_minutes
+                        'If mSetBabyMilkInfo.breastmil_end.ToString().Trim <> "" Then
+                        '    adoDataRowBabyMilk("milk_minutes") = 30
+                        'Else
+                        '    adoDataRowBabyMilk("milk_minutes") = 0
+                        'End If
                         adoDataRowBabyMilk("overflowing") = mSetBabyMilkInfo.overflowing
                         adoDataRowBabyMilk("spit_milk") = mSetBabyMilkInfo.spit_milk
                         adoDataRowBabyMilk("suck_swallow") = mSetBabyMilkInfo.suck_swallow
