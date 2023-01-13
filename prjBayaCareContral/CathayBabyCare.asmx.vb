@@ -14276,15 +14276,15 @@ Public Class CathayBabyCare
                                 .temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"),
                                 .heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("heartbeat"),
                                 .breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe"),
-                                .breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe_type"),
-                                .activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("activity_level"),
-                                .umbilical_descr = sUmbilical_descr,
-                                .skin_descr = sSkin_descr,
-                                .birthmark_descr = sBirthmark_descr,
-                                .rash_descr = sRash_descr,
-                                .modr_descr = sModr_descr,
-                                .infect_descr = sInfect_descr,
-                                .take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("take_care_descr")
+                                .breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe_type").ToString().Trim,
+                                .activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("activity_level").ToString().Trim,
+                                .umbilical_descr = sUmbilical_descr.ToString().Trim,
+                                .skin_descr = sSkin_descr.ToString().Trim,
+                                .birthmark_descr = sBirthmark_descr.ToString().Trim,
+                                .rash_descr = sRash_descr.ToString().Trim,
+                                .modr_descr = sModr_descr.ToString().Trim,
+                                .infect_descr = sInfect_descr.ToString().Trim,
+                                .take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("take_care_descr").ToString().Trim
                                 })
                     Next
                     adoConnection.Close()
@@ -14366,43 +14366,43 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature")
                     mBabyBasicInfo.heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
                     mBabyBasicInfo.breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
-                    mBabyBasicInfo.breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_type")
-                    mBabyBasicInfo.breathe_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_descr")
-                    mBabyBasicInfo.activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_level")
-                    mBabyBasicInfo.activity_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_descr")
+                    mBabyBasicInfo.breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_type").ToString().Trim
+                    mBabyBasicInfo.breathe_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_descr").ToString().Trim
+                    mBabyBasicInfo.activity_level = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_level").ToString().Trim
+                    mBabyBasicInfo.activity_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("activity_descr").ToString().Trim
                     mBabyBasicInfo.uc_normal = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_normal")
                     mBabyBasicInfo.uc_fall_off = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_fall_off")
                     mBabyBasicInfo.uc_hernia = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_hernia")
                     mBabyBasicInfo.uc_wet = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_wet")
                     mBabyBasicInfo.uc_secretion = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion")
-                    mBabyBasicInfo.uc_secretion_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_color")
-                    mBabyBasicInfo.uc_secretion_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_quantity")
+                    mBabyBasicInfo.uc_secretion_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_color").ToString().Trim
+                    mBabyBasicInfo.uc_secretion_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_secretion_quantity").ToString().Trim
                     mBabyBasicInfo.uc_oozing_blood = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_oozing_blood")
-                    mBabyBasicInfo.uc_ob_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_color")
-                    mBabyBasicInfo.uc_ob_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_quantity")
+                    mBabyBasicInfo.uc_ob_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_color").ToString().Trim
+                    mBabyBasicInfo.uc_ob_quantity = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_ob_quantity").ToString().Trim
                     mBabyBasicInfo.uc_swelling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_swelling")
                     mBabyBasicInfo.uc_peculiar_smell = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_peculiar_smell")
                     mBabyBasicInfo.uc_polyp = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_polyp")
-                    mBabyBasicInfo.uc_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_descr")
+                    mBabyBasicInfo.uc_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uc_descr").ToString().Trim
                     mBabyBasicInfo.skin_peeling = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_peeling")
                     mBabyBasicInfo.skin_dry = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_dry")
                     mBabyBasicInfo.skin_plump = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_plump")
                     mBabyBasicInfo.skin_et = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_et")
                     mBabyBasicInfo.skin_pustules = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_pustules")
-                    mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color")
+                    mBabyBasicInfo.skin_color = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_color").ToString().Trim
                     mBabyBasicInfo.jaundice = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("jaundice")
-                    mBabyBasicInfo.skin_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_descr")
+                    mBabyBasicInfo.skin_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("skin_descr").ToString().Trim
                     mBabyBasicInfo.acrocyanosis_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("acrocyanosis_flag")
                     mBabyBasicInfo.hemangioma_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("hemangioma_flag")
                     mBabyBasicInfo.vp_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("vp_flag")
                     mBabyBasicInfo.cal_macules_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("cal_macules_flag")
                     mBabyBasicInfo.pigmentation_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("pigmentation_flag")
-                    mBabyBasicInfo.birthmark = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("birthmark")
+                    mBabyBasicInfo.birthmark = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("birthmark").ToString().Trim
                     mBabyBasicInfo.rash_face = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_face")
                     mBabyBasicInfo.rash_hand = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_hand")
                     mBabyBasicInfo.rash_foot = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_foot")
                     mBabyBasicInfo.rash_body = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_body")
-                    mBabyBasicInfo.rash_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_descr")
+                    mBabyBasicInfo.rash_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_descr").ToString().Trim
                     mBabyBasicInfo.modr_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("modr_flag")
                     mBabyBasicInfo.buttock_modr_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_a")
                     mBabyBasicInfo.buttock_modr_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_b")
@@ -14418,8 +14418,8 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.nc_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("nc_flag")
                     mBabyBasicInfo.enteroviruses_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("enteroviruses_flag")
                     mBabyBasicInfo.in_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("in_flag")
-                    mBabyBasicInfo.infect_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("infect_descr")
-                    mBabyBasicInfo.take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("take_care_descr")
+                    mBabyBasicInfo.infect_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("infect_descr").ToString().Trim
+                    mBabyBasicInfo.take_care_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("take_care_descr").ToString().Trim
                     adoConnection.Close()
                     adoConnection.Dispose()
                     adoConnection = Nothing
@@ -14512,15 +14512,15 @@ Public Class CathayBabyCare
                                 .baby_no = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("bm_no"),
                                 .babymilk_no = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                .feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("feeding_setting"),
+                                .feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("feeding_setting").ToString().Trim,
                                 .milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_minutes"),
-                                .milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_brand"),
-                                .milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_type"),
+                                .milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_brand").ToString().Trim,
+                                .milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_type").ToString().Trim,
                                 .milk_total = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_total"),
-                                .milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_way"),
-                                .overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("overflowing"),
-                                .spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("spit_milk"),
-                                .suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("suck_swallow")
+                                .milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_way").ToString().Trim,
+                                .overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("overflowing").ToString().Trim,
+                                .spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("spit_milk").ToString().Trim,
+                                .suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("suck_swallow").ToString().Trim
                                 })
                     Next
                     adoConnection.Close()
@@ -14601,17 +14601,17 @@ Public Class CathayBabyCare
                     breastmil_end = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmil_end")
 
                     mBabyMilkInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
-                    mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting")
-                    mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way")
-                    mBabyMilkInfo.milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_brand")
-                    mBabyMilkInfo.milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_type")
+                    mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting").ToString().Trim
+                    mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way").ToString().Trim
+                    mBabyMilkInfo.milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_brand").ToString().Trim
+                    mBabyMilkInfo.milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_type").ToString().Trim
                     mBabyMilkInfo.milk_total = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_total")
                     mBabyMilkInfo.breastmilk_start = breastmilk_start.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.breastmil_end = breastmil_end.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_minutes")
-                    mBabyMilkInfo.overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("overflowing")
-                    mBabyMilkInfo.spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("spit_milk")
-                    mBabyMilkInfo.suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("suck_swallow")
+                    mBabyMilkInfo.overflowing = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("overflowing").ToString().Trim
+                    mBabyMilkInfo.spit_milk = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("spit_milk").ToString().Trim
+                    mBabyMilkInfo.suck_swallow = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("suck_swallow").ToString().Trim
                     adoConnection.Close()
                     adoConnection.Dispose()
                     adoConnection = Nothing
