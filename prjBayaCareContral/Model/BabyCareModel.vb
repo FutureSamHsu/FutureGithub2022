@@ -1237,15 +1237,18 @@ Public Class SetBabyMilkInfoModel
     Public Property suck_swallow As String
 
 End Class
-Public Class GetMamaData
+Public Class GetMamaBabyListModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
-    Public Property room_no As Int32
-    Public Property mama_id As Int32
+    Public Property mamababylist As List(Of MamaBabyListDataModel)
+
+End Class
+Public Class MamaBabyListDataModel
+    Public Property room_no As String
+    Public Property mama_id As String
     Public Property mama_name As String
     Public Property baby_name As String
     Public Property baby_no As Int32
     Public Property gender As String
     Public Property appurl As String
-
 End Class

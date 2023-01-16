@@ -15155,195 +15155,113 @@ Public Class CathayBabyCare
     Public Function N_11_GetMama(mama_no As Int32) As String
         '變數宣告
         Dim sSql As String 'SQL 語法
-        Dim mMamaData As New GetMamaData
+        Dim mMamaBabyList As New GetMamaBabyListModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
 
         Try
             Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step1." & "[Input] :" & "mama_no:" & mama_no)
             '判斷輸入值
             If String.IsNullOrEmpty(mama_no) Then
-                mMamaData.returnstatus = 0
-                mMamaData.returndescription = "寶寶狀態代碼錯誤，請設定一個寶寶狀態"
-                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaData))
-                Return JsonConvert.SerializeObject(mMamaData)
+                mMamaBabyList.returnstatus = 0
+                mMamaBabyList.returndescription = "媽媽編號錯誤"
+                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
+                Return JsonConvert.SerializeObject(mMamaBabyList)
             End If
             If mama_no < 0 Then
-                mMamaData.returnstatus = 0
-                mMamaData.returndescription = "寶寶狀態代碼錯誤，請設定正確寶寶狀態" 'M1026
-                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaData))
-                Return JsonConvert.SerializeObject(mMamaData)
+                mMamaBabyList.returnstatus = 0
+                mMamaBabyList.returndescription = "媽媽編號錯誤" 'M1026
+                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
+                Return JsonConvert.SerializeObject(mMamaBabyList)
             End If
             adoConnection.ConnectionString = DbConString(smDbIP)
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
-                '取得房間狀態列表
-                If babystatus_code = 0 Then
-                    sSql = "SELECT no,room_no FROM room_list_t ORDER BY room_no"
-                Else
-                    sSql = "SELECT no,room_no FROM room_list_t ORDER BY room_no"
-                End If
-                Dim adoRoom As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                Dim adoRoomDataSet As New DataSet
-                Dim nRoomCount As Int32
-                Dim mListBaby As New List(Of BabyListDataModel)
-                adoRoom.Fill(adoRoomDataSet, "room_list_t")
-                nRoomCount = adoRoomDataSet.Tables("room_list_t").Rows.Count
-
-                For ni = 0 To nRoomCount - 1
-                    '取得入住者(媽媽)資訊
-                    sSql = "SELECT * FROM customer_mama_t WHERE room_list_no=" & adoRoomDataSet.Tables("room_list_t").Rows(ni)("no") &
-                           " AND check_in_t<='" & sDateStart & "' AND check_out_t>='" & sDateEnd & "'   ORDER BY check_in_t"
-                    Dim adoCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                    Dim adoCustomerDataSet As New DataSet
-                    Dim nCustomerCount As Int32
-                    adoCustomer.Fill(adoCustomerDataSet, "customer_mama_t")
-                    nCustomerCount = adoCustomerDataSet.Tables("customer_mama_t").Rows.Count
-                    Dim dCheckIn As DateTime
-                    Dim dCheckOut As DateTime
-                    For nj = 0 To nCustomerCount - 1
-                        '媽媽入出住日期
-                        dCheckIn = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("check_in_t")
-                        dCheckOut = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("check_out_t")
-                        '取得寶寶主要檔案資訊(baby_main_t)
-                        sSql = "SELECT * 
-                                FROM baby_main_t 
-                                WHERE mm_no=" & adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("no") & " ORDER BY no"
-                        Dim nBabyMainCount As Int32 = 0
-                        Dim adoBabyMain As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                        Dim adoBabyMainDataSet As New DataSet
-                        adoBabyMain.Fill(adoBabyMainDataSet, "baby_main_t")
-                        nBabyMainCount = adoBabyMainDataSet.Tables("baby_main_t").Rows.Count
-                        If nBabyMainCount > 0 Then
-                            For nk = 0 To nBabyMainCount - 1
-                                '取得寶寶基本紀錄(baby_basic_t)
-                                sSql = "SELECT * 
-                                FROM baby_basic_t 
-                                WHERE bm_no=" & adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("no") & " ORDER BY created_t DESC LIMIT 1"
-                                Dim adoBabyBasic As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                                Dim adoBabyBasicDataSet As New DataSet
-                                adoBabyBasic.Fill(adoBabyBasicDataSet, "baby_basic_t")
-                                Dim nTemperature As Double
-                                Dim nHeartbeat As Int32
-                                Dim nBreathe As Int32
-                                If adoBabyBasicDataSet.Tables("baby_basic_t").Rows.Count > 0 Then
-                                    nTemperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature")
-                                    nHeartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
-                                    nBreathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
-                                Else
-                                    nTemperature = 0
-                                    nHeartbeat = 0
-                                    nBreathe = 0
-                                End If
-
-                                '取得寶寶大小便排泄紀錄(baby_excretion_t)
-                                sSql = "SELECT * 
-                                FROM baby_excretion_t 
-                                WHERE bm_no=" & adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("no") & " ORDER BY record_t DESC LIMIT 1"
-                                Dim adoBabyExcretion As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                                Dim adoBabyExcretionDataSet As New DataSet
-                                adoBabyExcretion.Fill(adoBabyExcretionDataSet, "baby_excretion_t")
-                                Dim dExcretion_record_t As DateTime
-                                If adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows.Count > 0 Then
-                                    dExcretion_record_t = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("record_t")
-                                Else
-                                    dExcretion_record_t = Now
-                                End If
-
-                                '取得寶寶奶量紀錄(baby_milk_t)
-                                sSql = "SELECT * 
-                                FROM baby_milk_t 
-                                WHERE bm_no=" & adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("no") & " ORDER BY breastmilk_start DESC LIMIT 1"
-                                Dim adoBabyMilk As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                                Dim adoBabyMilkDataSet As New DataSet
-                                adoBabyMilk.Fill(adoBabyMilkDataSet, "baby_milk_t")
-                                Dim dMilk_record_t As DateTime
-                                If adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count > 0 Then
-                                    dMilk_record_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
-                                Else
-                                    dMilk_record_t = Now
-                                End If
-
-
-                                Dim sGender As String = "M"
-                                Dim sBabyName As String = ""
-                                Dim dBirthday As DateTime
-                                Dim nDaysOfBirth As Int32 = 0
-                                dBirthday = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("birthday")
-                                nDaysOfBirth = DateDiff(DateInterval.Day, dBirthday.Date, Now.Date) + 1
-                                sGender = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("gender")
-                                If sGender = "F" Then
-                                    sBabyName = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("name") & "之女"
-                                Else
-                                    sBabyName = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("name") & "之男"
-                                End If
-
-                                mListBaby.Add(New BabyListDataModel() With {
-                                        .room_no = adoRoomDataSet.Tables("room_list_t").Rows(ni)("room_no"),
-                                        .mama_id = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("id_card_no"),
-                                        .mama_name = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("name"),
+                '取得入住者(媽媽)資訊
+                sSql = "SELECT * FROM customer_mama_t WHERE no=" & mama_no
+                Dim adoCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                Dim adoCustomerDataSet As New DataSet
+                Dim nCustomerCount As Int32
+                adoCustomer.Fill(adoCustomerDataSet, "customer_mama_t")
+                nCustomerCount = adoCustomerDataSet.Tables("customer_mama_t").Rows.Count
+                Dim mListMamaBaby As New List(Of MamaBabyListDataModel)
+                If nCustomerCount > 0 Then
+                    Dim mMamaRoom As New room_list_t
+                    Call GetRoom(adoConnection, mama_no, mMamaRoom)
+                    '取得寶寶主要檔案資訊(baby_main_t)
+                    sSql = "SELECT * FROM baby_main_t WHERE mm_no=" & mama_no
+                    Dim nBabyMainCount As Int32 = 0
+                    Dim adoBabyMain As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoBabyMainDataSet As New DataSet
+                    adoBabyMain.Fill(adoBabyMainDataSet, "baby_main_t")
+                    nBabyMainCount = adoBabyMainDataSet.Tables("baby_main_t").Rows.Count
+                    If nBabyMainCount > 0 Then
+                        For nk = 0 To nBabyMainCount - 1
+                            Dim sGender As String = "M"
+                            Dim sBabyName As String = ""
+                            sGender = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("gender")
+                            If sGender = "F" Then
+                                sBabyName = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("name") & "之女"
+                            Else
+                                sBabyName = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("name") & "之男"
+                            End If
+                            mListMamaBaby.Add(New MamaBabyListDataModel() With {
+                                        .room_no = mMamaRoom.room_no,
+                                        .mama_id = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("id_card_no"),
+                                        .mama_name = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("name"),
                                         .baby_name = sBabyName,
                                         .baby_no = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("no"),
                                         .gender = sGender,
-                                        .temperature = nTemperature,
-                                        .heartbeat = nHeartbeat,
-                                        .breathe = nBreathe,
-                                        .excretion_record_t = dExcretion_record_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .milk_record_t = dMilk_record_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .days_of_birth = nDaysOfBirth,
-                                        .check_in_t = dCheckIn.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .check_out_t = dCheckOut.ToString("yyyy-MM-dd HH:mm:ss"),
-                                        .parity_order = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("parity_order"),
-                                        .milk_brand = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_brand"),
-                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type")
+                                        .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url")
                                         })
-                            Next
-                        Else
-                            mListBaby.Add(New BabyListDataModel() With {
-                                .room_no = adoRoomDataSet.Tables("room_list_t").Rows(ni)("room_no"),
-                                .mama_id = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("id_card_no"),
-                                .mama_name = adoCustomerDataSet.Tables("customer_mama_t").Rows(nj)("name"),
+                        Next
+                    Else
+                        mListMamaBaby.Add(New MamaBabyListDataModel() With {
+                                .room_no = mMamaRoom.room_no,
+                                .mama_id = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("id_card_no"),
+                                .mama_name = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("name"),
                                 .baby_name = "",
                                 .baby_no = 0,
                                 .gender = "M",
-                                .temperature = 0,
-                                .heartbeat = 0,
-                                .breathe = 0,
-                                .excretion_record_t = "1911-01-01 00:00:00",
-                                .milk_record_t = "1911-01-01 00:00:00",
-                                .days_of_birth = 0,
-                                .check_in_t = "1911-01-01 00:00:00",
-                                .check_out_t = "1911-01-01 00:00:00"
+                                .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url")
                                 })
-                        End If
+                    End If
+                Else
+                    mListMamaBaby.Add(New MamaBabyListDataModel() With {
+                                .room_no = 0,
+                                .mama_id = "",
+                                .mama_name = "",
+                                .baby_name = "",
+                                .baby_no = 0,
+                                .gender = "",
+                                .appurl = ""
+                                })
+                End If
 
-                    Next
-                Next
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
-                mMamaData.returnstatus = 1
-                mMamaData.returndescription = "成功"
-
-                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaData))
-                Return JsonConvert.SerializeObject(mMamaData)
+                mMamaBabyList.returnstatus = 1
+                mMamaBabyList.returndescription = "成功"
+                mMamaBabyList.mamababylist = mListMamaBaby
+                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
+                Return JsonConvert.SerializeObject(mMamaBabyList)
             Else
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
-                mMamaData.returnstatus = 0
-                mMamaData.returndescription = "開啟資料庫失敗" 'M0002
-                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaData))
-                Return JsonConvert.SerializeObject(mMamaData)
+                mMamaBabyList.returnstatus = 0
+                mMamaBabyList.returndescription = "開啟資料庫失敗" 'M0002
+                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
+                Return JsonConvert.SerializeObject(mMamaBabyList)
             End If
-
-
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "[Exception] :" & "mama_no:" & mama_no & ";" & ex.Message)
-            mMamaData.returnstatus = 0
+            mMamaBabyList.returnstatus = 0
             'mRoomList.returndescription = "取得寶寶照護儀表板資訊異常 :" & ex.Message
-            mMamaData.returndescription = "取得寶寶照護儀表板資訊異常 : 請聯絡維護工程師"
-            Return JsonConvert.SerializeObject(mMamaData)
+            mMamaBabyList.returndescription = "取得寶寶照護儀表板資訊異常 : 請聯絡維護工程師"
+            Return JsonConvert.SerializeObject(mMamaBabyList)
         End Try
+
     End Function
 
 End Class
