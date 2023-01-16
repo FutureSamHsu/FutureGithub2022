@@ -1001,7 +1001,7 @@ Public Class GetIotDataModel
     Public Property humidity_alert As Double
 
 End Class
-Public Class GetGetBabyListModel
+Public Class GetBabyListModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
     Public Property babylist As List(Of BabyListDataModel)
@@ -1235,5 +1235,17 @@ Public Class SetBabyMilkInfoModel
     Public Property overflowing As String
     Public Property spit_milk As String
     Public Property suck_swallow As String
+
+End Class
+Public Class GetMamaData
+    Public Property returnstatus As Int32
+    Public Property returndescription As String
+    Public Property room_no As Int32
+    Public Property mama_id As Int32
+    Public Property mama_name As String
+    Public Property baby_name As String
+    Public Property baby_no As Int32
+    Public Property gender As String
+    Public Property appurl As String
 
 End Class
