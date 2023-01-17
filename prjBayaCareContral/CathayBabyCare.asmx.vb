@@ -15340,6 +15340,187 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mBabyExcretionInfo)
         End Try
     End Function
+    <WebMethod(Description:="設定寶寶大小便排泄資料明細")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function N_10_SetBabyExcretionInfo(sJsonString As String) As String
+        Dim mReturn As New GetReturnSatusModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step1." & "[Input] :" & sJsonString)
+            '判斷是否有輸入資料
+            If String.IsNullOrEmpty(sJsonString) Then
+                mReturn.returnstatus = 0
+                mReturn.returndescription = "編輯資料錯誤，請輸入編輯資料" 'M1015
+                Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                Return JsonConvert.SerializeObject(mReturn)
+            Else
+                '進行JSON 字串解析
+                Dim objJoson As JObject
+                objJoson = JsonConvert.DeserializeObject(Of JObject)(sJsonString)
+
+                '取得編輯資料
+                Dim mSetBabyExcretionInfo As New SetBabyExcretionInfoModel
+                mSetBabyExcretionInfo.operatemode = objJoson("operatemode")
+                mSetBabyExcretionInfo.baby_no = objJoson("baby_no")
+                mSetBabyExcretionInfo.baby_excretion_no = objJoson("baby_excretion_no")
+                mSetBabyExcretionInfo.record_t = objJoson("record_t")
+                mSetBabyExcretionInfo.butt_red_r = objJoson("butt_red_r")
+                mSetBabyExcretionInfo.butt_red_l = objJoson("butt_red_l")
+                mSetBabyExcretionInfo.butt_rash_r = objJoson("butt_rash_r")
+                mSetBabyExcretionInfo.butt_rash_l = objJoson("butt_rash_l")
+                mSetBabyExcretionInfo.butt_broken_r = objJoson("butt_broken_r")
+                mSetBabyExcretionInfo.butt_broken_l = objJoson("butt_broken_l")
+                mSetBabyExcretionInfo.urine_mete = objJoson("urine_mete")
+                mSetBabyExcretionInfo.urine_color = objJoson("urine_color")
+                mSetBabyExcretionInfo.urine_desc = objJoson("urine_desc")
+                mSetBabyExcretionInfo.defecation_color = objJoson("defecation_color")
+                mSetBabyExcretionInfo.defecation_mete = objJoson("defecation_mete")
+                mSetBabyExcretionInfo.defecation_type = objJoson("defecation_type")
+                mSetBabyExcretionInfo.defecation_desc = objJoson("defecation_desc")
+
+                '欄位判斷
+                If mSetBabyExcretionInfo.operatemode.Trim <> "C" And mSetBabyExcretionInfo.operatemode.Trim <> "U" And mSetBabyExcretionInfo.operatemode.Trim <> "D" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式" 'M1017
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyExcretionInfo.baby_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶編號錯誤，請輸入正確的寶寶編號"
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyExcretionInfo.baby_excretion_no < 0 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "寶寶排泄編號錯誤，請輸入正確的寶寶排泄編號"
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If IsDate(mSetBabyExcretionInfo.record_t) = False Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "紀錄時間錯誤，請輸入正確的紀錄時間"
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+
+                '編輯資料
+                adoConnection.ConnectionString = DbConString(smDbIP)
+                adoConnection.Open()
+                If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                    Dim sSql As String = ""
+                    If mSetBabyExcretionInfo.operatemode = "C" Then
+                        sSql = "SELECT * FROM baby_excretion_t WHERE no=0"
+                    ElseIf mSetBabyExcretionInfo.operatemode = "U" Or mSetBabyExcretionInfo.operatemode = "D" Then
+                        sSql = "SELECT * FROM baby_excretion_t WHERE bm_no =" & mSetBabyExcretionInfo.baby_no & " AND no=" & mSetBabyExcretionInfo.baby_excretion_no
+                    End If
+
+                    Dim adoDaBabyExcretion As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsBabyExcretion As New DataSet
+                    Dim adoDataRowBabyExcretion As DataRow
+                    Dim adoCbBabyExcretion As New MySqlConnector.MySqlCommandBuilder(adoDaBabyExcretion)
+                    adoDaBabyExcretion.Fill(adoDsBabyExcretion, "baby_excretion_t")
+                    Dim nBabyExcretionCnt As Long = adoDsBabyExcretion.Tables("baby_excretion_t").Rows.Count
+                    If mSetBabyExcretionInfo.operatemode = "U" Or mSetBabyExcretionInfo.operatemode = "D" Then
+                        If nBabyExcretionCnt = 0 Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReturn.returnstatus = 0
+                            mReturn.returndescription = "查無寶寶奶量資料，請重新編輯"
+                            Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                            Return JsonConvert.SerializeObject(mReturn)
+                        End If
+                    End If
+                    If mSetBabyExcretionInfo.operatemode = "C" Then
+                        adoDaBabyExcretion.InsertCommand = adoCbBabyExcretion.GetInsertCommand()
+                        adoDataRowBabyExcretion = adoDsBabyExcretion.Tables("baby_excretion_t").NewRow
+                        adoDataRowBabyExcretion("bm_no") = mSetBabyExcretionInfo.baby_no
+                        adoDataRowBabyExcretion("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyExcretion("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyExcretion("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyExcretion("record_t") = mSetBabyExcretionInfo.record_t
+                        adoDataRowBabyExcretion("butt_red_r") = mSetBabyExcretionInfo.butt_red_r
+                        adoDataRowBabyExcretion("butt_red_l") = mSetBabyExcretionInfo.butt_red_l
+                        adoDataRowBabyExcretion("butt_rash_r") = mSetBabyExcretionInfo.butt_rash_r
+                        adoDataRowBabyExcretion("butt_rash_l") = mSetBabyExcretionInfo.butt_rash_l
+                        adoDataRowBabyExcretion("butt_broken_r") = mSetBabyExcretionInfo.butt_broken_r
+                        adoDataRowBabyExcretion("butt_broken_l") = mSetBabyExcretionInfo.butt_broken_l
+                        adoDataRowBabyExcretion("urine_mete") = mSetBabyExcretionInfo.urine_mete
+                        adoDataRowBabyExcretion("urine_color") = mSetBabyExcretionInfo.urine_color
+                        adoDataRowBabyExcretion("urine_desc") = mSetBabyExcretionInfo.urine_desc
+                        adoDataRowBabyExcretion("defecation_color") = mSetBabyExcretionInfo.defecation_color
+                        adoDataRowBabyExcretion("defecation_mete") = mSetBabyExcretionInfo.defecation_mete
+                        adoDataRowBabyExcretion("defecation_type") = mSetBabyExcretionInfo.defecation_type
+                        adoDataRowBabyExcretion("defecation_desc") = mSetBabyExcretionInfo.defecation_desc
+
+                        adoDsBabyExcretion.Tables("baby_excretion_t").Rows.Add(adoDataRowBabyExcretion)
+                        adoDaBabyExcretion.Update(adoDsBabyExcretion.Tables("baby_excretion_t"))
+                        adoDsBabyExcretion.Tables("baby_excretion_t").AcceptChanges()
+                    ElseIf mSetBabyExcretionInfo.operatemode = "U" Then
+                        adoDaBabyExcretion.UpdateCommand = adoCbBabyExcretion.GetUpdateCommand
+                        adoDataRowBabyExcretion = adoDsBabyExcretion.Tables("baby_excretion_t").Rows(0)
+                        adoDataRowBabyExcretion("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowBabyExcretion("del_t") = "1911-01-01 00:00:00"
+                        adoDataRowBabyExcretion("record_t") = mSetBabyExcretionInfo.record_t
+                        adoDataRowBabyExcretion("butt_red_r") = mSetBabyExcretionInfo.butt_red_r
+                        adoDataRowBabyExcretion("butt_red_l") = mSetBabyExcretionInfo.butt_red_l
+                        adoDataRowBabyExcretion("butt_rash_r") = mSetBabyExcretionInfo.butt_rash_r
+                        adoDataRowBabyExcretion("butt_rash_l") = mSetBabyExcretionInfo.butt_rash_l
+                        adoDataRowBabyExcretion("butt_broken_r") = mSetBabyExcretionInfo.butt_broken_r
+                        adoDataRowBabyExcretion("butt_broken_l") = mSetBabyExcretionInfo.butt_broken_l
+                        adoDataRowBabyExcretion("urine_mete") = mSetBabyExcretionInfo.urine_mete
+                        adoDataRowBabyExcretion("urine_color") = mSetBabyExcretionInfo.urine_color
+                        adoDataRowBabyExcretion("urine_desc") = mSetBabyExcretionInfo.urine_desc
+                        adoDataRowBabyExcretion("defecation_color") = mSetBabyExcretionInfo.defecation_color
+                        adoDataRowBabyExcretion("defecation_mete") = mSetBabyExcretionInfo.defecation_mete
+                        adoDataRowBabyExcretion("defecation_type") = mSetBabyExcretionInfo.defecation_type
+                        adoDataRowBabyExcretion("defecation_desc") = mSetBabyExcretionInfo.defecation_desc
+
+                        adoDaBabyExcretion.Update(adoDsBabyExcretion.Tables("baby_excretion_t"))
+                        adoDsBabyExcretion.Tables("baby_excretion_t").AcceptChanges()
+                    ElseIf mSetBabyExcretionInfo.operatemode = "D" Then
+                        adoDaBabyExcretion.UpdateCommand = adoCbBabyExcretion.GetUpdateCommand
+                        adoDataRowBabyExcretion = adoDsBabyExcretion.Tables("baby_excretion_t").Rows(0)
+                        adoDataRowBabyExcretion("del_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDaBabyExcretion.Update(adoDsBabyExcretion.Tables("baby_excretion_t"))
+                        adoDsBabyExcretion.Tables("baby_excretion_t").AcceptChanges()
+                    End If
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    If mSetBabyExcretionInfo.operatemode = "C" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料新增完成"
+                    ElseIf mSetBabyExcretionInfo.operatemode = "U" Then
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料更新完成"
+                    Else
+                        mReturn.returnstatus = 1
+                        mReturn.returndescription = "資料刪除完成"
+                    End If
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "資料庫開啟失敗" 'M0002
+                    Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "[Exception] :" & sJsonString & ";" & ex.Message)
+            mReturn.returnstatus = 0
+            mReturn.returndescription = "設定寶寶奶量異常 : 請聯絡維護工程師" 'M0004
+            Return JsonConvert.SerializeObject(mReturn)
+        End Try
+    End Function
     <WebMethod(Description:="取得媽媽資訊")>
     <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
     Public Function N_11_GetMama(mama_no As Int32) As String

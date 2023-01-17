@@ -1293,5 +1293,23 @@ Public Class GetBabyExcretionInfoModel
     Public Property defecation_mete As String
     Public Property defecation_type As String
     Public Property defecation_desc As String
-
+End Class
+Public Class SetBabyExcretionInfoModel
+    Public Property operatemode As String
+    Public Property baby_no As Int32
+    Public Property baby_excretion_no As Int32
+    Public Property record_t As String
+    Public Property butt_red_r As Double
+    Public Property butt_red_l As Double
+    Public Property butt_rash_r As Double
+    Public Property butt_rash_l As Double
+    Public Property butt_broken_r As Double
+    Public Property butt_broken_l As Double
+    Public Property urine_mete As String
+    Public Property urine_color As String
+    Public Property urine_desc As String
+    Public Property defecation_color As String
+    Public Property defecation_mete As String
+    Public Property defecation_type As String
+    Public Property defecation_desc As String
 End Class
