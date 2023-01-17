@@ -1026,7 +1026,7 @@ Public Class BabyListDataModel
     Public Property milk_brand As String
     Public Property milk_type As String
 End Class
-Public Class GetGetBabyBasicListModel
+Public Class GetBabyBasicListModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
     Public Property babybasiclist As List(Of BabyBasicListDataModel)
@@ -1053,7 +1053,7 @@ Public Class BabyBasicListDataModel
     Public Property take_care_descr As String
 End Class
 
-Public Class GetGetBabyBasicInfoModel
+Public Class GetBabyBasicInfoModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
     Public Property record_t As String
@@ -1118,7 +1118,7 @@ Public Class GetGetBabyBasicInfoModel
     Public Property infect_descr As String
     Public Property take_care_descr As String
 End Class
-Public Class GetGetBabyMilkListModel
+Public Class GetBabyMilkListModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
     Public Property babymilklist As List(Of BabyMilkListDataModel)
@@ -1138,7 +1138,7 @@ Public Class BabyMilkListDataModel
     Public Property spit_milk As String
     Public Property suck_swallow As String
 End Class
-Public Class GetGetBabyMilkInfoModel
+Public Class GetBabyMilkInfoModel
     Public Property returnstatus As Int32
     Public Property returndescription As String
     Public Property record_t As String
@@ -1253,4 +1253,27 @@ Public Class MamaBabyListDataModel
     Public Property appurl As String
     Public Property milk_brand As String
     Public Property milk_type As String
+End Class
+Public Class GetBabyExcretionListModel
+    Public Property returnstatus As Int32
+    Public Property returndescription As String
+    Public Property babyexcretionlist As List(Of BabyExcretionListDataModel)
+
+End Class
+Public Class BabyExcretionListDataModel
+    Public Property baby_no As Int32
+    Public Property baby_excretion_no As Int32
+    Public Property record_t As String
+    Public Property butt_red_r As Double
+    Public Property butt_red_l As Double
+    Public Property butt_rash_r As Double
+    Public Property butt_rash_l As Double
+    Public Property butt_broken_r As Double
+    Public Property butt_broken_l As Double
+    Public Property urine_mete As String
+    Public Property urine_color As String
+    Public Property defecation_color As String
+    Public Property defecation_mete As String
+    Public Property defecation_type As String
+
 End Class
