@@ -8016,12 +8016,6 @@ Public Class CathayBabyCare
                                                     })
                                     End If
                                 End If
-                                mCameralist.Add(New CameraStream_listModel() With {
-                                            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
-                                            .streamstatus = 1,
-                                            .streamurl = "ws://" & mRtsp.camip & ":" & sPoot & "/",
-                                            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
-                                            })
                             Next
                             adoConnection.Close()
                             adoConnection.Dispose()
