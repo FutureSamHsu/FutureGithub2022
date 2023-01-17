@@ -7982,13 +7982,40 @@ Public Class CathayBabyCare
 
                                 bFlag = GetRtsp(adoConnection, adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"), mRtsp)
                                 sPoot = (5000 + mRtsp.no).ToString
-                                'mCameralist.Add(New CameraStream_listModel() With {
-                                '            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
-                                '            .streamstatus = 1,
-                                '            .streamurl = mRtsp.camws,
-                                '            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
-                                '            })
 
+                                If smAreaNmae = "內湖" Then
+                                    If mRtsp.no <= 52 Then
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                            .streamstatus = 1,
+                                            .streamurl = "ws://10.20.32.207" & ":" & sPoot & "/",
+                                            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                            })
+                                    Else
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                                    .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                                    .streamstatus = 1,
+                                                    .streamurl = mRtsp.camws,
+                                                    .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                                    })
+                                    End If
+                                Else
+                                    If mRtsp.no <= 52 Then
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                            .streamstatus = 1,
+                                            .streamurl = "ws://10.20.76.33" & ":" & sPoot & "/",
+                                            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                            })
+                                    Else
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                                    .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                                    .streamstatus = 1,
+                                                    .streamurl = mRtsp.camws,
+                                                    .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                                    })
+                                    End If
+                                End If
                                 mCameralist.Add(New CameraStream_listModel() With {
                                             .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
                                             .streamstatus = 1,
