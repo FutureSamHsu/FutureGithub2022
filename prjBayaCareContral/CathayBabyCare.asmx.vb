@@ -15211,7 +15211,9 @@ Public Class CathayBabyCare
                                         .baby_name = sBabyName,
                                         .baby_no = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("no"),
                                         .gender = sGender,
-                                        .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url")
+                                        .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url"),
+                                        .milk_brand = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_brand"),
+                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type")
                                         })
                         Next
                     Else
@@ -15222,7 +15224,9 @@ Public Class CathayBabyCare
                                 .baby_name = "",
                                 .baby_no = 0,
                                 .gender = "M",
-                                .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url")
+                                .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url"),
+                                .milk_brand = "",
+                                .milk_type = ""
                                 })
                     End If
                 Else
@@ -15234,6 +15238,8 @@ Public Class CathayBabyCare
                                 .baby_no = 0,
                                 .gender = "",
                                 .appurl = ""
+                                .milk_brand = "",
+                                .milk_type = ""
                                 })
                 End If
 

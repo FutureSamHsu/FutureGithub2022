@@ -1251,4 +1251,6 @@ Public Class MamaBabyListDataModel
     Public Property baby_no As Int32
     Public Property gender As String
     Public Property appurl As String
+    Public Property milk_brand As String
+    Public Property milk_type As String
 End Class
