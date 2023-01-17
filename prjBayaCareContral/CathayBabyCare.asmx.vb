@@ -7978,11 +7978,21 @@ Public Class CathayBabyCare
                             For ni = 0 To nCameraCount - 1
                                 Dim mRtsp As New room_rtsp_t
                                 Dim bFlag As Boolean
+                                Dim sPoot As String
+
                                 bFlag = GetRtsp(adoConnection, adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"), mRtsp)
+                                sPoot = (5000 + mRtsp.no).ToString
+                                'mCameralist.Add(New CameraStream_listModel() With {
+                                '            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                '            .streamstatus = 1,
+                                '            .streamurl = mRtsp.camws,
+                                '            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                '            })
+
                                 mCameralist.Add(New CameraStream_listModel() With {
                                             .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
                                             .streamstatus = 1,
-                                            .streamurl = mRtsp.camws,
+                                            .streamurl = "ws://" & mRtsp.camip & ":" & sPoot & "/",
                                             .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
                                             })
                             Next
