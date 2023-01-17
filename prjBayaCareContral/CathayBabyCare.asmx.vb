@@ -13936,7 +13936,8 @@ Public Class CathayBabyCare
                                         .check_out_t = dCheckOut.ToString("yyyy-MM-dd HH:mm:ss"),
                                         .parity_order = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("parity_order"),
                                         .milk_brand = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_brand"),
-                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type")
+                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type"),
+                                        .milk_way = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_way")
                                         })
                             Next
                         Else
@@ -13954,7 +13955,11 @@ Public Class CathayBabyCare
                                 .milk_record_t = "1911-01-01 00:00:00",
                                 .days_of_birth = 0,
                                 .check_in_t = "1911-01-01 00:00:00",
-                                .check_out_t = "1911-01-01 00:00:00"
+                                .check_out_t = "1911-01-01 00:00:00",
+                                .parity_order = 0,
+                                .milk_brand = "",
+                                .milk_type = "",
+                                .milk_way = ""
                                 })
                         End If
 
@@ -15530,8 +15535,6 @@ Public Class CathayBabyCare
         Dim adoConnection As New MySqlConnector.MySqlConnection
 
         Try
-            mama_id = decode(mama_id)
-
             Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step1." & "[Input] :" & "mama_id:" & mama_id)
             '判斷輸入值
             If String.IsNullOrEmpty(mama_id) Then
@@ -15546,7 +15549,7 @@ Public Class CathayBabyCare
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
                 '取得入住者(媽媽)資訊
-                sSql = "SELECT * FROM customer_mama_t WHERE id_card_no='" & mama_id & "'"
+                sSql = "SELECT * FROM customer_mama_t WHERE id_card_no='" & mama_id & "' AND check_in_t <='" & DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") & "' AND check_out_t >='" & DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") & "'"
                 Dim adoCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoCustomerDataSet As New DataSet
                 Dim nCustomerCount As Int32
@@ -15555,9 +15558,9 @@ Public Class CathayBabyCare
                 Dim mListMamaBaby As New List(Of MamaBabyListDataModel)
                 If nCustomerCount > 0 Then
                     Dim mMamaRoom As New room_list_t
-                    Call GetRoom(adoConnection, mama_no, mMamaRoom)
+                    Call GetRoom(adoConnection, adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("room_list_no"), mMamaRoom)
                     '取得寶寶主要檔案資訊(baby_main_t)
-                    sSql = "SELECT * FROM baby_main_t WHERE mm_no=" & mama_no
+                    sSql = "SELECT * FROM baby_main_t WHERE mm_no=" & adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("no")
                     Dim nBabyMainCount As Int32 = 0
                     Dim adoBabyMain As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                     Dim adoBabyMainDataSet As New DataSet
@@ -15582,7 +15585,8 @@ Public Class CathayBabyCare
                                         .gender = sGender,
                                         .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url"),
                                         .milk_brand = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_brand"),
-                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type")
+                                        .milk_type = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_type"),
+                                        .milk_way = adoBabyMainDataSet.Tables("baby_main_t").Rows(nk)("milk_way")
                                         })
                         Next
                     Else
@@ -15595,7 +15599,8 @@ Public Class CathayBabyCare
                                 .gender = "M",
                                 .appurl = adoCustomerDataSet.Tables("customer_mama_t").Rows(0)("app_url"),
                                 .milk_brand = "",
-                                .milk_type = ""
+                                .milk_type = "",
+                                .milk_way = ""
                                 })
                     End If
                 Else
@@ -15608,7 +15613,8 @@ Public Class CathayBabyCare
                                 .gender = "",
                                 .appurl = "",
                                 .milk_brand = "",
-                                .milk_type = ""
+                                .milk_type = "",
+                                .milk_way = ""
                                 })
                 End If
 
