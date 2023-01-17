@@ -15523,32 +15523,30 @@ Public Class CathayBabyCare
     End Function
     <WebMethod(Description:="取得媽媽資訊")>
     <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
-    Public Function N_11_GetMama(mama_no As Int32) As String
+    Public Function N_11_GetMama(mama_id As String) As String
         '變數宣告
         Dim sSql As String 'SQL 語法
         Dim mMamaBabyList As New GetMamaBabyListModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
 
         Try
-            Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step1." & "[Input] :" & "mama_no:" & mama_no)
+            mama_id = decode(mama_id)
+
+            Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step1." & "[Input] :" & "mama_id:" & mama_id)
             '判斷輸入值
-            If String.IsNullOrEmpty(mama_no) Then
+            If String.IsNullOrEmpty(mama_id) Then
                 mMamaBabyList.returnstatus = 0
-                mMamaBabyList.returndescription = "媽媽編號錯誤"
+                mMamaBabyList.returndescription = "媽媽ID錯誤"
                 Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
                 Return JsonConvert.SerializeObject(mMamaBabyList)
             End If
-            If mama_no < 0 Then
-                mMamaBabyList.returnstatus = 0
-                mMamaBabyList.returndescription = "媽媽編號錯誤" 'M1026
-                Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mMamaBabyList))
-                Return JsonConvert.SerializeObject(mMamaBabyList)
-            End If
+            '媽媽ID解密
+            mama_id = decode(mama_id)
             adoConnection.ConnectionString = DbConString(smDbIP)
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
                 '取得入住者(媽媽)資訊
-                sSql = "SELECT * FROM customer_mama_t WHERE no=" & mama_no
+                sSql = "SELECT * FROM customer_mama_t WHERE id_card_no='" & mama_id & "'"
                 Dim adoCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoCustomerDataSet As New DataSet
                 Dim nCustomerCount As Int32
@@ -15632,7 +15630,7 @@ Public Class CathayBabyCare
                 Return JsonConvert.SerializeObject(mMamaBabyList)
             End If
         Catch ex As Exception
-            Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "[Exception] :" & "mama_no:" & mama_no & ";" & ex.Message)
+            Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "[Exception] :" & "mama_id:" & mama_id & ";" & ex.Message)
             mMamaBabyList.returnstatus = 0
             'mRoomList.returndescription = "取得寶寶照護儀表板資訊異常 :" & ex.Message
             mMamaBabyList.returndescription = "取得寶寶照護儀表板資訊異常 : 請聯絡維護工程師"
