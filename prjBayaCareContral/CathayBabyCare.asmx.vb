@@ -13795,5 +13795,4 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mReaderOpen)
         End Try
     End Function
-
 End Class
