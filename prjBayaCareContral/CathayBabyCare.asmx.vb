@@ -15649,7 +15649,7 @@ Public Class CathayBabyCare
             Call WriteLogFile(smLogFilePath, "[N_11_GetMama]" & "[Exception] :" & "mama_id:" & mama_id & ";" & ex.Message)
             mMamaBabyList.returnstatus = 0
             'mRoomList.returndescription = "取得寶寶照護儀表板資訊異常 :" & ex.Message
-            mMamaBabyList.returndescription = "取得寶寶照護儀表板資訊異常 : 請聯絡維護工程師"
+            mMamaBabyList.returndescription = "取得寶寶照護資訊異常 : 請聯絡維護工程師"
             Return JsonConvert.SerializeObject(mMamaBabyList)
         End Try
 
