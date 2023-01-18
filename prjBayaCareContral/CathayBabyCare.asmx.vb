@@ -15221,7 +15221,7 @@ Public Class CathayBabyCare
                         dRecord_t = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("record_t")
                         mListBabyExcretion.Add(New BabyExcretionListDataModel() With {
                                 .baby_no = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("bm_no"),
-                                .baby_excretion_no = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("baby_excretion_no"),
+                                .baby_excretion_no = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
                                 .butt_red_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_r"),
                                 .butt_red_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_l"),
@@ -15249,7 +15249,7 @@ Public Class CathayBabyCare
                     adoConnection.Dispose()
                     adoConnection = Nothing
                     mBabyExcretionList.returnstatus = 0
-                    mBabyExcretionList.returndescription = "查無寶寶奶量紀錄"
+                    mBabyExcretionList.returndescription = "查無寶寶排泄紀錄"
                     Call WriteLogFile(smLogFilePath, "[N_08_GetBabyExcretionList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyExcretionList))
                     Return JsonConvert.SerializeObject(mBabyExcretionList)
                 End If
@@ -15267,7 +15267,7 @@ Public Class CathayBabyCare
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[N_08_GetBabyExcretionList]" & "[Exception] :" & "baby_no:" & baby_no & "start_t:" & start_t & "end_t:" & end_t & ";" & ex.Message)
             mBabyExcretionList.returnstatus = 0
-            mBabyExcretionList.returndescription = "取得寶寶奶量紀錄列表資訊異常 : 請聯絡維護工程師"
+            mBabyExcretionList.returndescription = "取得寶寶排泄紀錄列表資訊異常 : 請聯絡維護工程師"
             Return JsonConvert.SerializeObject(mBabyExcretionList)
         End Try
     End Function
@@ -15335,7 +15335,7 @@ Public Class CathayBabyCare
                     adoConnection.Dispose()
                     adoConnection = Nothing
                     mBabyExcretionInfo.returnstatus = 0
-                    mBabyExcretionInfo.returndescription = "查無寶寶奶量紀錄"
+                    mBabyExcretionInfo.returndescription = "查無寶寶排泄紀錄"
                     Call WriteLogFile(smLogFilePath, "[N_09_GetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyExcretionInfo))
                     Return JsonConvert.SerializeObject(mBabyExcretionInfo)
                 End If
@@ -15351,7 +15351,7 @@ Public Class CathayBabyCare
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[N_09_GetBabyExcretionInfo]" & "[Exception] :" & "baby_no:" & baby_no & "babymilk_no:" & baby_excretion_no & ";" & ex.Message)
             mBabyExcretionInfo.returnstatus = 0
-            mBabyExcretionInfo.returndescription = "取得寶寶奶量紀錄資訊異常 : 請聯絡維護工程師"
+            mBabyExcretionInfo.returndescription = "取得寶寶排泄紀錄資訊異常 : 請聯絡維護工程師"
             Return JsonConvert.SerializeObject(mBabyExcretionInfo)
         End Try
     End Function
