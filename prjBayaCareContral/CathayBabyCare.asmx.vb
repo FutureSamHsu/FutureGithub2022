@@ -15066,6 +15066,9 @@ Public Class CathayBabyCare
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
                     End If
+                    If mSetBabyMilkInfo.feeding_setting = "B" And mSetBabyMilkInfo.milk_brand = "母奶" Then
+                        mSetBabyMilkInfo.milk_way = "B"
+                    End If
                     If mSetBabyMilkInfo.operatemode = "C" Then
                         adoDaBabyMilk.InsertCommand = adoCbBabyMilk.GetInsertCommand()
                         adoDataRowBabyMilk = adoDsBabyMilk.Tables("baby_milk_t").NewRow
