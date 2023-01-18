@@ -15444,7 +15444,7 @@ Public Class CathayBabyCare
                             adoConnection.Dispose()
                             adoConnection = Nothing
                             mReturn.returnstatus = 0
-                            mReturn.returndescription = "查無寶寶奶量資料，請重新編輯"
+                            mReturn.returndescription = "查無寶寶排泄資料，請重新編輯"
                             Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
@@ -15532,7 +15532,7 @@ Public Class CathayBabyCare
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[N_10_SetBabyExcretionInfo]" & "[Exception] :" & sJsonString & ";" & ex.Message)
             mReturn.returnstatus = 0
-            mReturn.returndescription = "設定寶寶奶量異常 : 請聯絡維護工程師" 'M0004
+            mReturn.returndescription = "設定寶寶排泄異常 : 請聯絡維護工程師" 'M0004
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
