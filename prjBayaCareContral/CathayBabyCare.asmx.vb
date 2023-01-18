@@ -15037,6 +15037,15 @@ Public Class CathayBabyCare
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
 
+                If mSetBabyMilkInfo.feeding_setting = "B" And mSetBabyMilkInfo.milk_brand = "母奶" Then
+                    mSetBabyMilkInfo.milk_way = "B"
+                End If
+                If mSetBabyMilkInfo.feeding_setting <> "B" Then
+                    mSetBabyMilkInfo.milk_way = ""
+                    mSetBabyMilkInfo.milk_type = ""
+                    mSetBabyMilkInfo.milk_total = 0
+                End If
+
 
                 '編輯資料
                 adoConnection.ConnectionString = DbConString(smDbIP)
@@ -15066,9 +15075,7 @@ Public Class CathayBabyCare
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
                     End If
-                    If mSetBabyMilkInfo.feeding_setting = "B" And mSetBabyMilkInfo.milk_brand = "母奶" Then
-                        mSetBabyMilkInfo.milk_way = "B"
-                    End If
+
                     If mSetBabyMilkInfo.operatemode = "C" Then
                         adoDaBabyMilk.InsertCommand = adoCbBabyMilk.GetInsertCommand()
                         adoDataRowBabyMilk = adoDsBabyMilk.Tables("baby_milk_t").NewRow
