@@ -310,4 +310,11 @@ Module Tool
     Public Function DbConString(ByVal sDbIP As String) As String
         DbConString = "server=" & sDbIP & ";port=3306;user id=dbuser;password=Future2@21;database=postpartumcenter;charset=utf8;"
     End Function
+    Public Function Null2Space(ByVal sCheckStr As String) As String
+        If String.IsNullOrEmpty(sCheckStr) Then
+            Null2Space = " "
+        Else
+            Null2Space = sCheckStr
+        End If
+    End Function
 End Module
