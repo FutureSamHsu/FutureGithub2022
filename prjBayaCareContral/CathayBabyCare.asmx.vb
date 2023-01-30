@@ -13888,7 +13888,7 @@ Public Class CathayBabyCare
                                 If adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows.Count > 0 Then
                                     dExcretion_record_t = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("record_t")
                                 Else
-                                    dExcretion_record_t = Now
+                                    dExcretion_record_t = "1911-01-01 00:00:00"
                                 End If
 
                                 '取得寶寶奶量紀錄(baby_milk_t)
@@ -13902,7 +13902,7 @@ Public Class CathayBabyCare
                                 If adoBabyMilkDataSet.Tables("baby_milk_t").Rows.Count > 0 Then
                                     dMilk_record_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
                                 Else
-                                    dMilk_record_t = Now
+                                    dMilk_record_t = "1911-01-01 00:00:00"
                                 End If
 
 
