@@ -15309,12 +15309,12 @@ Public Class CathayBabyCare
                     Dim dRecord_t As DateTime
                     dRecord_t = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("record_t")
                     mBabyExcretionInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
-                    mBabyExcretionInfo.butt_red_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_red_r")
-                    mBabyExcretionInfo.butt_red_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_red_l")
-                    mBabyExcretionInfo.butt_rash_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_rash_r")
-                    mBabyExcretionInfo.butt_rash_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_rash_l")
-                    mBabyExcretionInfo.butt_broken_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_broken_r")
-                    mBabyExcretionInfo.butt_broken_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_broken_l")
+                    mBabyExcretionInfo.butt_red_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_red_r"), 1)
+                    mBabyExcretionInfo.butt_red_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_red_l"), 1)
+                    mBabyExcretionInfo.butt_rash_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_rash_r"), 1)
+                    mBabyExcretionInfo.butt_rash_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_rash_l"), 1)
+                    mBabyExcretionInfo.butt_broken_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_broken_r"), 1)
+                    mBabyExcretionInfo.butt_broken_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("butt_broken_l"), 1)
                     mBabyExcretionInfo.urine_mete = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("urine_mete").ToString().Trim
                     mBabyExcretionInfo.urine_color = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("urine_color").ToString().Trim
                     mBabyExcretionInfo.urine_desc = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(0)("urine_desc").ToString().Trim
