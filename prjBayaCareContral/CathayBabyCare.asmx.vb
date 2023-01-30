@@ -14718,21 +14718,21 @@ Public Class CathayBabyCare
                 mSetBabyBasicInfo.rash_foot = objJoson("rash_foot")
                 mSetBabyBasicInfo.rash_body = objJoson("rash_body")
                 mSetBabyBasicInfo.rash_descr = Null2Space(objJoson("rash_descr"))
-                If CInt(objJoson("buttock_modr_a").ToString) > 0 Or CInt(objJoson("buttock_modr_b").ToString) > 0 Then
+                If CDbl(objJoson("buttock_modr_a").ToString) > 0 Or CDbl(objJoson("buttock_modr_b").ToString) > 0 Then
                     mSetBabyBasicInfo.modr_flag = 1
                 Else
                     mSetBabyBasicInfo.modr_flag = 0
                 End If
                 mSetBabyBasicInfo.buttock_modr_a = objJoson("buttock_modr_a")
                 mSetBabyBasicInfo.buttock_modr_b = objJoson("buttock_modr_b")
-                If CInt(objJoson("buttock_rash_a").ToString) > 0 Or CInt(objJoson("buttock_rash_b").ToString) > 0 Then
+                If CDbl(objJoson("buttock_rash_a").ToString) > 0 Or CDbl(objJoson("buttock_rash_b").ToString) > 0 Then
                     mSetBabyBasicInfo.buttock_rash_flag = 1
                 Else
                     mSetBabyBasicInfo.buttock_rash_flag = 0
                 End If
                 mSetBabyBasicInfo.buttock_rash_a = objJoson("buttock_rash_a")
                 mSetBabyBasicInfo.buttock_rash_b = objJoson("buttock_rash_b")
-                If CInt(objJoson("buttock_broken_a").ToString) > 0 Or CInt(objJoson("buttock_broken_b").ToString) > 0 Then
+                If CDbl(objJoson("buttock_broken_a").ToString) > 0 Or CDbl(objJoson("buttock_broken_b").ToString) > 0 Then
                     mSetBabyBasicInfo.buttock_broken = 1
                 Else
                     mSetBabyBasicInfo.buttock_broken = 0
