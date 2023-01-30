@@ -13868,7 +13868,7 @@ Public Class CathayBabyCare
                                 Dim nHeartbeat As Int32
                                 Dim nBreathe As Int32
                                 If adoBabyBasicDataSet.Tables("baby_basic_t").Rows.Count > 0 Then
-                                    nTemperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature")
+                                    nTemperature = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature"), 1)
                                     nHeartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
                                     nBreathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
                                 Else
