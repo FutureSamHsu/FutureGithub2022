@@ -15043,6 +15043,7 @@ Public Class CathayBabyCare
                 If mSetBabyMilkInfo.feeding_setting <> "B" Then
                     mSetBabyMilkInfo.milk_way = ""
                     mSetBabyMilkInfo.milk_type = ""
+                    mSetBabyMilkInfo.milk_brand = "母奶"
                     mSetBabyMilkInfo.milk_total = 0
                 End If
 
