@@ -14245,7 +14245,7 @@ Public Class CathayBabyCare
                             sModr_descr = sModr_descr & ""
                         Else
                             sModr_descr = sModr_descr & "紅臀 / "
-                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b") & " / "
+                            sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b"), 1) & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("in_flag") = 0 Then
                             sInfect_descr = sInfect_descr & ""
@@ -14262,23 +14262,23 @@ Public Class CathayBabyCare
                             sModr_descr = sModr_descr & ""
                         Else
                             sModr_descr = sModr_descr & "肛門口紅疹 / "
-                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b") & " / "
+                            sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b"), 1) & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken") = 0 Then
                             sModr_descr = sModr_descr & ""
                         Else
                             sModr_descr = sModr_descr & "肛門口破皮 / "
-                            sModr_descr = sModr_descr & "範圍 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a") & " x " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b") & " / "
+                            sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b"), 1) & " / "
                         End If
                         dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
                         mListBabyBasic.Add(New BabyBasicListDataModel() With {
                                 .baby_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("bm_no"),
                                 .babybasic_no = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                .weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"),
-                                .height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("height_cm"),
-                                .head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("head_cm"),
-                                .temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"),
+                                .weight_gm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("weight_gm"), 1),
+                                .height_cm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("height_cm"), 1),
+                                .head_cm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("head_cm"), 1),
+                                .temperature = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("body_temperature"), 1),
                                 .heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("heartbeat"),
                                 .breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe"),
                                 .breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("breathe_type").ToString().Trim,
@@ -14365,10 +14365,10 @@ Public Class CathayBabyCare
                     Dim dRecord_t As DateTime
                     dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("record_t")
                     mBabyBasicInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
-                    mBabyBasicInfo.weight_gm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("weight_gm")
-                    mBabyBasicInfo.height_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("height_cm")
-                    mBabyBasicInfo.head_cm = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("head_cm")
-                    mBabyBasicInfo.temperature = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature")
+                    mBabyBasicInfo.weight_gm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("weight_gm"), 1)
+                    mBabyBasicInfo.height_cm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("height_cm"), 1)
+                    mBabyBasicInfo.head_cm = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("head_cm"), 1)
+                    mBabyBasicInfo.temperature = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("body_temperature"), 1)
                     mBabyBasicInfo.heartbeat = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("heartbeat")
                     mBabyBasicInfo.breathe = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe")
                     mBabyBasicInfo.breathe_type = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("breathe_type").ToString().Trim
@@ -14409,14 +14409,14 @@ Public Class CathayBabyCare
                     mBabyBasicInfo.rash_body = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_body")
                     mBabyBasicInfo.rash_descr = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("rash_descr").ToString().Trim
                     mBabyBasicInfo.modr_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("modr_flag")
-                    mBabyBasicInfo.buttock_modr_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_a")
-                    mBabyBasicInfo.buttock_modr_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_b")
+                    mBabyBasicInfo.buttock_modr_a = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_a"), 1)
+                    mBabyBasicInfo.buttock_modr_b = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_modr_b"), 1)
                     mBabyBasicInfo.buttock_rash_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_flag")
-                    mBabyBasicInfo.buttock_rash_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_a")
-                    mBabyBasicInfo.buttock_rash_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_b")
+                    mBabyBasicInfo.buttock_rash_a = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_a"), 1)
+                    mBabyBasicInfo.buttock_rash_b = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_rash_b"), 1)
                     mBabyBasicInfo.buttock_broken = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken")
-                    mBabyBasicInfo.buttock_broken_a = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_a")
-                    mBabyBasicInfo.buttock_broken_b = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_b")
+                    mBabyBasicInfo.buttock_broken_a = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_a"), 1)
+                    mBabyBasicInfo.buttock_broken_b = Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("buttock_broken_b"), 1)
                     mBabyBasicInfo.url_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("url_flag")
                     mBabyBasicInfo.uti_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("uti_flag")
                     mBabyBasicInfo.ot_flag = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(0)("ot_flag")
@@ -15223,12 +15223,12 @@ Public Class CathayBabyCare
                                 .baby_no = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("bm_no"),
                                 .baby_excretion_no = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
-                                .butt_red_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_r"),
-                                .butt_red_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_l"),
-                                .butt_rash_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_rash_r"),
-                                .butt_rash_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_rash_l"),
-                                .butt_broken_r = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_broken_r"),
-                                .butt_broken_l = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_broken_l"),
+                                .butt_red_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_r"), 1),
+                                .butt_red_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_red_l"), 1),
+                                .butt_rash_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_rash_r"), 1),
+                                .butt_rash_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_rash_l"), 1),
+                                .butt_broken_r = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_broken_r"), 1),
+                                .butt_broken_l = Math.Round(adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("butt_broken_l"), 1),
                                 .urine_mete = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("urine_mete"),
                                 .urine_color = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("urine_color"),
                                 .defecation_color = adoBabyExcretionDataSet.Tables("baby_excretion_t").Rows(ni)("defecation_color"),
