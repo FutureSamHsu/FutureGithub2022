@@ -14077,7 +14077,19 @@ Public Class CathayBabyCare
                             sUmbilical_descr = sUmbilical_descr & ""
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有分泌物 / "
-                            sUmbilical_descr = sUmbilical_descr & "分泌物:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
+                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")) Then
+                                sUmbilical_descr = sUmbilical_descr & "分泌物:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity")) Then
+                                    sUmbilical_descr = sUmbilical_descr & " 、分泌物量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
+                                Else
+                                    sUmbilical_descr = sUmbilical_descr & " / "
+                                End If
+                            Else
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity")) Then
+                                    sUmbilical_descr = sUmbilical_descr & "分泌物量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
+                                End If
+                            End If
+                            'sUmbilical_descr = sUmbilical_descr & "分泌物:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color") & " 分泌物量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_exudate") = 0 Then
                             sUmbilical_descr = sUmbilical_descr & ""
@@ -14088,7 +14100,19 @@ Public Class CathayBabyCare
                             sUmbilical_descr = sUmbilical_descr & ""
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有滲血 / "
-                            sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
+                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color")) Then
+                                sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity")) Then
+                                    sUmbilical_descr = sUmbilical_descr & " 、滲血量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
+                                Else
+                                    sUmbilical_descr = sUmbilical_descr & " / "
+                                End If
+                            Else
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity")) Then
+                                    sUmbilical_descr = sUmbilical_descr & "滲血量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
+                                End If
+                            End If
+                            'sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color") & " : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_swelling") = 0 Then
                             sUmbilical_descr = sUmbilical_descr & ""
