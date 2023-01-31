@@ -1130,6 +1130,7 @@ Public Class BabyMilkListDataModel
     Public Property babymilk_no As Int32
     Public Property record_t As String
     Public Property feeding_setting As String
+    Public Property feeding_site As String
     Public Property milk_minutes As Int32
     Public Property milk_brand As String
     Public Property milk_type As String
@@ -1144,6 +1145,7 @@ Public Class GetBabyMilkInfoModel
     Public Property returndescription As String
     Public Property record_t As String
     Public Property feeding_setting As String
+    Public Property feeding_site As String
     Public Property milk_way As String
     Public Property milk_brand As String
     Public Property milk_type As String
@@ -1226,6 +1228,7 @@ Public Class SetBabyMilkInfoModel
     Public Property baby_no As Int32
     Public Property babymilk_no As Int32
     Public Property feeding_setting As String
+    Public Property feeding_site As String
     Public Property milk_way As String
     Public Property milk_brand As String
     Public Property milk_type As String

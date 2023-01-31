@@ -14542,6 +14542,7 @@ Public Class CathayBabyCare
                                 .babymilk_no = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("no"),
                                 .record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss"),
                                 .feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("feeding_setting").ToString().Trim,
+                                .feeding_site = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("feeding_site").ToString().Trim,
                                 .milk_minutes = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_minutes"),
                                 .milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_brand").ToString().Trim,
                                 .milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(ni)("milk_type").ToString().Trim,
@@ -14628,9 +14629,9 @@ Public Class CathayBabyCare
                     dRecord_t = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
                     breastmilk_start = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmilk_start")
                     breastmil_end = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("breastmil_end")
-
                     mBabyMilkInfo.record_t = dRecord_t.ToString("yyyy-MM-dd HH:mm:ss")
                     mBabyMilkInfo.feeding_setting = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_setting").ToString().Trim
+                    mBabyMilkInfo.feeding_site = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("feeding_site").ToString().Trim
                     mBabyMilkInfo.milk_way = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_way").ToString().Trim
                     mBabyMilkInfo.milk_brand = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_brand").ToString().Trim
                     mBabyMilkInfo.milk_type = adoBabyMilkDataSet.Tables("baby_milk_t").Rows(0)("milk_type").ToString().Trim
@@ -15036,6 +15037,7 @@ Public Class CathayBabyCare
                 mSetBabyMilkInfo.baby_no = objJoson("baby_no")
                 mSetBabyMilkInfo.babymilk_no = objJoson("babymilk_no")
                 mSetBabyMilkInfo.feeding_setting = Null2Space(objJoson("feeding_setting"))
+                mSetBabyMilkInfo.feeding_site = Null2Space(objJoson("feeding_site"))
                 mSetBabyMilkInfo.milk_way = Null2Space(objJoson("milk_way"))
                 mSetBabyMilkInfo.milk_brand = Null2Space(objJoson("milk_brand"))
                 mSetBabyMilkInfo.milk_type = Null2Space(objJoson("milk_type"))
@@ -15121,6 +15123,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyMilk("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyMilk("del_t") = "1911-01-01 00:00:00"
                         adoDataRowBabyMilk("feeding_setting") = mSetBabyMilkInfo.feeding_setting
+                        adoDataRowBabyMilk("feeding_site") = mSetBabyMilkInfo.feeding_site
                         adoDataRowBabyMilk("milk_way") = mSetBabyMilkInfo.milk_way
                         adoDataRowBabyMilk("milk_brand") = mSetBabyMilkInfo.milk_brand
                         adoDataRowBabyMilk("milk_type") = mSetBabyMilkInfo.milk_type
@@ -15145,6 +15148,7 @@ Public Class CathayBabyCare
                         adoDataRowBabyMilk("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                         adoDataRowBabyMilk("del_t") = "1911-01-01 00:00:00"
                         adoDataRowBabyMilk("feeding_setting") = mSetBabyMilkInfo.feeding_setting
+                        adoDataRowBabyMilk("feeding_site") = mSetBabyMilkInfo.feeding_site
                         adoDataRowBabyMilk("milk_way") = mSetBabyMilkInfo.milk_way
                         adoDataRowBabyMilk("milk_brand") = mSetBabyMilkInfo.milk_brand
                         adoDataRowBabyMilk("milk_type") = mSetBabyMilkInfo.milk_type
