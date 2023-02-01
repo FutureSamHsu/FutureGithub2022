@@ -11310,7 +11310,7 @@ Public Class CathayBabyCare
                                        .temperature = "",
                                        .weight = "",
                                        .jaundice = "",
-                                       .babycamera = "ws://10.20.32.207:50" & Format(Rtspno, "00") & "/"
+                                       .babycamera = RtspWs
                                        })
                                 ElseIf smAreaNmae = "新竹" Then
                                     mAPPBabyList.Add(New APPbabydatalisttModel() With {
