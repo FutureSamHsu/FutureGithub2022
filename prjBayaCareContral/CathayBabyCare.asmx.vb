@@ -11233,6 +11233,7 @@ Public Class CathayBabyCare
                                 Dim adoCameraDataSet As New DataSet
                                 Dim sIP As String = ""
                                 Dim Rtspno As Int32 = 0
+                                Dim RtspWs As String = ""
                                 adoCameraAdapter.Fill(adoCameraDataSet, "camera_t")
                                 If adoCameraDataSet.Tables("camera_t").Rows.Count > 0 Then
                                     sIP = adoCameraDataSet.Tables("camera_t").Rows(0)("ip_address")
@@ -11247,6 +11248,7 @@ Public Class CathayBabyCare
                                     adoAdapter.Fill(adoDataSet, "TmpCode")
                                     If adoDataSet.Tables("TmpCode").Rows.Count > 0 Then
                                         Rtspno = adoDataSet.Tables("TmpCode").Rows(0)("no")
+                                        RtspWs = adoDataSet.Tables("TmpCode").Rows(0)("camws")
                                         adoDataSet.Dispose()
                                         adoAdapter.Dispose()
                                         adoDataSet = Nothing
