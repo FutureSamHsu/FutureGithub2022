@@ -11280,6 +11280,22 @@ Public Class CathayBabyCare
                                     Return JsonConvert.SerializeObject(mBabyCamera)
                                 End If
                                 If smAreaNmae = "內湖" Then
+                                    'mAPPBabyList.Add(New APPbabydatalisttModel() With {
+                                    '   .name = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("name"),
+                                    '   .gender = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("gender"),
+                                    '   .birthday = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("birthday"),
+                                    '   .title = "",
+                                    '   .birthweight = "",
+                                    '   .peeNum = "",
+                                    '   .pooNum = "",
+                                    '   .mamaFeed = "",
+                                    '   .breastmilk = "",
+                                    '   .formulamilk = "",
+                                    '   .temperature = "",
+                                    '   .weight = "",
+                                    '   .jaundice = "",
+                                    '   .babycamera = "ws://10.20.32.207:50" & Format(Rtspno, "00") & "/"
+                                    '   })
                                     mAPPBabyList.Add(New APPbabydatalisttModel() With {
                                        .name = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("name"),
                                        .gender = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("gender"),
