@@ -14281,7 +14281,7 @@ Public Class CathayBabyCare
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim = "" Then
                             sInfect_descr = sInfect_descr & ""
                         Else
-                            sInfect_descr = sInfect_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("rash_descr").ToString.Trim & " / "
+                            sInfect_descr = sInfect_descr & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim & " / "
                         End If
                         '其他(有範圍)
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_flag") = 0 Then
