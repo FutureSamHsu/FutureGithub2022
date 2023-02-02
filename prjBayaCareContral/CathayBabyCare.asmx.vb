@@ -13213,60 +13213,95 @@ Public Class CathayBabyCare
 
                     Select Case nIotType
                         Case 1 'hcho 
-                            If nStatus = 0 Then '異常
+                            If Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.hcho_alert = Math.Round(mIot.hcho_replace, 2)
                                 Else
                                     NewIotList.hcho_alert = 0.3
                                 End If
                             Else
-                                NewIotList.hcho_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3)
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.hcho_alert = Math.Round(mIot.hcho_replace, 2)
+                                    Else
+                                        NewIotList.hcho_alert = 0.3
+                                    End If
+                                Else
+                                    NewIotList.hcho_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3)
+                                End If
                             End If
-
                         Case 2 'co2t
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.co2_alert = CInt(mIot.co2_replace)
                                 Else
                                     NewIotList.co2_alert = 820
                                 End If
                             Else
-                                NewIotList.co2_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.co2_alert = CInt(mIot.co2_replace)
+                                    Else
+                                        NewIotList.co2_alert = 820
+                                    End If
+                                Else
+                                    NewIotList.co2_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                         Case 3 'pm10
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.pm10_alert = CInt(mIot.pm10_replace)
                                 Else
                                     NewIotList.pm10_alert = 101
                                 End If
                             Else
-                                NewIotList.pm10_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.pm10_alert = CInt(mIot.pm10_replace)
+                                    Else
+                                        NewIotList.pm10_alert = 101
+                                    End If
+                                Else
+                                    NewIotList.pm10_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                         Case 4 'temperature
-                            If nStatus = 0 Then '異常
+                            If Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.temperature_alert = Math.Round(mIot.temperature_replace, 1)
                                 Else
                                     NewIotList.temperature_alert = 28
                                 End If
                             Else
-                                NewIotList.temperature_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1)
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.temperature_alert = Math.Round(mIot.temperature_replace, 1)
+                                    Else
+                                        NewIotList.temperature_alert = 28
+                                    End If
+                                Else
+                                    NewIotList.temperature_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1)
+                                End If
                             End If
-
                         Case 5 'humidity
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.humidity_alert = CInt(mIot.humidity_replace)
                                 Else
                                     NewIotList.humidity_alert = 60
                                 End If
                             Else
-                                NewIotList.humidity_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.humidity_alert = CInt(mIot.humidity_replace)
+                                    Else
+                                        NewIotList.humidity_alert = 60
+                                    End If
+                                Else
+                                    NewIotList.humidity_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                     End Select
                 Next
                 adoConnection.Close()
