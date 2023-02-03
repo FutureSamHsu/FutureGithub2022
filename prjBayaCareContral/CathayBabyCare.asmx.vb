@@ -14095,15 +14095,15 @@ Public Class CathayBabyCare
                             sUmbilical_descr = sUmbilical_descr & ""
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有分泌物 / "
-                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")) Then
+                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color").ToString.Trim) Then
                                 sUmbilical_descr = sUmbilical_descr & "分泌物顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")
-                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity")) Then
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity").ToString.Trim) Then
                                     sUmbilical_descr = sUmbilical_descr & " 、 分泌物量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
                                 Else
                                     sUmbilical_descr = sUmbilical_descr & " / "
                                 End If
                             Else
-                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity")) Then
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity").ToString.Trim) Then
                                     sUmbilical_descr = sUmbilical_descr & "分泌物量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_quantity") & " / "
                                 End If
                             End If
@@ -14118,15 +14118,15 @@ Public Class CathayBabyCare
                             sUmbilical_descr = sUmbilical_descr & ""
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有滲血 / "
-                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color")) Then
+                            If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color").ToString.Trim) Then
                                 sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")
-                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity")) Then
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity").ToString.Trim) Then
                                     sUmbilical_descr = sUmbilical_descr & " 、 滲血量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
                                 Else
                                     sUmbilical_descr = sUmbilical_descr & " / "
                                 End If
                             Else
-                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity")) Then
+                                If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity").ToString.Trim) Then
                                     sUmbilical_descr = sUmbilical_descr & "滲血量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
                                 End If
                             End If
