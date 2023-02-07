@@ -14119,7 +14119,7 @@ Public Class CathayBabyCare
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有滲血 / "
                             If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color").ToString.Trim) Then
-                                sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion_color")
+                                sUmbilical_descr = sUmbilical_descr & "滲血顏色:" & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_color")
                                 If Not String.IsNullOrEmpty(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity").ToString.Trim) Then
                                     sUmbilical_descr = sUmbilical_descr & " 、 滲血量 : " & adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_ob_quantity") & " / "
                                 Else
