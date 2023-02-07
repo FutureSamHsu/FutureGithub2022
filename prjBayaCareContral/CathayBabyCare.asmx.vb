@@ -14284,9 +14284,9 @@ Public Class CathayBabyCare
                             sInfect_descr = sInfect_descr & "腸病毒 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
-                            sModr_descr = sModr_descr & ""
-                        Else
                             sModr_descr = sModr_descr & "紅臀 / "
+                        Else
+                            sModr_descr = sModr_descr & "紅屁股 "
                             sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b"), 1) & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("in_flag") = 0 Then
@@ -14303,13 +14303,13 @@ Public Class CathayBabyCare
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_flag") = 0 Then
                             sModr_descr = sModr_descr & ""
                         Else
-                            sModr_descr = sModr_descr & "肛門口紅疹 / "
+                            sModr_descr = sModr_descr & "肛門口紅疹 "
                             sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_rash_b"), 1) & " / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken") = 0 Then
                             sModr_descr = sModr_descr & ""
                         Else
-                            sModr_descr = sModr_descr & "肛門口破皮 / "
+                            sModr_descr = sModr_descr & "肛門口破皮 "
                             sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_broken_b"), 1) & " / "
                         End If
                         dRecord_t = adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("record_t")
