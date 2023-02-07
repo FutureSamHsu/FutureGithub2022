@@ -14284,7 +14284,7 @@ Public Class CathayBabyCare
                             sInfect_descr = sInfect_descr & "腸病毒 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
-                            sModr_descr = sModr_descr & "紅臀 / "
+                            sModr_descr = sModr_descr & ""
                         Else
                             sModr_descr = sModr_descr & "紅屁股 "
                             sModr_descr = sModr_descr & "範圍 : " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_a"), 1) & " x " & Math.Round(adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("buttock_modr_b"), 1) & " / "
@@ -14293,6 +14293,11 @@ Public Class CathayBabyCare
                             sInfect_descr = sInfect_descr & ""
                         Else
                             sInfect_descr = sInfect_descr & "新生兒膿皰疹 / "
+                        End If
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("modr_flag") = 0 Then
+                            sInfect_descr = sInfect_descr & ""
+                        Else
+                            sInfect_descr = sInfect_descr & "紅臀 / "
                         End If
                         If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("infect_descr").ToString.Trim = "" Then
                             sInfect_descr = sInfect_descr & ""
