@@ -14091,7 +14091,7 @@ Public Class CathayBabyCare
                         Else
                             sUmbilical_descr = sUmbilical_descr & "溼 / "
                         End If
-                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_wet") = 0 Then
+                        If adoBabyBasicDataSet.Tables("baby_basic_t").Rows(ni)("uc_secretion") = 0 Then
                             sUmbilical_descr = sUmbilical_descr & ""
                         Else
                             sUmbilical_descr = sUmbilical_descr & "有分泌物 / "
