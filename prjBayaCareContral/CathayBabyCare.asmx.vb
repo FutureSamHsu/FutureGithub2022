@@ -14796,7 +14796,7 @@ Public Class CathayBabyCare
                 mSetBabyBasicInfo.infect_descr = Null2Space(objJoson("infect_descr"))
                 mSetBabyBasicInfo.take_care_descr = Null2Space(objJoson("take_care_descr"))
 
-                '欄位輸入合理性判斷判斷
+                '欄位輸入合理性判斷
                 If mSetBabyBasicInfo.operatemode.Trim <> "C" And mSetBabyBasicInfo.operatemode.Trim <> "U" And mSetBabyBasicInfo.operatemode.Trim <> "D" Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式" 'M1017
@@ -15401,8 +15401,17 @@ Public Class CathayBabyCare
                 mSetBabyMilkInfo.overflowing = Null2Space(objJoson("overflowing"))
                 mSetBabyMilkInfo.spit_milk = Null2Space(objJoson("spit_milk"))
                 mSetBabyMilkInfo.suck_swallow = Null2Space(objJoson("suck_swallow"))
-
-                '欄位判斷
+                '自動設定
+                If mSetBabyMilkInfo.feeding_setting = "B" And mSetBabyMilkInfo.milk_brand = "母奶" Then
+                    mSetBabyMilkInfo.milk_way = "B"
+                End If
+                If mSetBabyMilkInfo.feeding_setting <> "B" Then
+                    mSetBabyMilkInfo.milk_way = ""
+                    mSetBabyMilkInfo.milk_type = ""
+                    mSetBabyMilkInfo.milk_brand = "母奶"
+                    mSetBabyMilkInfo.milk_total = 0
+                End If
+                '欄位輸入合理性判斷
                 If mSetBabyMilkInfo.operatemode.Trim <> "C" And mSetBabyMilkInfo.operatemode.Trim <> "U" And mSetBabyMilkInfo.operatemode.Trim <> "D" Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式" 'M1017
@@ -15421,23 +15430,95 @@ Public Class CathayBabyCare
                     Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
-                If IsDate(mSetBabyMilkInfo.breastmilk_start) = False Then
+                If mSetBabyMilkInfo.babymilk_no < 0 Then
                     mReturn.returnstatus = 0
-                    mReturn.returndescription = "親餵(喝奶)時間錯誤，請輸入正確的親餵(喝奶)時間"
+                    mReturn.returndescription = "寶寶奶量編號錯誤，請輸入正確的寶寶奶量編號"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.feeding_setting <> "A" And mSetBabyMilkInfo.feeding_setting <> "B" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "哺育方式錯誤，請輸入正確的哺育方式"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.feeding_site <> "-" And mSetBabyMilkInfo.feeding_site <> "L" And mSetBabyMilkInfo.feeding_site <> "R" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "哺育位置錯誤，請輸入正確的哺育位置"
                     Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
 
-                If mSetBabyMilkInfo.feeding_setting = "B" And mSetBabyMilkInfo.milk_brand = "母奶" Then
-                    mSetBabyMilkInfo.milk_way = "B"
+                If mSetBabyMilkInfo.feeding_setting = "A" Then
+                    If mSetBabyMilkInfo.feeding_site <> "L" And mSetBabyMilkInfo.feeding_site <> "R" Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "親餵時哺育位置錯誤，請輸入正確的哺育位置"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If IsDate(mSetBabyMilkInfo.breastmilk_start) = False Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "親餵(喝奶)時間錯誤，請輸入正確的親餵(喝奶)時間"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If IsDate(mSetBabyMilkInfo.breastmil_end) = False Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "親餵(喝奶)時間錯誤，請輸入正確的親餵(喝奶)時間"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If mSetBabyMilkInfo.milk_minutes = 0 Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "親餵分鐘數錯誤，請輸入正確的親餵分鐘數"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
                 End If
-                If mSetBabyMilkInfo.feeding_setting <> "B" Then
-                    mSetBabyMilkInfo.milk_way = ""
-                    mSetBabyMilkInfo.milk_type = ""
-                    mSetBabyMilkInfo.milk_brand = "母奶"
-                    mSetBabyMilkInfo.milk_total = 0
+                If mSetBabyMilkInfo.feeding_setting = "B" Then
+                    If mSetBabyMilkInfo.feeding_site <> "-" Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "瓶餵時哺育位置錯誤，請輸入正確的哺育位置"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If String.IsNullOrEmpty(mSetBabyMilkInfo.milk_brand.Trim) Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "請輸入配方奶品牌(瓶餵母乳時配方奶品牌請輸入母乳)"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If mSetBabyMilkInfo.milk_total <= 0 Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "瓶餵時,請輸入喝奶總量)"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If IsDate(mSetBabyMilkInfo.breastmilk_start) = False Then
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "親餵(喝奶)時間錯誤，請輸入正確的親餵(喝奶)時間"
+                        Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
                 End If
-
+                If mSetBabyMilkInfo.overflowing <> "N" And mSetBabyMilkInfo.overflowing <> "S" And mSetBabyMilkInfo.overflowing <> "M" And mSetBabyMilkInfo.overflowing <> "L" And mSetBabyMilkInfo.overflowing <> "-" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "溢奶紀錄錯誤，請輸入正確的溢奶紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.spit_milk <> "N" And mSetBabyMilkInfo.spit_milk <> "S" And mSetBabyMilkInfo.spit_milk <> "M" And mSetBabyMilkInfo.spit_milk <> "L" And mSetBabyMilkInfo.spit_milk <> "-" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "吐奶紀錄錯誤，請輸入正確的吐奶紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If mSetBabyMilkInfo.suck_swallow <> "P" And mSetBabyMilkInfo.suck_swallow <> "M" And mSetBabyMilkInfo.suck_swallow <> "W" And mSetBabyMilkInfo.suck_swallow <> "-" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "吸吞力紀錄錯誤，請輸入正確的吸吞力紀錄"
+                    Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
 
                 '編輯資料
                 adoConnection.ConnectionString = DbConString(smDbIP)
