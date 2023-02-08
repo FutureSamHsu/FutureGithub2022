@@ -14773,11 +14773,15 @@ Public Class CathayBabyCare
                 mSetBabyBasicInfo.buttock_modr_b = objJoson("buttock_modr_b")
                 If CDbl(objJoson("buttock_rash_a").ToString) > 0 Or CDbl(objJoson("buttock_rash_b").ToString) > 0 Then
                     mSetBabyBasicInfo.buttock_rash_flag = 1
+                Else
+                    mSetBabyBasicInfo.buttock_rash_flag = 0
                 End If
                 mSetBabyBasicInfo.buttock_rash_a = objJoson("buttock_rash_a")
                 mSetBabyBasicInfo.buttock_rash_b = objJoson("buttock_rash_b")
                 If CDbl(objJoson("buttock_broken_a").ToString) > 0 Or CDbl(objJoson("buttock_broken_b").ToString) > 0 Then
                     mSetBabyBasicInfo.buttock_broken = 1
+                Else
+                    mSetBabyBasicInfo.buttock_broken = 0
                 End If
                 mSetBabyBasicInfo.buttock_broken_a = objJoson("buttock_broken_a")
                 mSetBabyBasicInfo.buttock_broken_b = objJoson("buttock_broken_b")
