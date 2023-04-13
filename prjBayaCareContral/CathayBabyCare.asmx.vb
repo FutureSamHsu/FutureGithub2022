@@ -5868,7 +5868,7 @@ Public Class CathayBabyCare
                         adoConnection.Dispose()
                         adoConnection = Nothing
                         mReturn.returnstatus = 0
-                        mReturn.returndescription = "查無資料"
+                        mReturn.returndescription = "卡片狀態(無效),不可進行設定"
                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     ElseIf adoDataSet.Tables("TmpCode").Rows.Count >= 1 Then
