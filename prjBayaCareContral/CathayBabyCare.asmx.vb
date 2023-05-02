@@ -6109,7 +6109,8 @@ Public Class CathayBabyCare
                         adoDsCompanion.Tables("customer_companion_t").AcceptChanges()
                     Next
                     '變更住房資訊
-                    sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%'"
+                    'sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%'"
+                    sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%' AND stay_in_a_hotel=1"
                     Dim adoDaCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                     Dim adoDsCustomer As New DataSet
                     Dim adoDataRowCustomer As DataRow
