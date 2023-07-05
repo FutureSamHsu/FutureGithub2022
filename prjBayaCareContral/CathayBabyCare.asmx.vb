@@ -9667,8 +9667,8 @@ Public Class CathayBabyCare
         Dim mMessage As New messagecode_t
 
         Try
-            room_no = decode(room_no)
-            mama_id = decode(mama_id)
+            'room_no = decode(room_no)
+            'mama_id = decode(mama_id)
             Dim sUserHostIP As String = HttpContext.Current.Request.UserHostAddress
             'Dim sUserHostIP As String = HttpContext.Current.Request.ServerVariables("HTTP_X_FORWARDED_FOR")
             Call WriteLogFile(smLogFilePath, "[I_01_GetAppRoomLight]" & "step1." & "[Input] :" & sUserHostIP & ";" & "room_no:" & room_no & ";" & "mama_id:" & mama_id)
@@ -9869,8 +9869,8 @@ Public Class CathayBabyCare
                 mSetRoomLight.operatemode = objJoson("operatemode")
                 'mSetRoomLight.room_no = decode(objJoson("room_no"))
                 'mSetRoomLight.mama_id = decode(objJoson("mama_id"))
-                mSetRoomLight.room_no = decode(objJoson("room_no"))
-                mSetRoomLight.mama_id = decode(objJoson("mama_id"))
+                mSetRoomLight.room_no = objJoson("room_no")
+                mSetRoomLight.mama_id = objJoson("mama_id")
                 mSetRoomLight.roomstatus_code = objJoson("roomstatus_code")
                 mSetRoomLight.status = objJoson("status")
                 adoConnection.ConnectionString = DbConString(smDbIP)
