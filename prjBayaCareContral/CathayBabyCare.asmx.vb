@@ -11310,7 +11310,6 @@ Public Class CathayBabyCare
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
                 '取得編輯資料
-
                 Dim mSetRoomLight As New SetAPPRoomLightModel
                 mSetRoomLight.operatemode = objJoson("operatemode")
                 'mSetRoomLight.room_no = decode(objJoson("room_no"))
@@ -11359,6 +11358,23 @@ Public Class CathayBabyCare
                         Call WriteLogFile(smLogFilePath, "[I_02_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
+                    nLightCnt = 0
+                    '取得燈號狀態資訊
+                    Dim sSql_new As String
+                    sSql_new = "SELECT * FROM room_light_setting_t WHERE room_list_no=" & mRoomSet.no
+                    Dim adoRoomLightcnt As New MySqlConnector.MySqlDataAdapter(sSql_new, adoConnection)
+                    Dim adoRoomLightcntDataSet As New DataSet
+                    Dim nRoomLightcntCount As Int32
+                    adoRoomLightcnt.Fill(adoRoomLightcntDataSet, "room_light_setting_t")
+                    nRoomLightcntCount = adoRoomLightcntDataSet.Tables("room_light_setting_t").Rows.Count
+                    For ni = 0 To nRoomLightcntCount - 1
+                        If mLightSet.code = 4 Or mLightSet.code = 7 Then
+                            If adoRoomLightcntDataSet.Tables("room_light_setting_t").Rows(ni)("status") = 1 Then
+                                nLightCnt = nLightCnt + 1
+                            End If
+                        End If
+                    Next
+
                     If nLightCnt > 1 Then
                         adoConnection.Close()
                         adoConnection.Dispose()
