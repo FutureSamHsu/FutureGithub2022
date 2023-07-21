@@ -152,7 +152,7 @@ Module Tool
                                 If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
                                     If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
                                         '門禁卡號寫入讀卡機
-                                        wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.ToString, Mid(access_card_no, 1, 5), Mid(access_card_no, 7, 5), "0")
+                                        wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.card_serial_num.ToString, Mid(access_card_no, 1, 5), Mid(access_card_no, 7, 5), "0")
                                     End If
                                 Else
                                     adoConnection.Close()
