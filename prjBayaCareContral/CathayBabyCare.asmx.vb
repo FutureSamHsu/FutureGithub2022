@@ -11611,7 +11611,6 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
-
     <WebMethod(Description:="公區批次開卡")>
     <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
     Public Function J_01_SetAccBatch() As String
