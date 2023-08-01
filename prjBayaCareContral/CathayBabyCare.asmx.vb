@@ -14126,7 +14126,7 @@ Public Class CathayBabyCare
                 adoConnection.Dispose()
                 adoConnection = Nothing
                 mReturn.returnstatus = 1
-                mReturn.returndescription = "資料新增完成"
+                mReturn.returndescription = "更新發佈後,需等相關素材進行合併,素材合併完成後,系統會自動更新撥放!"
                 Call WriteLogFile(smLogFilePath, "[L_08A_SetCheckPlayList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             Else
