@@ -6094,7 +6094,7 @@ Public Class CathayBabyCare
                     For ni = 0 To CompanionCnt - 1
                         If smForeignMode <> "DEV" Then
                             '進行房卡設定
-                            Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"))
+                            Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
                         End If
                     Next
                     For ni = 0 To CompanionCnt - 1

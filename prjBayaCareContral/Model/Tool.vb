@@ -114,7 +114,7 @@ Module Tool
         End Try
 
     End Function
-    Public Function SetCheckOutRoomCard(access_card_no As String) As Boolean
+    Public Function SetCheckOutRoomCard(access_card_no As String, sAreaNmae As String) As Boolean
         '公區門禁及媽媽房設定
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
@@ -132,14 +132,33 @@ Module Tool
                         '房門卡設定
                         If wsWeakControl.A02_SetCardInfo(mRoom.room_no, DateTime.Now.AddMonths(-1).ToString("yyyyMMddHHmmss"), DateTime.Now.AddMonths(-1).ToString("yyyyMMddHHmmss")).bReturnFlag Then
                             '門禁卡設定
-                            Select Case mRoom.default_setting_no
-                                Case 1
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
-                                Case 2
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
-                                Case 3
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
-                            End Select
+                            If sAreaNmae = "內湖" Then
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                    Case 3
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                End Select
+                            ElseIf sAreaNmae = "新竹" Then
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =19 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 20 ORDER BY access_ctl_list_no"
+                                End Select
+                            Else
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                    Case 3
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                End Select
+                            End If
+
                             Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                             Dim adoAccess_CtlDataSet As New DataSet
                             Dim nAccess_CtlCount As Int32
