@@ -11008,6 +11008,26 @@ Public Class CathayBabyCare
                                    .alertmsg = sPbxAlert
                                    })
                 Next
+                '消防告警
+                Dim sSql_alarm As String = ""
+                sSql_alarm = "select access_ctl_tap_reccord_t.* ,access_ctl_list_t.name from access_ctl_tap_reccord_t,access_ctl_list_t " &
+                                           "where access_ctl_tap_reccord_t.ip_address=access_ctl_list_t.ip_address " &
+                                           "and access_ctl_tap_reccord_t.cardstatuscode='17' " &
+                                           "and access_ctl_tap_reccord_t.alarm_status=1 " &
+                                           "and access_ctl_list_t.alarm_status=1 " &
+                                           "order by access_ctl_tap_reccord_t.created_t,access_ctl_tap_reccord_t.ip_address"
+                Dim adoAlarm As New MySqlConnector.MySqlDataAdapter(sSql_alarm, adoConnection)
+                Dim adoAlarmDataSet As New DataSet
+                Dim nAlarmCount As Int32
+                adoAlarm.Fill(adoAlarmDataSet, "access_ctl_tap_reccord_t")
+                nAlarmCount = adoAlarmDataSet.Tables("access_ctl_tap_reccord_t").Rows.Count
+                For ni = 0 To nAlarmCount - 1
+                    mPbxUrgentlst.Add(New PbxUrgentListModel() With {
+                                   .ext_num = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("ip_address"),
+                                   .alertmsg = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("name") & "消防門禁告警"
+                                   })
+                Next
+
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
@@ -11049,15 +11069,18 @@ Public Class CathayBabyCare
                 '判斷輸入欄位
                 Dim mPbxMap As New pbx_map_t
                 Dim sPbxAlert As String = ""
-                If GetPbxMap(adoConnection, ext_num, mPbxMap) = False Then
-                    adoConnection.Close()
-                    adoConnection.Dispose()
-                    adoConnection = Nothing
-                    mReturn.returnstatus = 0
-                    mReturn.returndescription = "查無設定資料"
-                    Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
-                    Return JsonConvert.SerializeObject(mReturn)
+                If ext_num.Length <= 8 Then
+                    If GetPbxMap(adoConnection, ext_num, mPbxMap) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "查無設定資料"
+                        Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
                 End If
+
                 '取得員工編號
                 Dim mEmp As New employee_t
                 If GetEmployeeData(adoConnection, employee_number, "", mEmp) = False Then
@@ -11069,41 +11092,82 @@ Public Class CathayBabyCare
                     Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
+                If ext_num.Length <= 8 Then
+                    Dim sSql As String = ""
+                    sSql = "SELECT * FROM pbx_urgent_t WHERE ext_num='" & ext_num.Trim & "' AND closed_t='1911-01-01 00:00:00' AND event_status=1 AND alarm_status=1 "
+                    Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsAccPbx As New DataSet
+                    Dim adoDataRowAccPbx As DataRow
+                    Dim dTemp As DateTime = DateTime.Now
+                    Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
+                    adoDaAccPbx.Fill(adoDsAccPbx, "pbx_urgent_t")
+                    Dim nPbxCnt As Long = adoDsAccPbx.Tables("pbx_urgent_t").Rows.Count
+                    For nj = 0 To nPbxCnt - 1
+                        adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
+                        adoDataRowAccPbx = adoDsAccPbx.Tables("pbx_urgent_t").Rows(nj)
+                        'adoDataRowAccPbx("event_status") = 0
+                        adoDataRowAccPbx("alarm_status") = 0
+                        'adoDataRowAccPbx("closed_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
+                        adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
+                        '新增APP緊急求救備註
+                        sSql = "SELECT * FROM desc_pbx_urgent_t WHERE no = 0"
+                        Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDspbxDesc As New DataSet
+                        Dim adoDataRowpbxDesc As DataRow
+                        Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
+                        adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
+                        adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
+                        adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
+                        adoDataRowpbxDesc("description") = "緊急求救訊息 OFF;" & "分機:" & adoDataRowAccPbx("ext_num")
+                        adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowpbxDesc("employee_num") = mEmp.no
+                        adoDataRowpbxDesc("pbx_urgent_no") = adoDataRowAccPbx("no")
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
+                        adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
+                    Next
+                Else
+                    Dim sSql As String = ""
+                    sSql = "SELECT * FROM access_ctl_tap_reccord_t WHERE ip_address='" & ext_num.Trim & "' alarm_status=1 "
+                    Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsAccPbx As New DataSet
+                    Dim adoDataRowAccPbx As DataRow
+                    Dim dTemp As DateTime = DateTime.Now
+                    Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
+                    adoDaAccPbx.Fill(adoDsAccPbx, "access_ctl_tap_reccord_t")
+                    Dim nPbxCnt As Long = adoDsAccPbx.Tables("access_ctl_tap_reccord_t").Rows.Count
+                    For nj = 0 To nPbxCnt - 1
+                        adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
+                        adoDataRowAccPbx = adoDsAccPbx.Tables("access_ctl_tap_reccord_t").Rows(nj)
+                        adoDataRowAccPbx("alarm_status") = 0
+                        adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
+                        adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
+                        '新增備註
+                        sSql = "SELECT * FROM access_ctl_tap_reccord_t WHERE no = 0"
+                        Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDspbxDesc As New DataSet
+                        Dim adoDataRowpbxDesc As DataRow
+                        Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
+                        adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
+                        adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
+                        adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
+                        adoDataRowpbxDesc("description") = "門禁告警訊息 OFF;" & "IP:" & adoDataRowAccPbx("ext_num")
+                        adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowpbxDesc("employee_num") = mEmp.no
+                        Dim mAccessCtlList As New access_ctl_list_t
+                        If GetAccessCtlListData(adoConnection, "", adoDataRowAccPbx("ext_num"), mAccessCtlList) Then
+                            adoDataRowpbxDesc("access_ctl_list_no") = mAccessCtlList.no
+                        Else
+                            adoDataRowpbxDesc("access_ctl_list_no") = 0
+                        End If
 
-                Dim sSql As String = ""
-                sSql = "SELECT * FROM pbx_urgent_t WHERE ext_num='" & ext_num.Trim & "' AND closed_t='1911-01-01 00:00:00' AND event_status=1 AND alarm_status=1 "
-                Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                Dim adoDsAccPbx As New DataSet
-                Dim adoDataRowAccPbx As DataRow
-                Dim dTemp As DateTime = DateTime.Now
-                Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
-                adoDaAccPbx.Fill(adoDsAccPbx, "pbx_urgent_t")
-                Dim nPbxCnt As Long = adoDsAccPbx.Tables("pbx_urgent_t").Rows.Count
-                For nj = 0 To nPbxCnt - 1
-                    adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
-                    adoDataRowAccPbx = adoDsAccPbx.Tables("pbx_urgent_t").Rows(nj)
-                    'adoDataRowAccPbx("event_status") = 0
-                    adoDataRowAccPbx("alarm_status") = 0
-                    'adoDataRowAccPbx("closed_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
-                    adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
-                    adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
-                    '新增APP緊急求救備註
-                    sSql = "SELECT * FROM desc_pbx_urgent_t WHERE no = 0"
-                    Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                    Dim adoDspbxDesc As New DataSet
-                    Dim adoDataRowpbxDesc As DataRow
-                    Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
-                    adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
-                    adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
-                    adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
-                    adoDataRowpbxDesc("description") = "緊急求救訊息 OFF;" & "分機:" & adoDataRowAccPbx("ext_num")
-                    adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
-                    adoDataRowpbxDesc("employee_num") = mEmp.no
-                    adoDataRowpbxDesc("pbx_urgent_no") = adoDataRowAccPbx("no")
-                    adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
-                    adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
-                    adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
-                Next
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
+                        adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
+                    Next
+                End If
+
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing

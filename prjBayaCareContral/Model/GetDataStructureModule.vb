@@ -846,6 +846,41 @@
             GetAccessCtlListData = False
         End Try
     End Function
+    Public Function GetAccessCtlListData(ByVal sDbCon As MySqlConnector.MySqlConnection, ByVal sCheck As String, ByVal sIp As String, ByRef tBuf As access_ctl_list_t) As Boolean ''門禁讀卡機資料
+        '設定預設值
+        GetAccessCtlListData = False
+        Try
+            Dim sSql As String = "SELECT * FROM access_ctl_list_t WHERE ip_address='" & sIp & "'"
+            Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, sDbCon)
+            Dim adoDataSet As New DataSet
+            adoAdapter.Fill(adoDataSet, "TmpCode")
+            If adoDataSet.Tables("TmpCode").Rows.Count > 0 Then
+                tBuf.no = adoDataSet.Tables("TmpCode").Rows(0)("no")
+                tBuf.default_setting_no = adoDataSet.Tables("TmpCode").Rows(0)("default_setting_no")
+                tBuf.card_reader_num = adoDataSet.Tables("TmpCode").Rows(0)("card_reader_num")
+                tBuf.name = adoDataSet.Tables("TmpCode").Rows(0)("name")
+                tBuf.ip_address = adoDataSet.Tables("TmpCode").Rows(0)("ip_address")
+                tBuf.type = adoDataSet.Tables("TmpCode").Rows(0)("type")
+                tBuf.modify_t = adoDataSet.Tables("TmpCode").Rows(0)("modify_t")
+                tBuf.status = adoDataSet.Tables("TmpCode").Rows(0)("status")
+                tBuf.door_status = adoDataSet.Tables("TmpCode").Rows(0)("door_status")
+                adoDataSet.Dispose()
+                adoAdapter.Dispose()
+                adoDataSet = Nothing
+                adoAdapter = Nothing
+                GetAccessCtlListData = True
+            Else
+                adoDataSet.Dispose()
+                adoAdapter.Dispose()
+                adoDataSet = Nothing
+                adoAdapter = Nothing
+                GetAccessCtlListData = False
+            End If
+        Catch ex As Exception
+            Call WriteLogFile("D:\Log4Api\", "[GetAccessCtlListData]" & "Exception:" & ex.Message)
+            GetAccessCtlListData = False
+        End Try
+    End Function
     Public Function GetAccessPermission(ByVal sDbCon As MySqlConnector.MySqlConnection, ByVal nJobno As Int32, ByRef tBuf As access_ctl_permission_t) As Boolean ''門禁讀卡機資料
         '設定預設值
         GetAccessPermission = False
