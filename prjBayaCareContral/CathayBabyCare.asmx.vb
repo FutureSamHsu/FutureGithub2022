@@ -11630,7 +11630,32 @@ Public Class CathayBabyCare
                         adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
                         adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
                     End If
-
+                    '取得燈號狀態資訊
+                    sSql = "SELECT * FROM room_light_setting_t WHERE room_list_no=" & mRoomSet.no
+                    Dim adoRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoRoomLightDataSet As New DataSet
+                    Dim nRoomLightCount As Int32
+                    adoRoomLight.Fill(adoRoomLightDataSet, "room_light_setting_t")
+                    nRoomLightCount = adoRoomLightDataSet.Tables("room_light_setting_t").Rows.Count
+                    Dim mRoomlightlist As New List(Of APProomlightlistModel)
+                    For ni = 0 To nRoomLightCount - 1
+                        '取得燈號狀態資訊
+                        Dim bFalgLight As Boolean
+                        bFalgLight = GetLightSetting(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("light_setting_no"), mLightSet)
+                        '寫入回傳資料
+                        Dim mEmp As New employee_t
+                        Dim bFlag As Boolean
+                        bFlag = GetEmployeeData(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("employee_num"), mEmp)
+                        If mLightSet.code = 4 Or mLightSet.code = 7 Or mLightSet.code = 9 Then
+                            mRoomlightlist.Add(New APProomlightlistModel() With {
+                                                                .room_no = mSetRoomLight.room_no,
+                                                                .roomstatus_code = mLightSet.code,
+                                                                .roomstatus_name = mLightSet.name,
+                                                                .light_status = adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("status")
+                                                                })
+                        End If
+                    Next
+                    mReturn.roomlightlist = mRoomlightlist
                     adoConnection.Close()
                     adoConnection.Dispose()
                     adoConnection = Nothing
