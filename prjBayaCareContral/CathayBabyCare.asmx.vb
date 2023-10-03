@@ -11008,25 +11008,25 @@ Public Class CathayBabyCare
                                    .alertmsg = sPbxAlert
                                    })
                 Next
-                '消防告警
-                Dim sSql_alarm As String = ""
-                sSql_alarm = "select access_ctl_tap_reccord_t.* ,access_ctl_list_t.name from access_ctl_tap_reccord_t,access_ctl_list_t " &
-                                           "where access_ctl_tap_reccord_t.ip_address=access_ctl_list_t.ip_address " &
-                                           "and access_ctl_tap_reccord_t.cardstatuscode='17' " &
-                                           "and access_ctl_tap_reccord_t.alarm_status=1 " &
-                                           "and access_ctl_list_t.alarm_status=1 " &
-                                           "order by access_ctl_tap_reccord_t.created_t,access_ctl_tap_reccord_t.ip_address"
-                Dim adoAlarm As New MySqlConnector.MySqlDataAdapter(sSql_alarm, adoConnection)
-                Dim adoAlarmDataSet As New DataSet
-                Dim nAlarmCount As Int32
-                adoAlarm.Fill(adoAlarmDataSet, "access_ctl_tap_reccord_t")
-                nAlarmCount = adoAlarmDataSet.Tables("access_ctl_tap_reccord_t").Rows.Count
-                For ni = 0 To nAlarmCount - 1
-                    mPbxUrgentlst.Add(New PbxUrgentListModel() With {
-                                   .ext_num = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("ip_address"),
-                                   .alertmsg = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("name") & "消防門禁告警"
-                                   })
-                Next
+                ''消防告警
+                'Dim sSql_alarm As String = ""
+                'sSql_alarm = "select access_ctl_tap_reccord_t.* ,access_ctl_list_t.name from access_ctl_tap_reccord_t,access_ctl_list_t " &
+                '                           "where access_ctl_tap_reccord_t.ip_address=access_ctl_list_t.ip_address " &
+                '                           "and access_ctl_tap_reccord_t.cardstatuscode='17' " &
+                '                           "and access_ctl_tap_reccord_t.alarm_status=1 " &
+                '                           "and access_ctl_list_t.alarm_status=1 " &
+                '                           "order by access_ctl_tap_reccord_t.created_t,access_ctl_tap_reccord_t.ip_address"
+                'Dim adoAlarm As New MySqlConnector.MySqlDataAdapter(sSql_alarm, adoConnection)
+                'Dim adoAlarmDataSet As New DataSet
+                'Dim nAlarmCount As Int32
+                'adoAlarm.Fill(adoAlarmDataSet, "access_ctl_tap_reccord_t")
+                'nAlarmCount = adoAlarmDataSet.Tables("access_ctl_tap_reccord_t").Rows.Count
+                'For ni = 0 To nAlarmCount - 1
+                '    mPbxUrgentlst.Add(New PbxUrgentListModel() With {
+                '                   .ext_num = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("ip_address"),
+                '                   .alertmsg = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("name") & "消防門禁告警"
+                '                   })
+                'Next
 
                 adoConnection.Close()
                 adoConnection.Dispose()
