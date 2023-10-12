@@ -4460,8 +4460,8 @@ Public Class CathayBabyCare
                     Dim sArcode_url As String = ""
                     Dim nBabyQty As Int32 = objJoson("babyQty")
 
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/babyapp/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/babyapp/password?"
                     sApp_url = sApp_url & "roomno=" + encode(room_no) + "&mama=" + encode(mamaId)
                     sArcode_url = sArcode_url & "mama=" + encode(mama_id)
 
@@ -5033,8 +5033,8 @@ Public Class CathayBabyCare
                     Dim sApp_url As String = ""
                     Dim sArcode_url As String = ""
 
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/babyapp/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/babyapp/password?"
                     sApp_url = sApp_url & "roomno=" + encode(mSetRoomCustomer.room_no) + "&mama=" + encode(mSetRoomCustomer.id_card_no)
                     sArcode_url = sArcode_url & "mama=" + encode(mSetRoomCustomer.id_card_no)
                     Dim sCustomerReturn As String = ""
@@ -6378,8 +6378,8 @@ Public Class CathayBabyCare
                     adoDaCustomerA.Fill(adoDsCustomerA, "customer_mama_t")
                     Dim sApp_url As String = ""
                     Dim sArcode_url As String = ""
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/babyapp/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/babyapp/password?"
                     sApp_url = sApp_url & "roomno=" + encode(new_room_no) + "&mama=" + encode(mama_id)
                     sArcode_url = sArcode_url & "mama=" + encode(mama_id)
                     adoDaCustomerA.InsertCommand = adoCbCustomerA.GetInsertCommand()
@@ -10573,7 +10573,7 @@ Public Class CathayBabyCare
                             If GetCustomerMamaByAPP(adoConnection, mama_id, mMama) Then
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                    sUrl = "http://" & smBabyDomain & "/babyapp/cctv?"
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
@@ -10613,7 +10613,7 @@ Public Class CathayBabyCare
                                 sAuthCode = mMama.authcode
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                    sUrl = "http://" & smBabyDomain & "/babyapp/cctv?"
 
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
@@ -10656,7 +10656,7 @@ Public Class CathayBabyCare
                             sAuthCode = mMama.authcode
                             If authCode.Trim = sAuthCode.Trim Then
                                 Dim sUrl As String = ""
-                                sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                sUrl = "http://" & smBabyDomain & "/babyapp/cctv?"
 
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
@@ -10698,7 +10698,7 @@ Public Class CathayBabyCare
                         sAuthCode = mMama.authcode
                         If authCode.Trim = sAuthCode.Trim Then
                             Dim sUrl As String = ""
-                            sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                            sUrl = "http://" & smBabyDomain & "/babyapp/cctv?"
 
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
