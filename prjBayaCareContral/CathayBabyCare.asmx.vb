@@ -14160,6 +14160,9 @@ Public Class CathayBabyCare
                 Dim adoDaNowMaterial As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoDsNowMaterial As New DataSet
                 Dim adoCbNowMaterial As New MySqlConnector.MySqlCommandBuilder(adoDaNowMaterial)
+                Dim nTotalSec As Int32 = 0
+                Dim nFlag As Int32 = 0
+                Dim mMaterial As New material_t
                 adoDaNowMaterial.Fill(adoDsNowMaterial, "material_set_edit_t")
                 For li = 0 To adoDsNowMaterial.Tables("material_set_edit_t").Rows.Count - 1
                     adoDataRowMaterial = adoDsMaterial.Tables("material_set_t").NewRow
@@ -14174,6 +14177,8 @@ Public Class CathayBabyCare
                     adoDataRowMaterial("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                     adoDataRowMaterial("employee_num") = nEmpNo
                     adoDsMaterial.Tables("material_set_t").Rows.Add(adoDataRowMaterial)
+                    nFlag = GetMaterial(adoConnection, adoDsNowMaterial.Tables("material_set_edit_t").Rows(li)("material_no"), mMaterial)
+                    nTotalSec = nTotalSec + mMaterial.sec_of_time
                 Next
                 adoDaMaterial.Update(adoDsMaterial.Tables("material_set_t"))
                 adoDsMaterial.Tables("material_set_t").AcceptChanges()
@@ -14187,12 +14192,24 @@ Public Class CathayBabyCare
                 adoTraUpateCommand.ExecuteNonQuery()
                 adoTraUpateCommand.Dispose()
                 adoTraUpateCommand = Nothing
+                If nTotalSec > 0 Then
+                    nTotalSec = nTotalSec + 180
+                End If
+                ' 計算分鐘和秒
+                Dim minutes As Integer = nTotalSec \ 60
+                Dim seconds As Integer = nTotalSec Mod 60
 
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
                 mReturn.returnstatus = 1
-                mReturn.returndescription = "更新發佈後,需等相關素材進行合併,素材合併完成後,系統會自動更新撥放!"
+                If nTotalSec > 0 Then
+                    mReturn.returndescription = "更新發佈:素材合併時間約需" & minutes + 5 & "分鐘" & ",完成後系統會自動更新撥放!"
+                Else
+                    mReturn.returndescription = "更新發佈成功!"
+                End If
+
+
                 Call WriteLogFile(smLogFilePath, "[L_08A_SetCheckPlayList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             Else
