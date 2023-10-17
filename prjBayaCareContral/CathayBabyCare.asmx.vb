@@ -14204,7 +14204,8 @@ Public Class CathayBabyCare
                 adoConnection = Nothing
                 mReturn.returnstatus = 1
                 If nTotalSec > 0 Then
-                    mReturn.returndescription = "更新發佈:素材合併時間約需" & minutes + 5 & "分鐘" & ",完成後系統會自動更新撥放!"
+                    'mReturn.returndescription = "更新發佈:素材合併時間約需" & minutes + 5 & "分鐘" & ",完成後系統會自動更新撥放!"
+                    mReturn.returndescription = "更新發佈:素材合併完成後系統會自動更新撥放!"
                 Else
                     mReturn.returndescription = "更新發佈成功!"
                 End If
