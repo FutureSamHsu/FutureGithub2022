@@ -10045,27 +10045,30 @@ Public Class CathayBabyCare
                         adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
                         adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
                     Else
-                        sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
-                        Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                        Dim adoDsRoomLight As New DataSet
-                        Dim adoDataRowRoomLight As DataRow
-                        Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
-                        adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
-                        Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
-                        If smForeignMode <> "DEV" Then
-                            Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                        If mSetRoomLight.roomstatus_code <> 9 Then
+                            sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
+                            Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                            Dim adoDsRoomLight As New DataSet
+                            Dim adoDataRowRoomLight As DataRow
+                            Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
+                            adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
+                            Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
+                            If smForeignMode <> "DEV" Then
+                                Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                            End If
+                            Dim mLightSetCancal As New light_setting_t
+                            Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
+                            Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
+                            '資料編輯
+                            adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
+                            adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
+                            adoDataRowRoomLight("status") = 1
+                            adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                            adoDataRowRoomLight("customer_mama_no") = mMama.no
+                            adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
+                            adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
                         End If
-                        Dim mLightSetCancal As New light_setting_t
-                        Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
-                        Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
-                        '資料編輯
-                        adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
-                        adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
-                        adoDataRowRoomLight("status") = 1
-                        adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
-                        adoDataRowRoomLight("customer_mama_no") = mMama.no
-                        adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
-                        adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
+
                         'APP 緊急求救 OFF
                         If mSetRoomLight.roomstatus_code = 9 Then
                             Dim mPbxMap As New pbx_map_t
@@ -11555,27 +11558,30 @@ Public Class CathayBabyCare
                         adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
                         adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
                     Else
-                        sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
-                        Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                        Dim adoDsRoomLight As New DataSet
-                        Dim adoDataRowRoomLight As DataRow
-                        Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
-                        adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
-                        Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
-                        If smForeignMode <> "DEV" Then
-                            Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                        If mSetRoomLight.roomstatus_code <> 9 Then
+                            sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
+                            Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                            Dim adoDsRoomLight As New DataSet
+                            Dim adoDataRowRoomLight As DataRow
+                            Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
+                            adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
+                            Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
+                            If smForeignMode <> "DEV" Then
+                                Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                            End If
+                            Dim mLightSetCancal As New light_setting_t
+                            Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
+                            Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
+                            '資料編輯
+                            adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
+                            adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
+                            adoDataRowRoomLight("status") = 1
+                            adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                            adoDataRowRoomLight("customer_mama_no") = mMama.no
+                            adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
+                            adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
                         End If
-                        Dim mLightSetCancal As New light_setting_t
-                        Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
-                        Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
-                        '資料編輯
-                        adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
-                        adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
-                        adoDataRowRoomLight("status") = 1
-                        adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
-                        adoDataRowRoomLight("customer_mama_no") = mMama.no
-                        adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
-                        adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
+
                         'APP 緊急求救 OFF
                         If mSetRoomLight.roomstatus_code = 9 Then
                             Dim mPbxMap As New pbx_map_t
