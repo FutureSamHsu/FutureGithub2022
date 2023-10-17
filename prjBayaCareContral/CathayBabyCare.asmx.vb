@@ -9956,8 +9956,8 @@ Public Class CathayBabyCare
                     If mSetRoomLight.roomstatus_code <> 9 Then
                         sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7)"
                     Else
-                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
-                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9) "
+                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
+                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9) "
                     End If
                     adoTraUpateCommand.CommandText = sUpdateSql
                     adoTraUpateCommand.ExecuteNonQuery()
@@ -11466,8 +11466,8 @@ Public Class CathayBabyCare
                     If mSetRoomLight.roomstatus_code <> 9 Then
                         sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7)"
                     Else
-                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
-                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9)"
+                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
+                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9)"
                     End If
                     adoTraUpateCommand.CommandText = sUpdateSql
                     adoTraUpateCommand.ExecuteNonQuery()
