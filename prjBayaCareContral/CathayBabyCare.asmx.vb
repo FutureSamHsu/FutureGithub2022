@@ -5874,19 +5874,21 @@ Public Class CathayBabyCare
                         adoConnection.Dispose()
                         adoConnection = Nothing
                         mReturn.returnstatus = 0
-                        mReturn.returndescription = "卡片狀態:無效,不可進行設定"
+                        mReturn.returndescription = "查無門禁卡資料"
                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     ElseIf adoDataSet.Tables("TmpCode").Rows.Count >= 1 Then
                         If adoDataSet.Tables("TmpCode").Rows(0)("access_card_status") = 0 Then
+                            Call SetCheckOutRoomAccCard(access_card_no.Trim, smAreaNmae)
                             adoConnection.Close()
                             adoConnection.Dispose()
                             adoConnection = Nothing
-                            mReturn.returnstatus = 0
-                            mReturn.returndescription = "此為無效卡片，不可進行設定"
+                            mReturn.returnstatus = 1
+                            mReturn.returndescription = "門禁卡無效設定完成"
                             Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         Else
+                            '入住設定
                             For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
                                 If GetRoom(adoConnection, adoDataSet.Tables("TmpCode").Rows(nj)("room_list_no"), mRoom) Then
                                     Dim nCardSerial As Int32
@@ -6098,11 +6100,11 @@ Public Class CathayBabyCare
                     Return JsonConvert.SerializeObject(mReturn)
                 Else
                     For ni = 0 To CompanionCnt - 1
-                        If smForeignMode <> "DEV" Then
-                            '進行房卡設定
-                            Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
-                        End If
-                        'Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
+                        'If smForeignMode <> "DEV" Then
+                        '    '進行房卡設定
+                        '    Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
+                        'End If
+                        Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
                     Next
                     For ni = 0 To CompanionCnt - 1
                         '變更陪住資訊
