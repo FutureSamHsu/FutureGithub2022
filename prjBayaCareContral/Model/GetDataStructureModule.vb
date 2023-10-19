@@ -1685,7 +1685,7 @@
         '設定預設值
         GetCompanion = False
         Try
-            Dim sSql As String = "SELECT * FROM customer_companion_t WHERE access_card_no='" & sCardNum & "' AND check_in_t <='" & DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") & "' AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "'"
+            Dim sSql As String = "SELECT * FROM customer_companion_t WHERE access_card_no='" & sCardNum & "' AND check_in_t <='" & DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") & "' AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' ORDER BY no DESC "
             Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, sDbCon)
             Dim adoDataSet As New DataSet
             adoAdapter.Fill(adoDataSet, "TmpCode")

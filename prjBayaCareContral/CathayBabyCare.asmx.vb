@@ -5878,18 +5878,102 @@ Public Class CathayBabyCare
                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     ElseIf adoDataSet.Tables("TmpCode").Rows.Count >= 1 Then
-                        If adoDataSet.Tables("TmpCode").Rows(0)("access_card_status") = 0 Then
-                            Call SetCheckOutRoomAccCard(access_card_no.Trim, smAreaNmae)
-                            adoConnection.Close()
-                            adoConnection.Dispose()
-                            adoConnection = Nothing
-                            mReturn.returnstatus = 1
-                            mReturn.returndescription = "門禁卡無效設定完成"
-                            Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
-                            Return JsonConvert.SerializeObject(mReturn)
-                        Else
-                            '入住設定
-                            For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
+                        For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
+                            If adoDataSet.Tables("TmpCode").Rows(nj)("access_card_status") = 0 Then
+                                If GetRoom(adoConnection, adoDataSet.Tables("TmpCode").Rows(nj)("room_list_no"), mRoom) Then
+                                    Dim nCardSerial As Int32
+                                    '房門卡設定
+                                    'Dim sDateIn As String = DateTime.Now.ToString("yyyyMMdd") & "000000"
+                                    'Dim sDateOut As String = DateTime.Now.AddMonths(3).ToString("yyyyMMdd") & "000000"
+                                    Dim dChinDate As DateTime = adoDataSet.Tables("TmpCode").Rows(nj)("check_in_t")
+                                    Dim dChoutDate As DateTime = adoDataSet.Tables("TmpCode").Rows(nj)("check_out_t")
+                                    Dim sDateIn As String = dChinDate.ToString("yyyyMMdd") & "000000"
+                                    Dim sDateOut As String = dChoutDate.AddDays(1).ToString("yyyyMMdd") & "000000"
+                                    If wsWeakControl.A02_SetCardInfo(mRoom.room_no, sDateIn, sDateOut).bReturnFlag Then
+                                        '門禁卡設定
+                                        If smAreaNmae = "內湖" Then
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                                Case 3
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        ElseIf smAreaNmae = "新竹" Then
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =19 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 20 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        Else
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                                Case 3
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        End If
+
+                                        Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                                        Dim adoAccess_CtlDataSet As New DataSet
+                                        Dim nAccess_CtlCount As Int32
+                                        Dim mAccess_Ctl As New List(Of access_ctl_permissionModel)
+                                        adoAccess_Ctl.Fill(adoAccess_CtlDataSet, "access_ctl_permission_t")
+                                        nAccess_CtlCount = adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows.Count
+                                        nCardSerial = adoDataSet.Tables("TmpCode").Rows(nj)("card_serial_num")
+                                        For ni = 0 To nAccess_CtlCount - 1
+                                            '取得讀卡機IPADDRES
+                                            Dim mAccessCtlList As New access_ctl_list_t
+                                            If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
+                                                If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
+                                                    '門禁卡號寫入讀卡機
+                                                    If wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, "00000", "00000", "0").bReturnFlag = False Then
+                                                        adoConnection.Close()
+                                                        adoConnection.Dispose()
+                                                        adoConnection = Nothing
+                                                        mReturn.returnstatus = 0
+                                                        mReturn.returndescription = "門禁卡設定失敗"
+                                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                        Return JsonConvert.SerializeObject(mReturn)
+                                                    End If
+                                                End If
+                                            Else
+                                                adoConnection.Close()
+                                                adoConnection.Dispose()
+                                                adoConnection = Nothing
+                                                mReturn.returnstatus = 0
+                                                mReturn.returndescription = "無法取得門禁權限"
+                                                Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                Return JsonConvert.SerializeObject(mReturn)
+                                            End If
+                                        Next
+                                        adoConnection.Close()
+                                        adoConnection.Dispose()
+                                        adoConnection = Nothing
+                                        mReturn.returnstatus = 1
+                                        mReturn.returndescription = "門禁卡及房門卡設定完成"
+                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                        Return JsonConvert.SerializeObject(mReturn)
+                                    Else
+                                        adoConnection.Close()
+                                        adoConnection.Dispose()
+                                        adoConnection = Nothing
+                                        mReturn.returnstatus = 0
+                                        mReturn.returndescription = "房門卡設定失敗"
+                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                        Return JsonConvert.SerializeObject(mReturn)
+                                    End If
+                                Else
+                                    mReturn.returnstatus = 0
+                                    mReturn.returndescription = "房門卡設定失敗"
+                                    Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                    Return JsonConvert.SerializeObject(mReturn)
+                                End If
+                            Else
                                 If GetRoom(adoConnection, adoDataSet.Tables("TmpCode").Rows(nj)("room_list_no"), mRoom) Then
                                     Dim nCardSerial As Int32
                                     '房門卡設定
@@ -5983,8 +6067,8 @@ Public Class CathayBabyCare
                                     Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                                     Return JsonConvert.SerializeObject(mReturn)
                                 End If
-                            Next
-                        End If
+                            End If
+                        Next
                     End If
                 Else
                     adoConnection.Close()
