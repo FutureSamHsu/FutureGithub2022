@@ -5864,7 +5864,8 @@ Public Class CathayBabyCare
                     Dim mCompanion As New customer_companion_t
                     Dim mRoom As New room_list_t
                     'sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "' AND check_in_t <='" & DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") & "' AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "'"
-                    sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' AND access_card_status=1 ORDER BY no DESC "
+                    'sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' AND access_card_status=1 ORDER BY no DESC "
+                    sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' ORDER BY no DESC "
                     Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                     Dim adoDataSet As New DataSet
                     adoAdapter.Fill(adoDataSet, "TmpCode")
