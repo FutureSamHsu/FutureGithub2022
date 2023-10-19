@@ -5337,7 +5337,12 @@ Public Class CathayBabyCare
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                 End If
-
+                If mSetRoomCustomer.move_in <> 0 And mSetRoomCustomer.access_card_status <> 1 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "未入住,不可設定門禁卡生效"
+                    Call WriteLogFile(smLogFilePath, "[C_09B_SetRoomCompanion]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
                 If String.IsNullOrEmpty(mSetRoomCustomer.employee_number) Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "查無操作員工工號"
