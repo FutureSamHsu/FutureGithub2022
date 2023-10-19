@@ -5337,7 +5337,7 @@ Public Class CathayBabyCare
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                 End If
-                If mSetRoomCustomer.move_in <> 0 And mSetRoomCustomer.access_card_status <> 1 Then
+                If mSetRoomCustomer.move_in = 0 And mSetRoomCustomer.access_card_status = 1 Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "未入住,不可設定門禁卡生效"
                     Call WriteLogFile(smLogFilePath, "[C_09B_SetRoomCompanion]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
@@ -12911,6 +12911,17 @@ Public Class CathayBabyCare
                     Dim adoDataRowMaterial As DataRow
                     Dim adoCbMaterial As New MySqlConnector.MySqlCommandBuilder(adoDaMaterial)
                     adoDaMaterial.Fill(adoDsMaterial, "material_set_edit_t")
+                    Dim nCnt As Int32 = adoDsMaterial.Tables("material_set_edit_t").Rows.Count
+                    If objJoson("operatemode").ToString = "U" And nCnt = 0 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "輪播設定階段不可更換素材"
+                        Call WriteLogFile(smLogFilePath, "[L_02_SetTurnPlayList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+
                     If objJoson("operatemode").ToString = "C" Then
                         adoDaMaterial.InsertCommand = adoCbMaterial.GetInsertCommand()
                         adoDataRowMaterial = adoDsMaterial.Tables("material_set_edit_t").NewRow
