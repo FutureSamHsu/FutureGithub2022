@@ -6011,7 +6011,6 @@ Public Class CathayBabyCare
                                                     sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
                                             End Select
                                         End If
-
                                         Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                                         Dim adoAccess_CtlDataSet As New DataSet
                                         Dim nAccess_CtlCount As Int32
