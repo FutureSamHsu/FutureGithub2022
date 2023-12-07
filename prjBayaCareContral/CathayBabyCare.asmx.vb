@@ -26,6 +26,7 @@ Public Class CathayBabyCare
     Dim smForeignUrl As String = WebConfigurationManager.AppSettings("ForeignUrl").ToString()
     Dim smAppDomain As String = WebConfigurationManager.AppSettings("AppDomain").ToString()
     Dim smBabyDomain As String = WebConfigurationManager.AppSettings("BabyDomain").ToString()
+    Dim smOldBabyDomain As String = WebConfigurationManager.AppSettings("OldBabyDomain").ToString()
     Dim smAreaNmae As String = WebConfigurationManager.AppSettings("AreaName").ToString()
     Dim smForeignMode As String = WebConfigurationManager.AppSettings("ForeignMode").ToString()
     <WebMethod(Description:="登入")>
@@ -10669,7 +10670,7 @@ Public Class CathayBabyCare
                             If GetCustomerMamaByAPP(adoConnection, mama_id, mMama) Then
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/cctv?"
+                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
@@ -10709,7 +10710,7 @@ Public Class CathayBabyCare
                                 sAuthCode = mMama.authcode
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/cctv?"
+                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
@@ -10752,7 +10753,7 @@ Public Class CathayBabyCare
                             sAuthCode = mMama.authcode
                             If authCode.Trim = sAuthCode.Trim Then
                                 Dim sUrl As String = ""
-                                sUrl = "http://" & smBabyDomain & "/cctv?"
+                                sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
@@ -10794,7 +10795,7 @@ Public Class CathayBabyCare
                         sAuthCode = mMama.authcode
                         If authCode.Trim = sAuthCode.Trim Then
                             Dim sUrl As String = ""
-                            sUrl = "http://" & smBabyDomain & "/cctv?"
+                            sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
