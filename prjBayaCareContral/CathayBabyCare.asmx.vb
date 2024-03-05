@@ -26,6 +26,7 @@ Public Class CathayBabyCare
     Dim smForeignUrl As String = WebConfigurationManager.AppSettings("ForeignUrl").ToString()
     Dim smAppDomain As String = WebConfigurationManager.AppSettings("AppDomain").ToString()
     Dim smBabyDomain As String = WebConfigurationManager.AppSettings("BabyDomain").ToString()
+    Dim smOldBabyDomain As String = WebConfigurationManager.AppSettings("OldBabyDomain").ToString()
     Dim smAreaNmae As String = WebConfigurationManager.AppSettings("AreaName").ToString()
     Dim smForeignMode As String = WebConfigurationManager.AppSettings("ForeignMode").ToString()
     <WebMethod(Description:="登入")>
@@ -4460,8 +4461,8 @@ Public Class CathayBabyCare
                     Dim sArcode_url As String = ""
                     Dim nBabyQty As Int32 = objJoson("babyQty")
 
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/password?"
                     sApp_url = sApp_url & "roomno=" + encode(room_no) + "&mama=" + encode(mamaId)
                     sArcode_url = sArcode_url & "mama=" + encode(mama_id)
 
@@ -5033,8 +5034,8 @@ Public Class CathayBabyCare
                     Dim sApp_url As String = ""
                     Dim sArcode_url As String = ""
 
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/password?"
                     sApp_url = sApp_url & "roomno=" + encode(mSetRoomCustomer.room_no) + "&mama=" + encode(mSetRoomCustomer.id_card_no)
                     sArcode_url = sArcode_url & "mama=" + encode(mSetRoomCustomer.id_card_no)
                     Dim sCustomerReturn As String = ""
@@ -5337,7 +5338,12 @@ Public Class CathayBabyCare
                         Return JsonConvert.SerializeObject(mReturn)
                     End If
                 End If
-
+                If mSetRoomCustomer.move_in = 0 And mSetRoomCustomer.access_card_status = 1 Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "未入住,不可設定門禁卡生效"
+                    Call WriteLogFile(smLogFilePath, "[C_09B_SetRoomCompanion]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
                 If String.IsNullOrEmpty(mSetRoomCustomer.employee_number) Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "查無操作員工工號"
@@ -5859,7 +5865,8 @@ Public Class CathayBabyCare
                     Dim mCompanion As New customer_companion_t
                     Dim mRoom As New room_list_t
                     'sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "' AND check_in_t <='" & DateTime.Now.AddDays(1).ToString("yyyy-MM-dd") & "' AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "'"
-                    sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' AND access_card_status=1 ORDER BY no DESC "
+                    'sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' AND access_card_status=1 ORDER BY no DESC "
+                    sSql = "SELECT * FROM customer_companion_t WHERE access_card_no='" & access_card_no.Trim & "'  AND check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' ORDER BY no DESC "
                     Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                     Dim adoDataSet As New DataSet
                     adoAdapter.Fill(adoDataSet, "TmpCode")
@@ -5868,20 +5875,12 @@ Public Class CathayBabyCare
                         adoConnection.Dispose()
                         adoConnection = Nothing
                         mReturn.returnstatus = 0
-                        mReturn.returndescription = "查無資料"
+                        mReturn.returndescription = "查無門禁卡資料"
                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                         Return JsonConvert.SerializeObject(mReturn)
                     ElseIf adoDataSet.Tables("TmpCode").Rows.Count >= 1 Then
-                        If adoDataSet.Tables("TmpCode").Rows(0)("access_card_status") = 0 Then
-                            adoConnection.Close()
-                            adoConnection.Dispose()
-                            adoConnection = Nothing
-                            mReturn.returnstatus = 0
-                            mReturn.returndescription = "此為無效卡片，不可進行設定"
-                            Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
-                            Return JsonConvert.SerializeObject(mReturn)
-                        Else
-                            For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
+                        For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
+                            If adoDataSet.Tables("TmpCode").Rows(nj)("access_card_status") = 0 Then
                                 If GetRoom(adoConnection, adoDataSet.Tables("TmpCode").Rows(nj)("room_list_no"), mRoom) Then
                                     Dim nCardSerial As Int32
                                     '房門卡設定
@@ -5920,6 +5919,99 @@ Public Class CathayBabyCare
                                             End Select
                                         End If
 
+                                        Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                                        Dim adoAccess_CtlDataSet As New DataSet
+                                        Dim nAccess_CtlCount As Int32
+                                        Dim mAccess_Ctl As New List(Of access_ctl_permissionModel)
+                                        adoAccess_Ctl.Fill(adoAccess_CtlDataSet, "access_ctl_permission_t")
+                                        nAccess_CtlCount = adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows.Count
+                                        nCardSerial = adoDataSet.Tables("TmpCode").Rows(nj)("card_serial_num")
+                                        For ni = 0 To nAccess_CtlCount - 1
+                                            '取得讀卡機IPADDRES
+                                            Dim mAccessCtlList As New access_ctl_list_t
+                                            If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
+                                                If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
+                                                    '門禁卡號寫入讀卡機
+                                                    If wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, "00000", "00000", "0").bReturnFlag = False Then
+                                                        adoConnection.Close()
+                                                        adoConnection.Dispose()
+                                                        adoConnection = Nothing
+                                                        mReturn.returnstatus = 0
+                                                        mReturn.returndescription = "門禁卡設定失敗"
+                                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                        Return JsonConvert.SerializeObject(mReturn)
+                                                    End If
+                                                End If
+                                            Else
+                                                adoConnection.Close()
+                                                adoConnection.Dispose()
+                                                adoConnection = Nothing
+                                                mReturn.returnstatus = 0
+                                                mReturn.returndescription = "無法取得門禁權限"
+                                                Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                Return JsonConvert.SerializeObject(mReturn)
+                                            End If
+                                        Next
+                                        adoConnection.Close()
+                                        adoConnection.Dispose()
+                                        adoConnection = Nothing
+                                        mReturn.returnstatus = 1
+                                        mReturn.returndescription = "門禁卡及房門卡設定完成"
+                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                        Return JsonConvert.SerializeObject(mReturn)
+                                    Else
+                                        adoConnection.Close()
+                                        adoConnection.Dispose()
+                                        adoConnection = Nothing
+                                        mReturn.returnstatus = 0
+                                        mReturn.returndescription = "房門卡設定失敗"
+                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                        Return JsonConvert.SerializeObject(mReturn)
+                                    End If
+                                Else
+                                    mReturn.returnstatus = 0
+                                    mReturn.returndescription = "房門卡設定失敗"
+                                    Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                    Return JsonConvert.SerializeObject(mReturn)
+                                End If
+                            Else
+                                If GetRoom(adoConnection, adoDataSet.Tables("TmpCode").Rows(nj)("room_list_no"), mRoom) Then
+                                    Dim nCardSerial As Int32
+                                    '房門卡設定
+                                    'Dim sDateIn As String = DateTime.Now.ToString("yyyyMMdd") & "000000"
+                                    'Dim sDateOut As String = DateTime.Now.AddMonths(3).ToString("yyyyMMdd") & "000000"
+                                    Dim dChinDate As DateTime = adoDataSet.Tables("TmpCode").Rows(nj)("check_in_t")
+                                    Dim dChoutDate As DateTime = adoDataSet.Tables("TmpCode").Rows(nj)("check_out_t")
+                                    Dim sDateIn As String = dChinDate.ToString("yyyyMMdd") & "000000"
+                                    Dim sDateOut As String = dChoutDate.AddDays(1).ToString("yyyyMMdd") & "000000"
+                                    If wsWeakControl.A02_SetCardInfo(mRoom.room_no, sDateIn, sDateOut).bReturnFlag Then
+                                        '門禁卡設定
+                                        If smAreaNmae = "內湖" Then
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                                Case 3
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        ElseIf smAreaNmae = "新竹" Then
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =19 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 20 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        Else
+                                            Select Case mRoom.default_setting_no
+                                                Case 1
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                                Case 2
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                                Case 3
+                                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                            End Select
+                                        End If
                                         Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                                         Dim adoAccess_CtlDataSet As New DataSet
                                         Dim nAccess_CtlCount As Int32
@@ -5975,8 +6067,8 @@ Public Class CathayBabyCare
                                     Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                                     Return JsonConvert.SerializeObject(mReturn)
                                 End If
-                            Next
-                        End If
+                            End If
+                        Next
                     End If
                 Else
                     adoConnection.Close()
@@ -6094,8 +6186,9 @@ Public Class CathayBabyCare
                     For ni = 0 To CompanionCnt - 1
                         If smForeignMode <> "DEV" Then
                             '進行房卡設定
-                            Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"))
+                            Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
                         End If
+                        'Call SetCheckOutRoomCard(adoDsCompanion.Tables("customer_companion_t").Rows(ni)("access_card_no"), smAreaNmae)
                     Next
                     For ni = 0 To CompanionCnt - 1
                         '變更陪住資訊
@@ -6109,7 +6202,8 @@ Public Class CathayBabyCare
                         adoDsCompanion.Tables("customer_companion_t").AcceptChanges()
                     Next
                     '變更住房資訊
-                    sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%'"
+                    'sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%'"
+                    sSql = "SELECT * FROM customer_mama_t WHERE room_list_no =" & mRoom.no & " AND id_card_no='" & id_card_no & "' AND check_in_t like '" & check_in_t & "%' AND stay_in_a_hotel=1"
                     Dim adoDaCustomer As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                     Dim adoDsCustomer As New DataSet
                     Dim adoDataRowCustomer As DataRow
@@ -6377,8 +6471,8 @@ Public Class CathayBabyCare
                     adoDaCustomerA.Fill(adoDsCustomerA, "customer_mama_t")
                     Dim sApp_url As String = ""
                     Dim sArcode_url As String = ""
-                    sApp_url = "http://" & smAppDomain & "/APP/Index?"
-                    sArcode_url = "http://" & smBabyDomain & "/APP/password?"
+                    sApp_url = "http://" & smAppDomain & "/Index?"
+                    sArcode_url = "http://" & smBabyDomain & "/password?"
                     sApp_url = sApp_url & "roomno=" + encode(new_room_no) + "&mama=" + encode(mama_id)
                     sArcode_url = sArcode_url & "mama=" + encode(mama_id)
                     adoDaCustomerA.InsertCommand = adoCbCustomerA.GetInsertCommand()
@@ -7978,13 +8072,44 @@ Public Class CathayBabyCare
                             For ni = 0 To nCameraCount - 1
                                 Dim mRtsp As New room_rtsp_t
                                 Dim bFlag As Boolean
+                                Dim sPoot As String
+
                                 bFlag = GetRtsp(adoConnection, adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"), mRtsp)
-                                mCameralist.Add(New CameraStream_listModel() With {
+                                sPoot = (5000 + mRtsp.no).ToString
+
+                                If smAreaNmae = "內湖" Then
+                                    If mRtsp.no <= 52 Then
+                                        mCameralist.Add(New CameraStream_listModel() With {
                                             .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
                                             .streamstatus = 1,
-                                            .streamurl = mRtsp.camws,
+                                            .streamurl = "ws://10.20.32.207" & ":" & sPoot & "/",
                                             .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
                                             })
+                                    Else
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                                    .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                                    .streamstatus = 1,
+                                                    .streamurl = mRtsp.camws,
+                                                    .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                                    })
+                                    End If
+                                Else
+                                    If mRtsp.no <= 52 Then
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                            .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                            .streamstatus = 1,
+                                            .streamurl = "ws://10.20.76.33" & ":" & sPoot & "/",
+                                            .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                            })
+                                    Else
+                                        mCameralist.Add(New CameraStream_listModel() With {
+                                                    .ip_address = adoCameraDataSet.Tables("camera_t").Rows(ni)("ip_address"),
+                                                    .streamstatus = 1,
+                                                    .streamurl = mRtsp.camws,
+                                                    .cameraname = adoCameraDataSet.Tables("camera_t").Rows(ni)("area_desc")
+                                                    })
+                                    End If
+                                End If
                             Next
                             adoConnection.Close()
                             adoConnection.Dispose()
@@ -9925,6 +10050,7 @@ Public Class CathayBabyCare
                         sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7)"
                     Else
                         sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
+                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9) "
                     End If
                     adoTraUpateCommand.CommandText = sUpdateSql
                     adoTraUpateCommand.ExecuteNonQuery()
@@ -10012,27 +10138,30 @@ Public Class CathayBabyCare
                         adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
                         adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
                     Else
-                        sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
-                        Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                        Dim adoDsRoomLight As New DataSet
-                        Dim adoDataRowRoomLight As DataRow
-                        Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
-                        adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
-                        Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
-                        If smForeignMode <> "DEV" Then
-                            Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                        If mSetRoomLight.roomstatus_code <> 9 Then
+                            sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
+                            Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                            Dim adoDsRoomLight As New DataSet
+                            Dim adoDataRowRoomLight As DataRow
+                            Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
+                            adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
+                            Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
+                            If smForeignMode <> "DEV" Then
+                                Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                            End If
+                            Dim mLightSetCancal As New light_setting_t
+                            Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
+                            Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
+                            '資料編輯
+                            adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
+                            adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
+                            adoDataRowRoomLight("status") = 1
+                            adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                            adoDataRowRoomLight("customer_mama_no") = mMama.no
+                            adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
+                            adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
                         End If
-                        Dim mLightSetCancal As New light_setting_t
-                        Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
-                        Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
-                        '資料編輯
-                        adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
-                        adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
-                        adoDataRowRoomLight("status") = 1
-                        adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
-                        adoDataRowRoomLight("customer_mama_no") = mMama.no
-                        adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
-                        adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
+
                         'APP 緊急求救 OFF
                         If mSetRoomLight.roomstatus_code = 9 Then
                             Dim mPbxMap As New pbx_map_t
@@ -10541,7 +10670,7 @@ Public Class CathayBabyCare
                             If GetCustomerMamaByAPP(adoConnection, mama_id, mMama) Then
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
@@ -10581,7 +10710,7 @@ Public Class CathayBabyCare
                                 sAuthCode = mMama.authcode
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
@@ -10624,7 +10753,7 @@ Public Class CathayBabyCare
                             sAuthCode = mMama.authcode
                             If authCode.Trim = sAuthCode.Trim Then
                                 Dim sUrl As String = ""
-                                sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                                sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
@@ -10666,7 +10795,7 @@ Public Class CathayBabyCare
                         sAuthCode = mMama.authcode
                         If authCode.Trim = sAuthCode.Trim Then
                             Dim sUrl As String = ""
-                            sUrl = "http://" & smBabyDomain & "/APP/cctv?"
+                            sUrl = "http://" & smOldBabyDomain & "/cctv?"
 
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
@@ -10976,6 +11105,26 @@ Public Class CathayBabyCare
                                    .alertmsg = sPbxAlert
                                    })
                 Next
+                ''消防告警
+                'Dim sSql_alarm As String = ""
+                'sSql_alarm = "select access_ctl_tap_reccord_t.* ,access_ctl_list_t.name from access_ctl_tap_reccord_t,access_ctl_list_t " &
+                '                           "where access_ctl_tap_reccord_t.ip_address=access_ctl_list_t.ip_address " &
+                '                           "and access_ctl_tap_reccord_t.cardstatuscode='17' " &
+                '                           "and access_ctl_tap_reccord_t.alarm_status=1 " &
+                '                           "and access_ctl_list_t.alarm_status=1 " &
+                '                           "order by access_ctl_tap_reccord_t.created_t,access_ctl_tap_reccord_t.ip_address"
+                'Dim adoAlarm As New MySqlConnector.MySqlDataAdapter(sSql_alarm, adoConnection)
+                'Dim adoAlarmDataSet As New DataSet
+                'Dim nAlarmCount As Int32
+                'adoAlarm.Fill(adoAlarmDataSet, "access_ctl_tap_reccord_t")
+                'nAlarmCount = adoAlarmDataSet.Tables("access_ctl_tap_reccord_t").Rows.Count
+                'For ni = 0 To nAlarmCount - 1
+                '    mPbxUrgentlst.Add(New PbxUrgentListModel() With {
+                '                   .ext_num = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("ip_address"),
+                '                   .alertmsg = adoUrgentDataSet.Tables("access_ctl_tap_reccord_t").Rows(ni)("name") & "消防門禁告警"
+                '                   })
+                'Next
+
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
@@ -11017,15 +11166,18 @@ Public Class CathayBabyCare
                 '判斷輸入欄位
                 Dim mPbxMap As New pbx_map_t
                 Dim sPbxAlert As String = ""
-                If GetPbxMap(adoConnection, ext_num, mPbxMap) = False Then
-                    adoConnection.Close()
-                    adoConnection.Dispose()
-                    adoConnection = Nothing
-                    mReturn.returnstatus = 0
-                    mReturn.returndescription = "查無設定資料"
-                    Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
-                    Return JsonConvert.SerializeObject(mReturn)
+                If ext_num.Length <= 8 Then
+                    If GetPbxMap(adoConnection, ext_num, mPbxMap) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "查無設定資料"
+                        Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
                 End If
+
                 '取得員工編號
                 Dim mEmp As New employee_t
                 If GetEmployeeData(adoConnection, employee_number, "", mEmp) = False Then
@@ -11037,41 +11189,82 @@ Public Class CathayBabyCare
                     Call WriteLogFile(smLogFilePath, "[I_10_ClosePbxUrgent]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
+                If ext_num.Length <= 8 Then
+                    Dim sSql As String = ""
+                    sSql = "SELECT * FROM pbx_urgent_t WHERE ext_num='" & ext_num.Trim & "' AND closed_t='1911-01-01 00:00:00' AND event_status=1 AND alarm_status=1 "
+                    Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsAccPbx As New DataSet
+                    Dim adoDataRowAccPbx As DataRow
+                    Dim dTemp As DateTime = DateTime.Now
+                    Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
+                    adoDaAccPbx.Fill(adoDsAccPbx, "pbx_urgent_t")
+                    Dim nPbxCnt As Long = adoDsAccPbx.Tables("pbx_urgent_t").Rows.Count
+                    For nj = 0 To nPbxCnt - 1
+                        adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
+                        adoDataRowAccPbx = adoDsAccPbx.Tables("pbx_urgent_t").Rows(nj)
+                        'adoDataRowAccPbx("event_status") = 0
+                        adoDataRowAccPbx("alarm_status") = 0
+                        'adoDataRowAccPbx("closed_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
+                        adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
+                        '新增APP緊急求救備註
+                        sSql = "SELECT * FROM desc_pbx_urgent_t WHERE no = 0"
+                        Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDspbxDesc As New DataSet
+                        Dim adoDataRowpbxDesc As DataRow
+                        Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
+                        adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
+                        adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
+                        adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
+                        adoDataRowpbxDesc("description") = "緊急求救訊息 OFF;" & "分機:" & adoDataRowAccPbx("ext_num")
+                        adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowpbxDesc("employee_num") = mEmp.no
+                        adoDataRowpbxDesc("pbx_urgent_no") = adoDataRowAccPbx("no")
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
+                        adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
+                    Next
+                Else
+                    Dim sSql As String = ""
+                    sSql = "SELECT * FROM access_ctl_tap_reccord_t WHERE ip_address='" & ext_num.Trim & "' alarm_status=1 "
+                    Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoDsAccPbx As New DataSet
+                    Dim adoDataRowAccPbx As DataRow
+                    Dim dTemp As DateTime = DateTime.Now
+                    Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
+                    adoDaAccPbx.Fill(adoDsAccPbx, "access_ctl_tap_reccord_t")
+                    Dim nPbxCnt As Long = adoDsAccPbx.Tables("access_ctl_tap_reccord_t").Rows.Count
+                    For nj = 0 To nPbxCnt - 1
+                        adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
+                        adoDataRowAccPbx = adoDsAccPbx.Tables("access_ctl_tap_reccord_t").Rows(nj)
+                        adoDataRowAccPbx("alarm_status") = 0
+                        adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
+                        adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
+                        '新增備註
+                        sSql = "SELECT * FROM access_ctl_tap_reccord_t WHERE no = 0"
+                        Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDspbxDesc As New DataSet
+                        Dim adoDataRowpbxDesc As DataRow
+                        Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
+                        adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
+                        adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
+                        adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
+                        adoDataRowpbxDesc("description") = "門禁告警訊息 OFF;" & "IP:" & adoDataRowAccPbx("ext_num")
+                        adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowpbxDesc("employee_num") = mEmp.no
+                        Dim mAccessCtlList As New access_ctl_list_t
+                        If GetAccessCtlListData(adoConnection, "", adoDataRowAccPbx("ext_num"), mAccessCtlList) Then
+                            adoDataRowpbxDesc("access_ctl_list_no") = mAccessCtlList.no
+                        Else
+                            adoDataRowpbxDesc("access_ctl_list_no") = 0
+                        End If
 
-                Dim sSql As String = ""
-                sSql = "SELECT * FROM pbx_urgent_t WHERE ext_num='" & ext_num.Trim & "' AND closed_t='1911-01-01 00:00:00' AND event_status=1 AND alarm_status=1 "
-                Dim adoDaAccPbx As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                Dim adoDsAccPbx As New DataSet
-                Dim adoDataRowAccPbx As DataRow
-                Dim dTemp As DateTime = DateTime.Now
-                Dim adoCbAccPbx As New MySqlConnector.MySqlCommandBuilder(adoDaAccPbx)
-                adoDaAccPbx.Fill(adoDsAccPbx, "pbx_urgent_t")
-                Dim nPbxCnt As Long = adoDsAccPbx.Tables("pbx_urgent_t").Rows.Count
-                For nj = 0 To nPbxCnt - 1
-                    adoDaAccPbx.UpdateCommand = adoCbAccPbx.GetUpdateCommand()
-                    adoDataRowAccPbx = adoDsAccPbx.Tables("pbx_urgent_t").Rows(nj)
-                    'adoDataRowAccPbx("event_status") = 0
-                    adoDataRowAccPbx("alarm_status") = 0
-                    'adoDataRowAccPbx("closed_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
-                    adoDaAccPbx.Update(adoDsAccPbx.Tables("pbx_urgent_t"))
-                    adoDsAccPbx.Tables("pbx_urgent_t").AcceptChanges()
-                    '新增APP緊急求救備註
-                    sSql = "SELECT * FROM desc_pbx_urgent_t WHERE no = 0"
-                    Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
-                    Dim adoDspbxDesc As New DataSet
-                    Dim adoDataRowpbxDesc As DataRow
-                    Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
-                    adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
-                    adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
-                    adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
-                    adoDataRowpbxDesc("description") = "緊急求救訊息 OFF;" & "分機:" & adoDataRowAccPbx("ext_num")
-                    adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
-                    adoDataRowpbxDesc("employee_num") = mEmp.no
-                    adoDataRowpbxDesc("pbx_urgent_no") = adoDataRowAccPbx("no")
-                    adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
-                    adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
-                    adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
-                Next
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
+                        adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
+                        adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
+                    Next
+                End If
+
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
@@ -11094,6 +11287,500 @@ Public Class CathayBabyCare
             mReturn.returnstatus = 0
             'mReturn.returndescription = "POPMessage_關閉緊急求救告警資料異常 :" & ex.Message
             mReturn.returndescription = "POPMessage_關閉緊急求救告警資料異常 : 請聯絡維護工程師"
+            Return JsonConvert.SerializeObject(mReturn)
+        End Try
+    End Function
+    <WebMethod(Description:="寶寶APP-取得燈號資訊")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function I_11_GetAppRoomLight(room_no As String, mama_id As String) As String
+        '變數宣告
+        Dim sSql As String 'SQL 語法
+        Dim mRoomLight As New GetAPPRoomLightModel
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+        Dim mMessage As New messagecode_t
+
+        Try
+            room_no = decode(room_no)
+            mama_id = decode(mama_id)
+            Dim sUserHostIP As String = HttpContext.Current.Request.UserHostAddress
+            'Dim sUserHostIP As String = HttpContext.Current.Request.ServerVariables("HTTP_X_FORWARDED_FOR")
+            Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step1." & "[Input] :" & sUserHostIP & ";" & "room_no:" & room_no & ";" & "mama_id:" & mama_id)
+            'If String.IsNullOrEmpty(sUserHostIP) Or Left(sUserHostIP, 2) <> "10" Then
+            '    mRoomLight.returnstatus = 0
+            '    mRoomLight.returndescription = sUserHostIP & ":" & "非館內網路,不可使用寶寶APP"
+            '    Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+            '    Return JsonConvert.SerializeObject(mRoomLight)
+            'Else
+            '    Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+            'End If
+
+            If String.IsNullOrEmpty(room_no) Then
+                mRoomLight.returnstatus = 0
+                mRoomLight.returndescription = "查詢條件錯誤，請輸入查詢條件"
+                Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                Return JsonConvert.SerializeObject(mRoomLight)
+            Else
+                If String.IsNullOrEmpty(room_no) Then
+                    mRoomLight.returnstatus = 0
+                    mRoomLight.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                    Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                    Return JsonConvert.SerializeObject(mRoomLight)
+                End If
+                If String.IsNullOrEmpty(mama_id) Then
+                    mRoomLight.returnstatus = 0
+                    mRoomLight.returndescription = "入住者身分證號錯誤，請輸入入住者身分證號"
+                    Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                    Return JsonConvert.SerializeObject(mRoomLight)
+                End If
+                adoConnection.ConnectionString = DbConString(smDbIP)
+                adoConnection.Open()
+                If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                    Dim mMamaData As New customer_mama_t
+                    '取得媽媽資料
+                    If GetCustomerMamaByAPP(adoConnection, mama_id, mMamaData) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "查無入住者資料"
+                        Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    End If
+                    '房間設定資料
+                    Dim mRoomSet As New room_list_t
+                    If GetRoom(adoConnection, room_no, mRoomSet) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                        Call WriteLogFile(smLogFilePath, "[I_01_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    End If
+                    Dim mMamaRoom As New customer_mama_t
+                    If GetCustomerMamaByIdRoom(adoConnection, mama_id, mRoomSet.no, mMamaRoom) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                        Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    End If
+                    If mMamaRoom.stay_in_a_hotel = 2 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "媽媽尚未入住"
+                        Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    ElseIf mMamaRoom.stay_in_a_hotel = 3 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "媽媽已出住"
+                        Call WriteLogFile(smLogFilePath, "[I_01_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    ElseIf mMamaRoom.stay_in_a_hotel = 0 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "該房間為空房"
+                        Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    End If
+                    '取得房間編號
+                    Dim mRoom As New room_list_t
+                    If GetRoom(adoConnection, room_no, mRoom) Then
+                        sSql = "SELECT * FROM room_light_setting_t WHERE room_list_no=" & mRoom.no
+                        Dim adoRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoRoomLightDataSet As New DataSet
+                        Dim nRoomLightCount As Int32
+                        adoRoomLight.Fill(adoRoomLightDataSet, "room_light_setting_t")
+                        nRoomLightCount = adoRoomLightDataSet.Tables("room_light_setting_t").Rows.Count
+                        Dim mRoomlightlist As New List(Of APProomlightlistModel)
+                        For ni = 0 To nRoomLightCount - 1
+                            '取得燈號狀態資訊
+                            Dim mLightSet As New light_setting_t
+                            Dim bFalgLight As Boolean
+                            bFalgLight = GetLightSetting(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("light_setting_no"), mLightSet)
+                            '寫入回傳資料
+                            Dim mEmp As New employee_t
+                            Dim mMama As New customer_mama_t
+                            Dim bFlag As Boolean
+                            bFlag = GetEmployeeData(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("employee_num"), mEmp)
+                            If mLightSet.code = 4 Or mLightSet.code = 7 Or mLightSet.code = 9 Then
+                                mRoomlightlist.Add(New APProomlightlistModel() With {
+                                                                .room_no = mRoom.room_no,
+                                                                .roomstatus_code = mLightSet.code,
+                                                                .roomstatus_name = mLightSet.name,
+                                                                .light_status = adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("status")
+                                                                })
+                            End If
+                        Next
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 1
+                        mRoomLight.returndescription = "成功"
+                        mRoomLight.roomlightlist = mRoomlightlist
+                        Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    Else
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mRoomLight.returnstatus = 0
+                        mRoomLight.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                        Call WriteLogFile(smLogFilePath, "[I_01_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                        Return JsonConvert.SerializeObject(mRoomLight)
+                    End If
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mRoomLight.returnstatus = 0
+                    mRoomLight.returndescription = "資料庫開啟失敗"
+                    Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mRoomLight))
+                    Return JsonConvert.SerializeObject(mRoomLight)
+                End If
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[I_01_GetAppRoomLight]" & "[Exception] :" & "room_no:" & room_no & ";" & "mama_id:" & mama_id & ";" & ex.Message)
+            mRoomLight.returnstatus = 0
+            'mRoomLight.returndescription = "寶寶APP-取得燈號資訊異常 :" & ex.Message
+            mRoomLight.returndescription = "寶寶APP-取得燈號資訊異常 : 請聯絡維護工程師" & ex.Message
+            Return JsonConvert.SerializeObject(mRoomLight)
+        End Try
+    End Function
+    <WebMethod(Description:="寶寶APP-編輯燈號資訊")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function I_12_SetAppRoomLight(sJsonString As String) As String
+        Dim mReturn As New GetAPPRoomLightModel
+        Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+        Dim mMessage As New messagecode_t
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step1." & "[Input] :" & sJsonString)
+            '判斷是否有輸入資料
+            If String.IsNullOrEmpty(sJsonString) Then
+                mReturn.returnstatus = 0
+                mReturn.returndescription = "編輯資料錯誤，請輸入編輯資料"
+                Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                Return JsonConvert.SerializeObject(mReturn)
+            Else
+                '進行JSON 字串解析
+                Dim objJoson As JObject
+                objJoson = JsonConvert.DeserializeObject(Of JObject)(sJsonString)
+                '判斷編輯動作
+                If objJoson("operatemode").ToString <> "C" And objJoson("operatemode").ToString <> "U" Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "編輯模式錯誤，請輸入正確的編輯模式"
+                    Call WriteLogFile(smLogFilePath, "[I_02_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                '判斷欄位合理性
+                If String.IsNullOrEmpty(objJoson("room_no")) Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                    Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                If String.IsNullOrEmpty(objJoson("mama_id")) Then
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "入住者身分證號錯誤，請輸入入住者身分證號"
+                    Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+                '取得編輯資料
+                Dim mSetRoomLight As New SetAPPRoomLightModel
+                mSetRoomLight.operatemode = objJoson("operatemode")
+                'mSetRoomLight.room_no = decode(objJoson("room_no"))
+                'mSetRoomLight.mama_id = decode(objJoson("mama_id"))
+                mSetRoomLight.room_no = decode(objJoson("room_no"))
+                mSetRoomLight.mama_id = decode(objJoson("mama_id"))
+                mSetRoomLight.roomstatus_code = objJoson("roomstatus_code")
+                mSetRoomLight.status = objJoson("status")
+                adoConnection.ConnectionString = DbConString(smDbIP)
+                adoConnection.Open()
+                If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                    Dim mMama As New customer_mama_t
+                    '取得媽媽資料
+                    If GetCustomerMamaByAPP(adoConnection, mSetRoomLight.mama_id, mMama) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "查無入住者資料"
+                        Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    '房間設定資料
+                    Dim mRoomSet As New room_list_t
+                    If GetRoom(adoConnection, mSetRoomLight.room_no, mRoomSet) = False Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "房間號碼錯誤，請輸入正確房間號碼"
+                        Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    Dim mLightSet As New light_setting_t
+                    Dim nLightCnt As Int32 = 0
+                    If GetLightSettingByCode(adoConnection, mSetRoomLight.roomstatus_code, mLightSet) Then
+                        If mLightSet.light_type = 1 Then
+                            nLightCnt = nLightCnt + 1
+                        End If
+                    Else
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "查無燈號狀態"
+                        Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    If nLightCnt > 1 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "房間狀態錯誤(房門燈號)，請設定一個房間狀態(房門燈號)"
+                        Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+                    '將要room_light_setting_t修正的房間先設為OFF
+                    Dim sUpdateSql As String = ""
+                    Dim adoTraUpateCommand As New MySqlConnector.MySqlCommand
+                    adoTraUpateCommand.Connection = adoConnection
+                    adoTraUpateCommand.CommandTimeout = 0
+                    If mSetRoomLight.roomstatus_code <> 9 Then
+                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7)"
+                    Else
+                        sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no = 9 "
+                        'sUpdateSql = "UPDATE room_light_setting_t SET status=0 WHERE room_list_no =" & mRoomSet.no & " AND light_setting_no in (1,2,3,4,7,9)"
+                    End If
+                    adoTraUpateCommand.CommandText = sUpdateSql
+                    adoTraUpateCommand.ExecuteNonQuery()
+                    '設定Page_ReFresh 0 不用重整(off)  1 頁面重整(on)
+                    sUpdateSql = "UPDATE refresh_page_t SET refresh_status=1,modify_t='" & DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") & "' WHERE refresh_type =1"
+                    adoTraUpateCommand.CommandText = sUpdateSql
+                    adoTraUpateCommand.ExecuteNonQuery()
+                    adoTraUpateCommand.Dispose()
+                    adoTraUpateCommand = Nothing
+                    Call GetLightSettingByCode(adoConnection, mSetRoomLight.roomstatus_code, mLightSet)
+                    Dim sSql As String
+                    Dim sReturn As String = ""
+                    '房號燈設定 呼叫燈號控制 
+                    If mSetRoomLight.status = 1 Then
+                        sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =" & mLightSet.no & " AND room_list_no=" & mRoomSet.no
+                        Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDsRoomLight As New DataSet
+                        Dim adoDataRowRoomLight As DataRow
+                        Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
+                        adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
+                        Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
+                        Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSet.r, mLightSet.g, mLightSet.b, 50)
+                        If smForeignMode <> "DEV" Then
+                            If mLightSet.light_type = 1 Then
+                                Select Case mLightSet.no
+                                    Case 1
+                                        Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                                    Case 2
+                                        Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "01", sReturn)
+                                    Case 3
+                                        Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "03", sReturn)
+                                    Case 4
+                                        Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "04", sReturn)
+                                    Case 7
+                                        Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "05", sReturn)
+                                End Select
+                            End If
+                        End If
+                        '資料編輯
+                        adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
+                        adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
+                        adoDataRowRoomLight("status") = mSetRoomLight.status
+                        adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowRoomLight("customer_mama_no") = mMama.no
+                        adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
+                        adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
+                        'APP 緊急求救 ON
+                        If mSetRoomLight.roomstatus_code = 9 Then
+                            Dim mPbxMap As New pbx_map_t
+                            If GetPbxMapByRoomNo(adoConnection, mRoomSet.no, mPbxMap) Then
+                                sSql = "SELECT * FROM pbx_urgent_t WHERE no=0"
+                                Dim adoDaAcc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                                Dim adoDsAcc As New DataSet
+                                Dim adoDataRowAcc As DataRow
+                                Dim dTemp As DateTime = DateTime.Now
+                                Dim adoCbAcc As New MySqlConnector.MySqlCommandBuilder(adoDaAcc)
+                                adoDaAcc.Fill(adoDsAcc, "Acc")
+                                adoDaAcc.InsertCommand = adoCbAcc.GetInsertCommand()
+                                adoDataRowAcc = adoDsAcc.Tables("Acc").NewRow
+                                adoDataRowAcc("ext_num") = mPbxMap.ext_num
+                                adoDataRowAcc("ip_address") = mPbxMap.ip_address
+                                adoDataRowAcc("event_status") = 1
+                                adoDataRowAcc("alarm_status") = 1
+                                adoDataRowAcc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                                adoDataRowAcc("closed_t") = "1911-01-01"
+                                adoDsAcc.Tables("Acc").Rows.Add(adoDataRowAcc)
+                                adoDaAcc.Update(adoDsAcc.Tables("Acc"))
+                                adoDsAcc.Tables("Acc").AcceptChanges()
+                            End If
+                        End If
+                        '新增備註資料
+                        sSql = "SELECT * FROM desc_room_light_setting_t WHERE no = 0"
+                        Dim adoDaDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDsDesc As New DataSet
+                        Dim adoDataRowDesc As DataRow
+                        Dim adoCbDesc As New MySqlConnector.MySqlCommandBuilder(adoDaDesc)
+                        adoDaDesc.Fill(adoDsDesc, "desc_room_light_setting_t")
+                        adoDaDesc.InsertCommand = adoCbDesc.GetInsertCommand()
+                        adoDataRowDesc = adoDsDesc.Tables("desc_room_light_setting_t").NewRow
+                        adoDataRowDesc("description") = mSetRoomLight.room_no & "APP 更新燈號;" & "燈號:" & mLightSet.name & ";前端回傳狀態" & sReturn
+                        adoDataRowDesc("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowDesc("employee_num") = 1
+                        adoDataRowDesc("room_light_setting_no") = mLightSet.no
+                        adoDsDesc.Tables("desc_room_light_setting_t").Rows.Add(adoDataRowDesc)
+                        adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
+                        adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
+                    Else
+                        If mSetRoomLight.roomstatus_code <> 9 Then
+                            sSql = "SELECT * FROM room_light_setting_t WHERE light_setting_no =1 AND room_list_no=" & mRoomSet.no
+                            Dim adoDaRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                            Dim adoDsRoomLight As New DataSet
+                            Dim adoDataRowRoomLight As DataRow
+                            Dim adoCbRoomLight As New MySqlConnector.MySqlCommandBuilder(adoDaRoomLight)
+                            adoDaRoomLight.Fill(adoDsRoomLight, "room_light_setting_t")
+                            Dim nRoomLightCnt As Long = adoDsRoomLight.Tables("room_light_setting_t").Rows.Count
+                            If smForeignMode <> "DEV" Then
+                                Call SetLightStatus(smForeignUrl, mSetRoomLight.room_no, "02", sReturn)
+                            End If
+                            Dim mLightSetCancal As New light_setting_t
+                            Call GetLightSettingByCode(adoConnection, 1, mLightSetCancal)
+                            Call wsWeakControl.A01_SetDoorlight(adoDsRoomLight.Tables("room_light_setting_t").Rows(0)("ip_address"), mLightSetCancal.r, mLightSetCancal.g, mLightSetCancal.b, 50)
+                            '資料編輯
+                            adoDaRoomLight.UpdateCommand = adoCbRoomLight.GetUpdateCommand
+                            adoDataRowRoomLight = adoDsRoomLight.Tables("room_light_setting_t").Rows(0)
+                            adoDataRowRoomLight("status") = 1
+                            adoDataRowRoomLight("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                            adoDataRowRoomLight("customer_mama_no") = mMama.no
+                            adoDaRoomLight.Update(adoDsRoomLight.Tables("room_light_setting_t"))
+                            adoDsRoomLight.Tables("room_light_setting_t").AcceptChanges()
+                        End If
+
+                        'APP 緊急求救 OFF
+                        If mSetRoomLight.roomstatus_code = 9 Then
+                            Dim mPbxMap As New pbx_map_t
+                            If GetPbxMapByRoomNo(adoConnection, mRoomSet.no, mPbxMap) Then
+                                sSql = "SELECT * FROM pbx_urgent_t WHERE ext_num='" & mPbxMap.ext_num.Trim & "' AND closed_t='1911-01-01 00:00:00' AND (event_status=1 OR alarm_status=1 )"
+                                Dim adoDaAcc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                                Dim adoDsAcc As New DataSet
+                                Dim adoDataRowAcc As DataRow
+                                Dim dTemp As DateTime = DateTime.Now
+                                Dim adoCbAcc As New MySqlConnector.MySqlCommandBuilder(adoDaAcc)
+                                adoDaAcc.Fill(adoDsAcc, "Acc")
+                                Dim nPbxCnt As Long = adoDsAcc.Tables("Acc").Rows.Count
+                                For ni = 0 To nPbxCnt - 1
+                                    adoDaAcc.UpdateCommand = adoCbAcc.GetUpdateCommand()
+                                    adoDataRowAcc = adoDsAcc.Tables("Acc").Rows(ni)
+                                    adoDataRowAcc("event_status") = 0
+                                    adoDataRowAcc("alarm_status") = 0
+                                    adoDataRowAcc("closed_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                                    adoDaAcc.Update(adoDsAcc.Tables("Acc"))
+                                    adoDsAcc.Tables("Acc").AcceptChanges()
+                                    '新增APP緊急求救備註
+                                    sSql = "SELECT * FROM desc_pbx_urgent_t WHERE no = 0"
+                                    Dim adoDapbxDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                                    Dim adoDspbxDesc As New DataSet
+                                    Dim adoDataRowpbxDesc As DataRow
+                                    Dim adoCbpbxDesc As New MySqlConnector.MySqlCommandBuilder(adoDapbxDesc)
+                                    adoDapbxDesc.Fill(adoDspbxDesc, "desc_pbx_urgent_t")
+                                    adoDapbxDesc.InsertCommand = adoCbpbxDesc.GetInsertCommand()
+                                    adoDataRowpbxDesc = adoDspbxDesc.Tables("desc_pbx_urgent_t").NewRow
+                                    adoDataRowpbxDesc("description") = mSetRoomLight.room_no & "APP 緊急求救 OFF;" & "分機:" & mPbxMap.ext_num
+                                    adoDataRowpbxDesc("created_t") = dTemp.ToString("yyyy-MM-dd HH:mm:ss")
+                                    adoDataRowpbxDesc("employee_num") = 1
+                                    adoDataRowpbxDesc("pbx_urgent_no") = adoDataRowAcc("no")
+                                    adoDspbxDesc.Tables("desc_pbx_urgent_t").Rows.Add(adoDataRowpbxDesc)
+                                    adoDapbxDesc.Update(adoDspbxDesc.Tables("desc_pbx_urgent_t"))
+                                    adoDspbxDesc.Tables("desc_pbx_urgent_t").AcceptChanges()
+                                Next
+                            End If
+                        End If
+                        '新增備註資料
+                        sSql = "SELECT * FROM desc_room_light_setting_t WHERE no = 0"
+                        Dim adoDaDesc As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoDsDesc As New DataSet
+                        Dim adoDataRowDesc As DataRow
+                        Dim adoCbDesc As New MySqlConnector.MySqlCommandBuilder(adoDaDesc)
+                        adoDaDesc.Fill(adoDsDesc, "desc_room_light_setting_t")
+                        adoDaDesc.InsertCommand = adoCbDesc.GetInsertCommand()
+                        adoDataRowDesc = adoDsDesc.Tables("desc_room_light_setting_t").NewRow
+                        adoDataRowDesc("description") = mSetRoomLight.room_no & "APP 取消燈號;" & "燈號:" & mLightSet.name & ";前端回傳狀態" & sReturn
+                        adoDataRowDesc("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
+                        adoDataRowDesc("employee_num") = 1
+                        adoDataRowDesc("room_light_setting_no") = mLightSet.no
+                        adoDsDesc.Tables("desc_room_light_setting_t").Rows.Add(adoDataRowDesc)
+                        adoDaDesc.Update(adoDsDesc.Tables("desc_room_light_setting_t"))
+                        adoDsDesc.Tables("desc_room_light_setting_t").AcceptChanges()
+                    End If
+                    '取得燈號狀態資訊
+                    sSql = "SELECT * FROM room_light_setting_t WHERE room_list_no=" & mRoomSet.no
+                    Dim adoRoomLight As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                    Dim adoRoomLightDataSet As New DataSet
+                    Dim nRoomLightCount As Int32
+                    adoRoomLight.Fill(adoRoomLightDataSet, "room_light_setting_t")
+                    nRoomLightCount = adoRoomLightDataSet.Tables("room_light_setting_t").Rows.Count
+                    Dim mRoomlightlist As New List(Of APProomlightlistModel)
+                    For ni = 0 To nRoomLightCount - 1
+                        '取得燈號狀態資訊
+                        Dim bFalgLight As Boolean
+                        bFalgLight = GetLightSetting(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("light_setting_no"), mLightSet)
+                        '寫入回傳資料
+                        Dim mEmp As New employee_t
+                        Dim bFlag As Boolean
+                        bFlag = GetEmployeeData(adoConnection, adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("employee_num"), mEmp)
+                        If mLightSet.code = 4 Or mLightSet.code = 7 Or mLightSet.code = 9 Then
+                            mRoomlightlist.Add(New APProomlightlistModel() With {
+                                                                .room_no = mSetRoomLight.room_no,
+                                                                .roomstatus_code = mLightSet.code,
+                                                                .roomstatus_name = mLightSet.name,
+                                                                .light_status = adoRoomLightDataSet.Tables("room_light_setting_t").Rows(ni)("status")
+                                                                })
+                        End If
+                    Next
+                    mReturn.roomlightlist = mRoomlightlist
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mReturn.returnstatus = 1
+                    mReturn.returndescription = "資料編輯完成"
+
+                    Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    mReturn.returnstatus = 0
+                    mReturn.returndescription = "資料庫開啟失敗"
+                    Call WriteLogFile(smLogFilePath, "[I_12_SetAppRoomLight]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                    Return JsonConvert.SerializeObject(mReturn)
+                End If
+            End If
+
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[I_02_SetAppRoomLight]" & "[Exception] :" & sJsonString & ";" & ex.Message)
+            mReturn.returnstatus = 0
+            'mReturn.returndescription = "寶寶APP-編輯燈號資訊異常 :" & ex.Message
+            mReturn.returndescription = "寶寶APP-編輯燈號資訊異常 : 請聯絡維護工程師"
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
@@ -12311,6 +12998,17 @@ Public Class CathayBabyCare
                     Dim adoDataRowMaterial As DataRow
                     Dim adoCbMaterial As New MySqlConnector.MySqlCommandBuilder(adoDaMaterial)
                     adoDaMaterial.Fill(adoDsMaterial, "material_set_edit_t")
+                    Dim nCnt As Int32 = adoDsMaterial.Tables("material_set_edit_t").Rows.Count
+                    If objJoson("operatemode").ToString = "U" And nCnt = 0 Then
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        mReturn.returnstatus = 0
+                        mReturn.returndescription = "輪播設定階段不可更換素材"
+                        Call WriteLogFile(smLogFilePath, "[L_02_SetTurnPlayList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                        Return JsonConvert.SerializeObject(mReturn)
+                    End If
+
                     If objJoson("operatemode").ToString = "C" Then
                         adoDaMaterial.InsertCommand = adoCbMaterial.GetInsertCommand()
                         adoDataRowMaterial = adoDsMaterial.Tables("material_set_edit_t").NewRow
@@ -12887,6 +13585,7 @@ Public Class CathayBabyCare
         Dim NewPlayList As New GetNewPlayListModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
+        Dim sReUpdateSql As String = ""
 
         Try
             Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "step1." & "[Input] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode)
@@ -12937,6 +13636,7 @@ Public Class CathayBabyCare
                     adoPlayUpateCommand.ExecuteNonQuery()
                     adoPlayUpateCommand.Dispose()
                     adoPlayUpateCommand = Nothing
+                    sReUpdateSql = sUSql
                     'adoConnection.Close()
                     'adoConnection.Open()
                 End If
@@ -13049,6 +13749,7 @@ Public Class CathayBabyCare
                                     .filename = ""
                                     })
                         End If
+                        sReUpdateSql = "Update material_set_t"
                         adoDaMaterial.UpdateCommand = adoCbMaterial.GetUpdateCommand
                         adoDataRowMaterial = adoDsMaterial.Tables("material_set_t").Rows(li)
                         adoDataRowMaterial("mod_t") = DateTime.Now.AddSeconds(li + 6).ToString("yyyy-MM-dd HH:mm:ss")
@@ -13098,6 +13799,7 @@ Public Class CathayBabyCare
                     ElseIf playlistmode = 2 Then
                         sUpdateSql = "UPDATE material_set_t SET  mod_t='" & sModdate & "' WHERE update_info_no=" & nUpdateNo & " AND material_no = " & updateinfono
                     End If
+                    sReUpdateSql = sUpdateSql
                     adoTraUpateCommand.CommandText = sUpdateSql
                     adoTraUpateCommand.ExecuteNonQuery()
                     adoTraUpateCommand.Dispose()
@@ -13133,7 +13835,7 @@ Public Class CathayBabyCare
                 Return JsonConvert.SerializeObject(NewPlayList)
             End If
         Catch ex As Exception
-            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message)
+            Call WriteLogFile(smLogFilePath, "[L_06_GetNewPlayList]" & "[Exception] :" & "updateinfono:" & updateinfono & ";" & "playlistmode:" & playlistmode & ";" & ex.Message & ";" & sReUpdateSql)
             NewPlayList.returnstatus = 0
             'NewPlayList.returndescription = "取得最新播放清單異常 :" & ex.Message
             NewPlayList.returndescription = "取得最新播放清單異常,請聯絡維護工程師"
@@ -13178,60 +13880,95 @@ Public Class CathayBabyCare
 
                     Select Case nIotType
                         Case 1 'hcho 
-                            If nStatus = 0 Then '異常
+                            If Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.hcho_alert = Math.Round(mIot.hcho_replace, 2)
                                 Else
                                     NewIotList.hcho_alert = 0.3
                                 End If
                             Else
-                                NewIotList.hcho_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3)
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.hcho_alert = Math.Round(mIot.hcho_replace, 2)
+                                    Else
+                                        NewIotList.hcho_alert = 0.3
+                                    End If
+                                Else
+                                    NewIotList.hcho_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 3)
+                                End If
                             End If
-
                         Case 2 'co2t
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.co2_alert = CInt(mIot.co2_replace)
                                 Else
                                     NewIotList.co2_alert = 820
                                 End If
                             Else
-                                NewIotList.co2_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.co2_alert = CInt(mIot.co2_replace)
+                                    Else
+                                        NewIotList.co2_alert = 820
+                                    End If
+                                Else
+                                    NewIotList.co2_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                         Case 3 'pm10
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.pm10_alert = CInt(mIot.pm10_replace)
                                 Else
                                     NewIotList.pm10_alert = 101
                                 End If
                             Else
-                                NewIotList.pm10_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.pm10_alert = CInt(mIot.pm10_replace)
+                                    Else
+                                        NewIotList.pm10_alert = 101
+                                    End If
+                                Else
+                                    NewIotList.pm10_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                         Case 4 'temperature
-                            If nStatus = 0 Then '異常
+                            If Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.temperature_alert = Math.Round(mIot.temperature_replace, 1)
                                 Else
                                     NewIotList.temperature_alert = 28
                                 End If
                             Else
-                                NewIotList.temperature_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1)
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.temperature_alert = Math.Round(mIot.temperature_replace, 1)
+                                    Else
+                                        NewIotList.temperature_alert = 28
+                                    End If
+                                Else
+                                    NewIotList.temperature_alert = Math.Round(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"), 1)
+                                End If
                             End If
-
                         Case 5 'humidity
-                            If nStatus = 0 Then '異常
+                            If CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value")) <= 0 Then
                                 If GetIot(adoConnection, iotno, mIot) Then
                                     NewIotList.humidity_alert = CInt(mIot.humidity_replace)
                                 Else
                                     NewIotList.humidity_alert = 60
                                 End If
                             Else
-                                NewIotList.humidity_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                If nStatus = 0 Then '異常
+                                    If GetIot(adoConnection, iotno, mIot) Then
+                                        NewIotList.humidity_alert = CInt(mIot.humidity_replace)
+                                    Else
+                                        NewIotList.humidity_alert = 60
+                                    End If
+                                Else
+                                    NewIotList.humidity_alert = CInt(adoBcDataSet.Tables("iot_record_t").Rows(ni)("return_value"))
+                                End If
                             End If
-
                     End Select
                 Next
                 adoConnection.Close()
@@ -13535,6 +14272,9 @@ Public Class CathayBabyCare
                 Dim adoDaNowMaterial As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoDsNowMaterial As New DataSet
                 Dim adoCbNowMaterial As New MySqlConnector.MySqlCommandBuilder(adoDaNowMaterial)
+                Dim nTotalSec As Int32 = 0
+                Dim nFlag As Int32 = 0
+                Dim mMaterial As New material_t
                 adoDaNowMaterial.Fill(adoDsNowMaterial, "material_set_edit_t")
                 For li = 0 To adoDsNowMaterial.Tables("material_set_edit_t").Rows.Count - 1
                     adoDataRowMaterial = adoDsMaterial.Tables("material_set_t").NewRow
@@ -13549,6 +14289,8 @@ Public Class CathayBabyCare
                     adoDataRowMaterial("mod_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                     adoDataRowMaterial("employee_num") = nEmpNo
                     adoDsMaterial.Tables("material_set_t").Rows.Add(adoDataRowMaterial)
+                    nFlag = GetMaterial(adoConnection, adoDsNowMaterial.Tables("material_set_edit_t").Rows(li)("material_no"), mMaterial)
+                    nTotalSec = nTotalSec + mMaterial.sec_of_time
                 Next
                 adoDaMaterial.Update(adoDsMaterial.Tables("material_set_t"))
                 adoDsMaterial.Tables("material_set_t").AcceptChanges()
@@ -13562,12 +14304,25 @@ Public Class CathayBabyCare
                 adoTraUpateCommand.ExecuteNonQuery()
                 adoTraUpateCommand.Dispose()
                 adoTraUpateCommand = Nothing
+                If nTotalSec > 0 Then
+                    nTotalSec = nTotalSec + 180
+                End If
+                ' 計算分鐘和秒
+                Dim minutes As Integer = nTotalSec \ 60
+                Dim seconds As Integer = nTotalSec Mod 60
 
                 adoConnection.Close()
                 adoConnection.Dispose()
                 adoConnection = Nothing
                 mReturn.returnstatus = 1
-                mReturn.returndescription = "資料新增完成"
+                If nTotalSec > 0 Then
+                    'mReturn.returndescription = "更新發佈:素材合併時間約需" & minutes + 5 & "分鐘" & ",完成後系統會自動更新撥放!"
+                    mReturn.returndescription = "更新發佈:素材合併完成後系統會自動更新撥放!"
+                Else
+                    mReturn.returndescription = "更新發佈成功!"
+                End If
+
+
                 Call WriteLogFile(smLogFilePath, "[L_08A_SetCheckPlayList]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             Else
@@ -13760,5 +14515,4 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mReaderOpen)
         End Try
     End Function
-
 End Class

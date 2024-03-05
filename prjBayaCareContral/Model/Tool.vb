@@ -114,7 +114,7 @@ Module Tool
         End Try
 
     End Function
-    Public Function SetCheckOutRoomCard(access_card_no As String) As Boolean
+    Public Function SetCheckOutRoomCard(access_card_no As String, sAreaNmae As String) As Boolean
         '公區門禁及媽媽房設定
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
@@ -132,14 +132,33 @@ Module Tool
                         '房門卡設定
                         If wsWeakControl.A02_SetCardInfo(mRoom.room_no, DateTime.Now.AddMonths(-1).ToString("yyyyMMddHHmmss"), DateTime.Now.AddMonths(-1).ToString("yyyyMMddHHmmss")).bReturnFlag Then
                             '門禁卡設定
-                            Select Case mRoom.default_setting_no
-                                Case 1
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
-                                Case 2
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
-                                Case 3
-                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
-                            End Select
+                            If sAreaNmae = "內湖" Then
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                    Case 3
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                End Select
+                            ElseIf sAreaNmae = "新竹" Then
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =19 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 20 ORDER BY access_ctl_list_no"
+                                End Select
+                            Else
+                                Select Case mRoom.default_setting_no
+                                    Case 1
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                    Case 2
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                    Case 3
+                                        sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                                End Select
+                            End If
+
                             Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                             Dim adoAccess_CtlDataSet As New DataSet
                             Dim nAccess_CtlCount As Int32
@@ -152,7 +171,8 @@ Module Tool
                                 If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
                                     If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
                                         '門禁卡號寫入讀卡機
-                                        wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.ToString, Mid(access_card_no, 1, 5), Mid(access_card_no, 7, 5), "0")
+                                        'wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.card_serial_num.ToString, Mid(access_card_no, 1, 5), Mid(access_card_no, 7, 5), "0")
+                                        wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.card_serial_num.ToString, "00000", "00000", "0")
                                     End If
                                 Else
                                     adoConnection.Close()
@@ -171,6 +191,96 @@ Module Tool
                             adoConnection = Nothing
                             Return False
                         End If
+                    Else
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        Return False
+                    End If
+                Else
+                    adoConnection.Close()
+                    adoConnection.Dispose()
+                    adoConnection = Nothing
+                    Return False
+                End If
+            Else
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                Return False
+            End If
+        Catch ex As Exception
+            Return False
+        End Try
+    End Function
+    Public Function SetCheckOutRoomAccCard(access_card_no As String, sAreaNmae As String) As Boolean
+        '公區門禁及媽媽房設定
+        Dim mReturn As New GetReturnSatusModel
+        Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim sSql As String = ""
+        Try
+            Dim adoConnection As New MySqlConnector.MySqlConnection
+            '開啟資料庫連結
+            adoConnection.ConnectionString = DbConString(smDbIP)
+            adoConnection.Open()
+            If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                Dim mCompanion As New customer_companion_t
+                Dim mRoom As New room_list_t
+                If GetCompanion(adoConnection, access_card_no.Trim, mCompanion) Then
+                    If GetRoom(adoConnection, mCompanion.room_list_no, mRoom) Then
+                        '門禁卡設定
+                        If sAreaNmae = "內湖" Then
+                            Select Case mRoom.default_setting_no
+                                Case 1
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                Case 2
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                Case 3
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                            End Select
+                        ElseIf sAreaNmae = "新竹" Then
+                            Select Case mRoom.default_setting_no
+                                Case 1
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =19 ORDER BY access_ctl_list_no"
+                                Case 2
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 20 ORDER BY access_ctl_list_no"
+                            End Select
+                        Else
+                            Select Case mRoom.default_setting_no
+                                Case 1
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no =4 ORDER BY access_ctl_list_no"
+                                Case 2
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 3 ORDER BY access_ctl_list_no"
+                                Case 3
+                                    sSql = "SELECT * FROM access_ctl_permission_t WHERE permission=1 AND dep_job_title_no = 2 ORDER BY access_ctl_list_no"
+                            End Select
+                        End If
+                        Dim adoAccess_Ctl As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                        Dim adoAccess_CtlDataSet As New DataSet
+                        Dim nAccess_CtlCount As Int32
+                        Dim mAccess_Ctl As New List(Of access_ctl_permissionModel)
+                        adoAccess_Ctl.Fill(adoAccess_CtlDataSet, "access_ctl_permission_t")
+                        nAccess_CtlCount = adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows.Count
+                        For ni = 0 To nAccess_CtlCount - 1
+                            '取得讀卡機IPADDRES
+                            Dim mAccessCtlList As New access_ctl_list_t
+                            If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
+                                If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
+                                    '門禁卡號寫入讀卡機
+                                    'wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.card_serial_num.ToString, Mid(access_card_no, 1, 5), Mid(access_card_no, 7, 5), "0")
+                                    wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, mCompanion.card_serial_num.ToString, "00000", "00000", "0")
+                                End If
+                            Else
+                                adoConnection.Close()
+                                adoConnection.Dispose()
+                                adoConnection = Nothing
+                                Return False
+                            End If
+                        Next
+                        adoConnection.Close()
+                        adoConnection.Dispose()
+                        adoConnection = Nothing
+                        Return True
                     Else
                         adoConnection.Close()
                         adoConnection.Dispose()
