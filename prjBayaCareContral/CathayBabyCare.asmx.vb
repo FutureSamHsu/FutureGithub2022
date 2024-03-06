@@ -29,6 +29,7 @@ Public Class CathayBabyCare
     Dim smOldBabyDomain As String = WebConfigurationManager.AppSettings("OldBabyDomain").ToString()
     Dim smAreaNmae As String = WebConfigurationManager.AppSettings("AreaName").ToString()
     Dim smForeignMode As String = WebConfigurationManager.AppSettings("ForeignMode").ToString()
+    Dim smTranCodeDomain As String = WebConfigurationManager.AppSettings("TranCodeDomain").ToString()
     <WebMethod(Description:="登入")>
     <ScriptMethod(UseHttpGet:=True, ResponseFormat:=ResponseFormat.Json)>
     Public Function A_01_Login(ByVal emp_sn As String, ByVal password As String) As String
@@ -10385,7 +10386,7 @@ Public Class CathayBabyCare
                                                 .temperature = mBabyList(nk).temperature,
                                                 .weight = mBabyList(nk).weight,
                                                 .jaundice = mBabyList(nk).jaundice,
-                                                .babycamera = mRtsp.camws
+                                                .babycamera = smTranCodeDomain & "/" & mRtsp.no
                                                 })
                                     End If
                                 Next
@@ -10410,7 +10411,7 @@ Public Class CathayBabyCare
                                                 .temperature = "",
                                                 .weight = "",
                                                 .jaundice = "",
-                                                .babycamera = mRtsp.camws
+                                                .babycamera = smTranCodeDomain & "/" & mRtsp.no
                                                 })
                             Next
                         End If
@@ -10454,7 +10455,7 @@ Public Class CathayBabyCare
                                             .temperature = "",
                                             .weight = "",
                                             .jaundice = "",
-                                            .babycamera = mRtsp.camws
+                                            .babycamera = smTranCodeDomain & "/" & mRtsp.no
                                             })
                         Next
                         '新增備註
@@ -10494,7 +10495,7 @@ Public Class CathayBabyCare
                                         .temperature = "",
                                         .weight = "",
                                         .jaundice = "",
-                                        .babycamera = mRtsp.camws
+                                        .babycamera = smTranCodeDomain & "/" & mRtsp.no
                                         })
                     Next
                     '新增備註
