@@ -5938,7 +5938,19 @@ Public Class CathayBabyCare
                                                         adoConnection.Dispose()
                                                         adoConnection = Nothing
                                                         mReturn.returnstatus = 0
-                                                        mReturn.returndescription = "門禁卡設定失敗"
+                                                        mReturn.returndescription = "門禁卡設定失敗(0)"
+                                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                        Return JsonConvert.SerializeObject(mReturn)
+                                                    End If
+                                                ElseIf mAccessCtlList.type = 1 And mAccessCtlList.status = 1 Then
+                                                    '門禁卡號寫入考勤機
+                                                    'wsWeakControl.E03_SetAttendanceMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, "00000", "00000", "0")
+                                                    If wsWeakControl.E03_SetAttendanceMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, "00000", "00000", "0").bReturnFlag = False Then
+                                                        adoConnection.Close()
+                                                        adoConnection.Dispose()
+                                                        adoConnection = Nothing
+                                                        mReturn.returnstatus = 0
+                                                        mReturn.returndescription = "門禁卡設定失敗(1)"
                                                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                                                         Return JsonConvert.SerializeObject(mReturn)
                                                     End If
@@ -6031,7 +6043,19 @@ Public Class CathayBabyCare
                                                         adoConnection.Dispose()
                                                         adoConnection = Nothing
                                                         mReturn.returnstatus = 0
-                                                        mReturn.returndescription = "門禁卡設定失敗"
+                                                        mReturn.returndescription = "門禁卡設定失敗(0)"
+                                                        Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
+                                                        Return JsonConvert.SerializeObject(mReturn)
+                                                    End If
+                                                ElseIf mAccessCtlList.type = 1 And mAccessCtlList.status = 1 Then
+                                                    '門禁卡號寫入考勤機
+                                                    'wsWeakControl.E03_SetAttendanceMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, Mid(access_card_no.Trim, 1, 5), Mid(access_card_no.Trim, 7, 5), "0")
+                                                    If wsWeakControl.E03_SetAttendanceMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, Mid(access_card_no.Trim, 1, 5), Mid(access_card_no.Trim, 7, 5), "0").bReturnFlag = False Then
+                                                        adoConnection.Close()
+                                                        adoConnection.Dispose()
+                                                        adoConnection = Nothing
+                                                        mReturn.returnstatus = 0
+                                                        mReturn.returndescription = "門禁卡設定失敗(1)"
                                                         Call WriteLogFile(smLogFilePath, "[C_10_SetRoomCard]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                                                         Return JsonConvert.SerializeObject(mReturn)
                                                     End If
@@ -14467,9 +14491,9 @@ Public Class CathayBabyCare
             Return JsonConvert.SerializeObject(mReturn)
         End Try
     End Function
-    <WebMethod(Description:="媽媽房批次開卡")>
+    <WebMethod(Description:="媽媽房公區門禁批次開卡ByIP")>
     <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
-    Public Function M_02_SetRoomAccBatch() As String
+    Public Function M_02_SetRoomAccBatch(sIP As String, nType As Int16) As String
         '變數宣告
         Dim sSql As String = "" 'SQL 語法
         Dim sSqlWhere As String = ""
@@ -14483,14 +14507,36 @@ Public Class CathayBabyCare
             adoConnection.ConnectionString = DbConString(smDbIP)
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
-                sSql = " Select * From customer_companion_t Where  And check_out_t <='" & DateTime.Now.ToString("yyyy-MM-dd") & "'  order by card_serial_num"
+                sSql = "SELECT * FROM customer_companion_t WHERE check_out_t>='" & DateTime.Now.ToString("yyyy-MM-dd") & "' ORDER BY card_serial_num  "
                 Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
                 Dim adoDataSet As New DataSet
                 adoAdapter.Fill(adoDataSet, "TmpCode")
                 Dim nIpCnt As Int32 = adoDataSet.Tables("TmpCode").Rows.Count
                 For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
                     Dim saccess_card_no = adoDataSet.Tables("TmpCode").Rows(nj)("access_card_no")
-                    Call wsWeakControl.E05_SetAccessControlMachineCardContent("192.168.33.68", 1621, adoDataSet.Tables("TmpCode").Rows(nj)("card_serial_num"), Mid(saccess_card_no.Trim, 1, 5), Mid(saccess_card_no.Trim, 7, 5), "0", "1")
+                    If nType = 0 Then
+                        '門禁
+                        If wsWeakControl.E05_SetAccessControlMachineCardContent(sIP, 1621, adoDataSet.Tables("TmpCode").Rows(nj)("card_serial_num"), Mid(saccess_card_no.Trim, 1, 5), Mid(saccess_card_no.Trim, 7, 5), "0", "1").bReturnFlag = False Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReaderOpen.returnstatus = 0
+                            mReaderOpen.returndescription = "門禁卡設定失敗(0)"
+                            Call WriteLogFile(smLogFilePath, "[M_02_SetRoomAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                            Return JsonConvert.SerializeObject(mReaderOpen)
+                        End If
+                    ElseIf nType = 1 Then
+                        '考勤
+                        If wsWeakControl.E03_SetAttendanceMachineCardContent(sIP, 1621, adoDataSet.Tables("TmpCode").Rows(nj)("card_serial_num"), Mid(saccess_card_no.Trim, 1, 5), Mid(saccess_card_no.Trim, 7, 5), "0").bReturnFlag = False Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReaderOpen.returnstatus = 0
+                            mReaderOpen.returndescription = "門禁卡設定失敗(1)"
+                            Call WriteLogFile(smLogFilePath, "[M_02_SetRoomAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                            Return JsonConvert.SerializeObject(mReaderOpen)
+                        End If
+                    End If
                 Next
                 adoConnection.Close()
                 adoConnection.Dispose()
@@ -14511,8 +14557,79 @@ Public Class CathayBabyCare
         Catch ex As Exception
             Call WriteLogFile(smLogFilePath, "[M_02_SetRoomAccBatch]" & "[Exception] :" & "NULL" & ";" & ex.Message)
             mReaderOpen.returnstatus = 0
-            'mReaderOpen.returndescription = "公區批次開卡異常 :" & ex.Message
-            mReaderOpen.returndescription = "公區批次開卡異常 : 請聯絡維護工程師" & ex.Message
+            mReaderOpen.returndescription = "媽媽房公區門禁批次開卡ByIP 異常: 請聯絡維護工程師" & ex.Message
+            Return JsonConvert.SerializeObject(mReaderOpen)
+        End Try
+    End Function
+    <WebMethod(Description:="員工公區門禁批次開卡ByIP")>
+    <ScriptMethod(ResponseFormat:=ResponseFormat.Json)>
+    Public Function M_03_SetEmpAccBatch(sIP As String, nType As Int16) As String
+        '變數宣告
+        Dim sSql As String = "" 'SQL 語法
+        Dim sSqlWhere As String = ""
+        Dim mReaderOpen As New SetReaderOpenModel
+        Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim adoConnection As New MySqlConnector.MySqlConnection
+        Dim mMessage As New messagecode_t
+
+        Try
+            Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "step1." & "[Input] :" & "NULL")
+            adoConnection.ConnectionString = DbConString(smDbIP)
+            adoConnection.Open()
+            If adoConnection.State = ConnectionState.Open Then '開啟資料庫
+                sSql = "SELECT * FROM employee_t WHERE status=1 AND access_card_no not LIKE '%00000%' ORDER BY NO"
+                Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, adoConnection)
+                Dim adoDataSet As New DataSet
+                adoAdapter.Fill(adoDataSet, "TmpCode")
+                Dim nIpCnt As Int32 = adoDataSet.Tables("TmpCode").Rows.Count
+                For nj = 0 To adoDataSet.Tables("TmpCode").Rows.Count - 1
+                    Dim saccess_card_no = adoDataSet.Tables("TmpCode").Rows(nj)("access_card_no")
+                    If nType = 0 Then
+                        '門禁
+                        If wsWeakControl.E05_SetAccessControlMachineCardContent(sIP, 1621, adoDataSet.Tables("TmpCode").Rows(nj)("no"), Mid(saccess_card_no.Trim, 1, 5), Mid(saccess_card_no.Trim, 7, 5), "0", "0").bReturnFlag = False Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReaderOpen.returnstatus = 0
+                            mReaderOpen.returndescription = "門禁卡設定失敗(0)"
+                            Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                            Return JsonConvert.SerializeObject(mReaderOpen)
+                        End If
+                    ElseIf nType = 1 Then
+                        '考勤
+                        If wsWeakControl.E03_SetAttendanceMachineCardContent(sIP, 1621, adoDataSet.Tables("TmpCode").Rows(nj)("no"), Mid(saccess_card_no.Trim, 1, 5), Mid(saccess_card_no.Trim, 7, 5), "0").bReturnFlag = False Then
+                            adoConnection.Close()
+                            adoConnection.Dispose()
+                            adoConnection = Nothing
+                            mReaderOpen.returnstatus = 0
+                            mReaderOpen.returndescription = "門禁卡設定失敗(1)"
+                            Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                            Return JsonConvert.SerializeObject(mReaderOpen)
+                        End If
+                        '員工姓名寫入考勤機
+                        wsWeakControl.E13_SetName(sIP, 1621, adoDataSet.Tables("TmpCode").Rows(nj)("no"), adoDataSet.Tables("TmpCode").Rows(nj)("name"))
+                    End If
+                Next
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                mReaderOpen.returnstatus = 1
+                mReaderOpen.returndescription = "成功"
+                Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                Return JsonConvert.SerializeObject(mReaderOpen)
+            Else
+                adoConnection.Close()
+                adoConnection.Dispose()
+                adoConnection = Nothing
+                mReaderOpen.returnstatus = 0
+                mReaderOpen.returndescription = "資料庫開啟失敗"
+                Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReaderOpen))
+                Return JsonConvert.SerializeObject(mReaderOpen)
+            End If
+        Catch ex As Exception
+            Call WriteLogFile(smLogFilePath, "[M_03_SetEmpAccBatch]" & "[Exception] :" & "NULL" & ";" & ex.Message)
+            mReaderOpen.returnstatus = 0
+            mReaderOpen.returndescription = "員工公區門禁批次開卡ByIP 異常: 請聯絡維護工程師" & ex.Message
             Return JsonConvert.SerializeObject(mReaderOpen)
         End Try
     End Function
