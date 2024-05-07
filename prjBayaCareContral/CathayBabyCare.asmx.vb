@@ -16479,7 +16479,7 @@ Public Class CathayBabyCare
                     Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                     Return JsonConvert.SerializeObject(mReturn)
                 End If
-                If mSetBabyExcretionInfo.urine_color <> "-" And mSetBabyExcretionInfo.urine_color <> "A" And mSetBabyExcretionInfo.urine_color <> "B" And mSetBabyExcretionInfo.urine_color <> "C" And mSetBabyExcretionInfo.urine_color <> "D" And mSetBabyExcretionInfo.urine_color <> "E" Then
+                If mSetBabyExcretionInfo.defecation_color <> "-" And mSetBabyExcretionInfo.defecation_color <> "A" And mSetBabyExcretionInfo.defecation_color <> "B" And mSetBabyExcretionInfo.defecation_color <> "C" And mSetBabyExcretionInfo.defecation_color <> "D" And mSetBabyExcretionInfo.defecation_color <> "E" And mSetBabyExcretionInfo.defecation_color <> "F" And mSetBabyExcretionInfo.defecation_color <> "G" And mSetBabyExcretionInfo.defecation_color <> "H" Then
                     mReturn.returnstatus = 0
                     mReturn.returndescription = "排便顏色錯誤，請輸入正確的排便顏色"
                     Call WriteLogFile(smLogFilePath, "[N_07_SetBabyMilkInfo]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
