@@ -12187,14 +12187,18 @@ Public Class CathayBabyCare
                 Dim mReaderlist As New List(Of OpenstatuslistModel)
                 Dim bFlag As Boolean
                 For ni = 0 To nReaderCnt - 1
-                    If adoDsReader.Tables("access_ctl_list_t").Rows(ni)("type") = 0 Then
-                        For nj = 499 To 499
+                    For nj = 0 To 10000
+                        If adoDsReader.Tables("access_ctl_list_t").Rows(ni)("type") = 1 Then
+                            wsWeakControl.E03_SetAttendanceMachineCardContent(adoDsReader.Tables("access_ctl_list_t").Rows(ni)("ip_address"), 1621, nj.ToString, "00000", "00000", "0")
+                            '員工姓名寫入考勤機
+                            wsWeakControl.E13_SetName(adoDsReader.Tables("access_ctl_list_t").Rows(ni)("ip_address"), 1621, nj.ToString, "")
+                        Else
                             If nj <> 1999 Then
                                 '刪除門禁機卡片資料
                                 bFlag = wsWeakControl.E05_SetAccessControlMachineCardContent(adoDsReader.Tables("access_ctl_list_t").Rows(ni)("ip_address"), 1621, nj.ToString, "00000", "00000", "0", "0").bReturnFlag
                             End If
-                        Next
-                    End If
+                        End If
+                    Next
                 Next
                 adoConnection.Close()
                 adoConnection.Dispose()
