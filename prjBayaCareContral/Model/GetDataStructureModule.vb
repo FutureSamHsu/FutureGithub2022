@@ -1681,6 +1681,42 @@
             GetCustomerMamaByIdRoom = False
         End Try
     End Function
+    Public Function GetCustomerMamaByRepeat(ByVal sDbCon As MySqlConnector.MySqlConnection, ByVal sMamaId As String, sCheck_in As String, ByVal sCheck_out As String, ByRef tBuf As customer_mama_t) As Boolean '入住媽媽資料主檔
+        '設定預設值
+        GetCustomerMamaByRepeat = False
+        Try
+            Dim sSql As String = "SELECT * FROM customer_mama_t WHERE id_card_no='" & sMamaId & "' AND check_in_t <= '" & sCheck_in & "' AND check_out_t>='" & sCheck_out & "' ORDER BY check_in_t DESC "
+            Dim adoAdapter As New MySqlConnector.MySqlDataAdapter(sSql, sDbCon)
+            Dim adoDataSet As New DataSet
+            adoAdapter.Fill(adoDataSet, "TmpCode")
+            If adoDataSet.Tables("TmpCode").Rows.Count > 0 Then
+                tBuf.no = adoDataSet.Tables("TmpCode").Rows(0)("no")
+                tBuf.room_list_no = adoDataSet.Tables("TmpCode").Rows(0)("room_list_no")
+                tBuf.id_card_no = adoDataSet.Tables("TmpCode").Rows(0)("id_card_no")
+                tBuf.name = adoDataSet.Tables("TmpCode").Rows(0)("name")
+                tBuf.check_in_t = adoDataSet.Tables("TmpCode").Rows(0)("check_in_t")
+                tBuf.check_out_t = adoDataSet.Tables("TmpCode").Rows(0)("check_out_t")
+                tBuf.pregnancy_type = adoDataSet.Tables("TmpCode").Rows(0)("pregnancy_type")
+                tBuf.app_url = adoDataSet.Tables("TmpCode").Rows(0)("app_url")
+                tBuf.qrcode_url = adoDataSet.Tables("TmpCode").Rows(0)("qrcode_url")
+                tBuf.stay_in_a_hotel = adoDataSet.Tables("TmpCode").Rows(0)("stay_in_a_hotel")
+                tBuf.change_room_t = adoDataSet.Tables("TmpCode").Rows(0)("change_room_t")
+                tBuf.created_t = adoDataSet.Tables("TmpCode").Rows(0)("created_t")
+                tBuf.modify_t = adoDataSet.Tables("TmpCode").Rows(0)("modify_t")
+                tBuf.authcode = adoDataSet.Tables("TmpCode").Rows(0)("authcode")
+                adoDataSet.Dispose()
+                adoAdapter.Dispose()
+                adoDataSet = Nothing
+                adoAdapter = Nothing
+                GetCustomerMamaByRepeat = True
+            Else
+                GetCustomerMamaByRepeat = False
+            End If
+        Catch ex As Exception
+            Call WriteLogFile("D:\Log4Api\", "[GetCustomerMamaByRepeat]" & "Exception:" & ex.Message)
+            GetCustomerMamaByRepeat = False
+        End Try
+    End Function
     Public Function GetCompanion(ByVal sDbCon As MySqlConnector.MySqlConnection, ByVal sCardNum As String, ByRef tBuf As customer_companion_t) As Boolean '入住媽媽資料主檔
         '設定預設值
         GetCompanion = False

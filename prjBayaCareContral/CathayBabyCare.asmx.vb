@@ -4433,11 +4433,15 @@ Public Class CathayBabyCare
                     '判斷媽媽ID是否有重複訂房
                     If ChkLiveCnt(mamaId, InDate, OutDate, nCustomerCnt) Then
                         If nCustomerCnt > 0 Then
+                            Dim mMama As New customer_mama_t
+                            Dim mNewRoom As New room_list_t
+                            GetCustomerMamaByRepeat(adoConnection, mamaId, InDate, OutDate, mMama)
+                            GetRoom(adoConnection, mMama.room_list_no, mNewRoom)
                             adoConnection.Close()
                             adoConnection.Dispose()
                             adoConnection = Nothing
                             mReturn.returnstatus = 0
-                            mReturn.returndescription = mamaId & ":於" & InDate & "~" & OutDate & "已有訂房" ''M1038
+                            mReturn.returndescription = mamaId & ":於" & InDate & "~" & OutDate & "已有訂房,房號 : " & mNewRoom.room_no  ''M1038
                             Call WriteLogFile(smLogFilePath, "[C_07_GetCustomer]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                             Return JsonConvert.SerializeObject(mReturn)
                         End If
