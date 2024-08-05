@@ -10399,7 +10399,8 @@ Public Class CathayBabyCare
                                             Call WriteLogFile(smLogFilePath, "[I_03_GetBabyCamera]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mBabyCamera))
                                             Return JsonConvert.SerializeObject(mBabyCamera)
                                         End If
-
+                                        '.babycamera = mRtsp.camws
+                                        '.babycamera = smTranCodeDomain & "/" & mRtsp.no
                                         mAPPBabyList.Add(New APPbabydatalisttModel() With {
                                                 .name = mBabyList(nk).name,
                                                 .gender = nGender,
@@ -10414,7 +10415,7 @@ Public Class CathayBabyCare
                                                 .temperature = mBabyList(nk).temperature,
                                                 .weight = mBabyList(nk).weight,
                                                 .jaundice = mBabyList(nk).jaundice,
-                                                .babycamera = smTranCodeDomain & "/" & mRtsp.no
+                                                .babycamera = mRtsp.camws
                                                 })
                                     End If
                                 Next
@@ -10425,6 +10426,8 @@ Public Class CathayBabyCare
                                 Dim mRtsp As New room_rtsp_t
                                 bFlag = GetCamera(adoConnection, adoBabyDataSet.Tables("customer_baby_t").Rows(nl)("camera_no"), mCamera)
                                 bFlag = GetRtsp(adoConnection, mCamera.ip_address, mRtsp)
+                                '.babycamera = mRtsp.camws
+                                '.babycamera = smTranCodeDomain & "/" & mRtsp.no
                                 mAPPBabyList.Add(New APPbabydatalisttModel() With {
                                                 .name = adoBabyDataSet.Tables("customer_baby_t").Rows(nl)("name"),
                                                 .gender = adoBabyDataSet.Tables("customer_baby_t").Rows(nl)("gender"),
@@ -10439,7 +10442,7 @@ Public Class CathayBabyCare
                                                 .temperature = "",
                                                 .weight = "",
                                                 .jaundice = "",
-                                                .babycamera = smTranCodeDomain & "/" & mRtsp.no
+                                                .babycamera = mRtsp.camws
                                                 })
                             Next
                         End If
@@ -10469,6 +10472,8 @@ Public Class CathayBabyCare
                             Dim mRtsp As New room_rtsp_t
                             bFlag = GetCamera(adoConnection, adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("camera_no"), mCamera)
                             bFlag = GetRtsp(adoConnection, mCamera.ip_address, mRtsp)
+                            '.babycamera = mRtsp.camws
+                            '.babycamera = smTranCodeDomain & "/" & mRtsp.no
                             mAPPBabyList.Add(New APPbabydatalisttModel() With {
                                             .name = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("name"),
                                             .gender = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("gender"),
@@ -10483,7 +10488,7 @@ Public Class CathayBabyCare
                                             .temperature = "",
                                             .weight = "",
                                             .jaundice = "",
-                                            .babycamera = smTranCodeDomain & "/" & mRtsp.no
+                                            .babycamera = mRtsp.camws
                                             })
                         Next
                         '新增備註
@@ -10509,6 +10514,8 @@ Public Class CathayBabyCare
                         Dim mRtsp As New room_rtsp_t
                         bFlag = GetCamera(adoConnection, adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("camera_no"), mCamera)
                         bFlag = GetRtsp(adoConnection, mCamera.ip_address, mRtsp)
+                        '.babycamera = mRtsp.camws
+                        '.babycamera = smTranCodeDomain & "/" & mRtsp.no
                         mAPPBabyList.Add(New APPbabydatalisttModel() With {
                                         .name = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("name"),
                                         .gender = adoBabyDataSet.Tables("customer_baby_t").Rows(nm)("gender"),
@@ -10523,7 +10530,7 @@ Public Class CathayBabyCare
                                         .temperature = "",
                                         .weight = "",
                                         .jaundice = "",
-                                        .babycamera = smTranCodeDomain & "/" & mRtsp.no
+                                        .babycamera = mRtsp.camws
                                         })
                     Next
                     '新增備註
