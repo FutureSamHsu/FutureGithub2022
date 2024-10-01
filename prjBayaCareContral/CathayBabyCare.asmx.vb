@@ -10706,7 +10706,7 @@ Public Class CathayBabyCare
                             If GetCustomerMamaByAPP(adoConnection, mama_id, mMama) Then
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = smOldBabyDomain & "cctv?"
+                                    sUrl = smOldBabyDomain & "APP/cctv?"
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
@@ -10746,7 +10746,7 @@ Public Class CathayBabyCare
                                 sAuthCode = mMama.authcode
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = smOldBabyDomain & "cctv?"
+                                    sUrl = smOldBabyDomain & "APP/cctv?"
 
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
@@ -10789,7 +10789,7 @@ Public Class CathayBabyCare
                             sAuthCode = mMama.authcode
                             If authCode.Trim = sAuthCode.Trim Then
                                 Dim sUrl As String = ""
-                                sUrl = smOldBabyDomain & "cctv?"
+                                sUrl = smOldBabyDomain & "APP/cctv?"
 
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
@@ -10831,7 +10831,7 @@ Public Class CathayBabyCare
                         sAuthCode = mMama.authcode
                         If authCode.Trim = sAuthCode.Trim Then
                             Dim sUrl As String = ""
-                            sUrl = smOldBabyDomain & "cctv?"
+                            sUrl = smOldBabyDomain & "APP/cctv?"
 
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
