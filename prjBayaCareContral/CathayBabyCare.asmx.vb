@@ -10415,7 +10415,7 @@ Public Class CathayBabyCare
                                                 .temperature = mBabyList(nk).temperature,
                                                 .weight = mBabyList(nk).weight,
                                                 .jaundice = mBabyList(nk).jaundice,
-                                                .babycamera = mRtsp.camws
+                                                .babycamera = smOldBabyDomain & mRtsp.no  '.babycamera = mRtsp.camws
                                                 })
                                     End If
                                 Next
@@ -10442,7 +10442,7 @@ Public Class CathayBabyCare
                                                 .temperature = "",
                                                 .weight = "",
                                                 .jaundice = "",
-                                                .babycamera = mRtsp.camws
+                                                .babycamera = smOldBabyDomain & mRtsp.no  '.babycamera = mRtsp.camws
                                                 })
                             Next
                         End If
@@ -10488,7 +10488,7 @@ Public Class CathayBabyCare
                                             .temperature = "",
                                             .weight = "",
                                             .jaundice = "",
-                                            .babycamera = mRtsp.camws
+                                            .babycamera = smOldBabyDomain & mRtsp.no  '.babycamera = mRtsp.camws
                                             })
                         Next
                         '新增備註
@@ -10530,7 +10530,7 @@ Public Class CathayBabyCare
                                         .temperature = "",
                                         .weight = "",
                                         .jaundice = "",
-                                        .babycamera = mRtsp.camws
+                                        .babycamera = smOldBabyDomain & mRtsp.no  '.babycamera = mRtsp.camws
                                         })
                     Next
                     '新增備註
@@ -10706,7 +10706,7 @@ Public Class CathayBabyCare
                             If GetCustomerMamaByAPP(adoConnection, mama_id, mMama) Then
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
+                                    sUrl = smOldBabyDomain & "cctv?"
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
@@ -10746,7 +10746,7 @@ Public Class CathayBabyCare
                                 sAuthCode = mMama.authcode
                                 If authCode.Trim = sAuthCode.Trim Then
                                     Dim sUrl As String = ""
-                                    sUrl = "http://" & smOldBabyDomain & "/cctv?"
+                                    sUrl = smOldBabyDomain & "cctv?"
 
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
@@ -10789,7 +10789,7 @@ Public Class CathayBabyCare
                             sAuthCode = mMama.authcode
                             If authCode.Trim = sAuthCode.Trim Then
                                 Dim sUrl As String = ""
-                                sUrl = "http://" & smOldBabyDomain & "/cctv?"
+                                sUrl = smOldBabyDomain & "cctv?"
 
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
@@ -10831,7 +10831,7 @@ Public Class CathayBabyCare
                         sAuthCode = mMama.authcode
                         If authCode.Trim = sAuthCode.Trim Then
                             Dim sUrl As String = ""
-                            sUrl = "http://" & smOldBabyDomain & "/cctv?"
+                            sUrl = smOldBabyDomain & "cctv?"
 
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
