@@ -4,8 +4,11 @@ Imports System.Net
 Imports System.Text
 Imports System.Web.Configuration
 Imports Newtonsoft.Json
+Imports System.Security.Cryptography
+
 
 Module Tool
+    Public Const FixedKeyString As String = "Key2@25"
     Dim smDbIP As String = WebConfigurationManager.AppSettings("DbIp").ToString()
     Public Function encode(ByVal sCodestr As String) As String '加密字串
         Dim base64Str As String = System.Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(sCodestr))
@@ -14,6 +17,79 @@ Module Tool
     Public Function decode(ByVal sCodestr As String) As String '解密字串
         Dim str As String = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(sCodestr))
         decode = str
+    End Function
+    ' 由固定金鑰衍生出 256-bit 的 Key
+    Private Function GetAesKey() As Byte()
+        Using sha256 As SHA256 = SHA256.Create()
+            Return sha256.ComputeHash(Encoding.UTF8.GetBytes(FixedKeyString))
+        End Using
+    End Function
+    ''' <summary>
+    ''' 使用寫死金鑰進行 AES 加密，輸出為 Base64（IV 自動隨機產生並前置）
+    ''' </summary>
+    Public Function Encrypt(plainText As String) As String
+        Dim key As Byte() = GetAesKey()
+        Using aes As Aes = Aes.Create()
+            aes.Key = key
+            aes.Mode = CipherMode.CBC
+            aes.Padding = PaddingMode.PKCS7
+            aes.GenerateIV()
+
+            Using ms As New MemoryStream()
+                ' 1. 寫入 IV
+                ms.Write(aes.IV, 0, aes.IV.Length)
+
+                ' 2. 用不寫 BOM 的 UTF8Encoding
+                Using cs As New CryptoStream(ms, aes.CreateEncryptor(), CryptoStreamMode.Write)
+                    Dim utf8NoBom As New UTF8Encoding(False)   ' <- 關鍵 (False 表示不產生 BOM)
+                    Using sw As New StreamWriter(cs, utf8NoBom)
+                        sw.Write(plainText)
+                        sw.Flush()
+                    End Using
+                End Using
+
+                ' 3. 輸出 Hex
+                Dim allBytes As Byte() = ms.ToArray()
+                Return BitConverter.ToString(allBytes).Replace("-", "")
+            End Using
+        End Using
+    End Function
+    ''' <summary>
+    ''' 使用寫死金鑰進行 AES 解密，輸入為前置 IV 的 Base64
+    ''' </summary>
+    Public Function Decrypt(hexCipherText As String) As String
+        ' 1. 把 Hex 字串拆回位元組
+        Dim fullCipher As Byte() = New Byte(hexCipherText.Length \ 2 - 1) {}
+        For i As Integer = 0 To fullCipher.Length - 1
+            fullCipher(i) = Convert.ToByte(hexCipherText.Substring(i * 2, 2), 16)
+        Next
+
+        ' 2. 拆出前 16 bytes 當 IV
+        Dim iv(15) As Byte
+        Array.Copy(fullCipher, 0, iv, 0, iv.Length)
+
+        ' 3. 拆出剩下的密文
+        Dim cipherBytes(fullCipher.Length - iv.Length - 1) As Byte
+        Array.Copy(fullCipher, iv.Length, cipherBytes, 0, cipherBytes.Length)
+
+        ' 4. 取得相同的 AES Key，並設定
+        Dim key As Byte() = GetAesKey()
+        Using aes As Aes = Aes.Create()
+            aes.Key = key
+            aes.IV = iv
+            aes.Mode = CipherMode.CBC
+            aes.Padding = PaddingMode.PKCS7
+
+            ' 5. 解密
+            Using ms As New MemoryStream()
+                Using cs As New CryptoStream(ms, aes.CreateDecryptor(), CryptoStreamMode.Write)
+                    cs.Write(cipherBytes, 0, cipherBytes.Length)
+                    cs.FlushFinalBlock()
+                End Using
+                ' 6. 讀回 UTF-8 明文
+                Return Trim(Encoding.UTF8.GetString(ms.ToArray()))
+            End Using
+        End Using
     End Function
     Public Function TestMaMaGetMamaBabyData(ByVal sMamaId As String, ByRef sReturnString As String) As Boolean
         TestMaMaGetMamaBabyData = False

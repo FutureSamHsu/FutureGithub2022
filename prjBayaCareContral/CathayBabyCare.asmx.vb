@@ -94,7 +94,7 @@ Public Class CathayBabyCare
                     ElseIf nCount > 0 Then
                         Dim sDbPassword As String
                         sDbPassword = adoEmpDataSet.Tables("Employee").Rows(0)("password")
-                        If decode(sDbPassword.Trim) <> password.Trim Then '判斷密碼是否正確
+                        If Decrypt(sDbPassword.Trim) <> password.Trim Then '判斷密碼是否正確
                             '回傳錯誤訊息
                             mLogin.returnstatus = 0
                             If GetMessagecode(adoConnection, "A01005", mMessage) Then
@@ -316,7 +316,7 @@ Public Class CathayBabyCare
                 If adoConnection.State = ConnectionState.Open Then '開啟資料庫
                     Dim mEmp As New employee_t
                     If GetEmployeeData(adoConnection, emp_sn, "", mEmp) Then
-                        If decode(mEmp.password) <> oldpassword.Trim Then
+                        If Decrypt(mEmp.password) <> oldpassword.Trim Then
                             mReturn.returnstatus = 0
                             If GetMessagecode(adoConnection, "A03001", mMessage) Then
                                 mReturn.returndescription = mMessage.messagename
@@ -334,7 +334,7 @@ Public Class CathayBabyCare
                             adoDaEmp.Fill(adoDsEmp, "employee_t")
                             adoDaEmp.UpdateCommand = adoCbEmp.GetUpdateCommand
                             adoDataRowEmp = adoDsEmp.Tables("employee_t").Rows(0)
-                            adoDataRowEmp("password") = encode(newpassword)
+                            adoDataRowEmp("password") = Encrypt(newpassword)
                             adoDataRowEmp("description") = "使用者變更密碼"
                             adoDataRowEmp("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                             adoDaEmp.Update(adoDsEmp.Tables("employee_t"))
@@ -765,6 +765,7 @@ Public Class CathayBabyCare
     Public Function B_02_SetEmployee(sJsonString As String) As String
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -971,7 +972,7 @@ Public Class CathayBabyCare
                             adoDataRowEmp("access_card_no") = mSeEmpData.access_card_no.Trim
                             adoDataRowEmp("status") = mSeEmpData.emp_status
                             adoDataRowEmp("description") = mSeEmpData.emp_desc
-                            adoDataRowEmp("password") = encode(mSeEmpData.emp_sn)
+                            adoDataRowEmp("password") = Encrypt(mSeEmpData.emp_sn)
                             adoDataRowEmp("created_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                             adoDataRowEmp("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                             adoDataRowEmp("employee_num") = mEmpLogin.no
@@ -1252,7 +1253,7 @@ Public Class CathayBabyCare
                     adoDaEmp.Fill(adoDsEmp, "employee_t")
                     adoDaEmp.UpdateCommand = adoCbEmp.GetUpdateCommand
                     adoDataRowEmp = adoDsEmp.Tables("employee_t").Rows(0)
-                    adoDataRowEmp("password") = encode(mEmp.employee_sn)
+                    adoDataRowEmp("password") = Encrypt(mEmp.employee_sn)
                     adoDataRowEmp("description") = "恢復密碼初始值"
                     adoDataRowEmp("modify_t") = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")
                     adoDaEmp.Update(adoDsEmp.Tables("employee_t"))
@@ -4051,6 +4052,7 @@ Public Class CathayBabyCare
         Dim mReturn As New GetReturnSatusModel
         Dim sSql As String
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -4468,8 +4470,8 @@ Public Class CathayBabyCare
 
                     sApp_url = smAppDomain
                     sArcode_url = smBabyDomain
-                    sApp_url = sApp_url & "roomno=" + encode(room_no) + "&mama=" + encode(mamaId)
-                    sArcode_url = sArcode_url & "mama=" + encode(mama_id)
+                    sApp_url = sApp_url & "roomno=" + Encrypt(room_no) + "&mama=" + Encrypt(mamaId)
+                    sArcode_url = sArcode_url & "mama=" + Encrypt(mama_id)
 
                     adoDaCustomer.InsertCommand = adoCbCustomer.GetInsertCommand()
                     adoDataRowCustomer = adoDsCustomer.Tables("customer_mama_t").NewRow
@@ -4813,6 +4815,7 @@ Public Class CathayBabyCare
         Dim mReturn As New GetReturnSatusModel
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim mMessage As New messagecode_t
 
         Try
@@ -5041,8 +5044,8 @@ Public Class CathayBabyCare
 
                     sApp_url = smAppDomain
                     sArcode_url = smBabyDomain
-                    sApp_url = sApp_url & "roomno=" + encode(mSetRoomCustomer.room_no) + "&mama=" + encode(mSetRoomCustomer.id_card_no)
-                    sArcode_url = sArcode_url & "mama=" + encode(mSetRoomCustomer.id_card_no)
+                    sApp_url = sApp_url & "roomno=" + Encrypt(mSetRoomCustomer.room_no) + "&mama=" + Encrypt(mSetRoomCustomer.id_card_no)
+                    sArcode_url = sArcode_url & "mama=" + Encrypt(mSetRoomCustomer.id_card_no)
                     Dim sCustomerReturn As String = ""
                     If smForeignMode <> "DEV" Then
                         Call SetUrl(smForeignUrl, mSetRoomCustomer.id_card_no, sApp_url, sArcode_url, "valid", sCustomerReturn)
@@ -5204,6 +5207,7 @@ Public Class CathayBabyCare
     Public Function C_09B_SetRoomCompanion(sJsonString As String) As String
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -5852,6 +5856,7 @@ Public Class CathayBabyCare
         '公區門禁及媽媽房設定
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim sSql As String = ""
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
@@ -5937,6 +5942,7 @@ Public Class CathayBabyCare
                                             If GetAccessCtlListData(adoConnection, adoAccess_CtlDataSet.Tables("access_ctl_permission_t").Rows(ni)("access_ctl_list_no"), mAccessCtlList) Then
                                                 If mAccessCtlList.type = 0 And mAccessCtlList.status = 1 Then
                                                     '門禁卡號寫入讀卡機
+
                                                     If wsWeakControl.E06_DelAllAccessControlMachineCardContent(mAccessCtlList.ip_address, 1621, nCardSerial.ToString, "00000", "00000", "0").bReturnFlag = False Then
                                                         adoConnection.Close()
                                                         adoConnection.Dispose()
@@ -6129,6 +6135,7 @@ Public Class CathayBabyCare
         Dim sSql As String = ""
         Dim bFlag As Boolean
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -6378,6 +6385,7 @@ Public Class CathayBabyCare
         Dim bFlag As Boolean
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim mMessage As New messagecode_t
 
         Try
@@ -6502,8 +6510,8 @@ Public Class CathayBabyCare
                     Dim sArcode_url As String = ""
                     sApp_url = smAppDomain
                     sArcode_url = smBabyDomain
-                    sApp_url = sApp_url & "roomno=" + encode(new_room_no) + "&mama=" + encode(mama_id)
-                    sArcode_url = sArcode_url & "mama=" + encode(mama_id)
+                    sApp_url = sApp_url & "roomno=" + Encrypt(new_room_no) + "&mama=" + Encrypt(mama_id)
+                    sArcode_url = sArcode_url & "mama=" + Encrypt(mama_id)
                     adoDaCustomerA.InsertCommand = adoCbCustomerA.GetInsertCommand()
                     adoDataRowCustomerA = adoDsCustomerA.Tables("customer_mama_t").NewRow
                     adoDataRowCustomerA("room_list_no") = mNewRoom.no
@@ -7600,6 +7608,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderDetect As New GetReaderDetectModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -7701,6 +7710,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim mMessage As New messagecode_t
 
         Try
@@ -9977,6 +9987,7 @@ Public Class CathayBabyCare
     Public Function I_02_SetAppRoomLight(sJsonString As String) As String
         Dim mReturn As New GetReturnSatusModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -10015,8 +10026,8 @@ Public Class CathayBabyCare
                 '取得編輯資料
                 Dim mSetRoomLight As New SetAPPRoomLightModel
                 mSetRoomLight.operatemode = objJoson("operatemode")
-                'mSetRoomLight.room_no = decode(objJoson("room_no"))
-                'mSetRoomLight.mama_id = decode(objJoson("mama_id"))
+                'mSetRoomLight.room_no = Decrypt(objJoson("room_no"))
+                'mSetRoomLight.mama_id = Decrypt(objJoson("mama_id"))
                 mSetRoomLight.room_no = objJoson("room_no")
                 mSetRoomLight.mama_id = objJoson("mama_id")
                 mSetRoomLight.roomstatus_code = objJoson("roomstatus_code")
@@ -10415,7 +10426,7 @@ Public Class CathayBabyCare
                                                 .temperature = mBabyList(nk).temperature,
                                                 .weight = mBabyList(nk).weight,
                                                 .jaundice = mBabyList(nk).jaundice,
-                                                .babycamera = smTranCodeDomain & mRtsp.no  '.babycamera = mRtsp.camws
+                                                .babycamera = smTranCodeDomain & mRtsp.aescode  '.babycamera = mRtsp.camws
                                                 })
                                     End If
                                 Next
@@ -10442,7 +10453,7 @@ Public Class CathayBabyCare
                                                 .temperature = "",
                                                 .weight = "",
                                                 .jaundice = "",
-                                                .babycamera = smTranCodeDomain & mRtsp.no  '.babycamera = mRtsp.camws
+                                                .babycamera = smTranCodeDomain & mRtsp.aescode '.babycamera = mRtsp.camws
                                                 })
                             Next
                         End If
@@ -10488,7 +10499,7 @@ Public Class CathayBabyCare
                                             .temperature = "",
                                             .weight = "",
                                             .jaundice = "",
-                                            .babycamera = smTranCodeDomain & mRtsp.no  '.babycamera = mRtsp.camws
+                                            .babycamera = smTranCodeDomain & mRtsp.aescode '.babycamera = mRtsp.camws
                                             })
                         Next
                         '新增備註
@@ -10530,7 +10541,7 @@ Public Class CathayBabyCare
                                         .temperature = "",
                                         .weight = "",
                                         .jaundice = "",
-                                        .babycamera = smTranCodeDomain & mRtsp.no  '.babycamera = mRtsp.camws
+                                        .babycamera = smTranCodeDomain & mRtsp.aescode  '.babycamera = mRtsp.camws
                                         })
                     Next
                     '新增備註
@@ -10588,7 +10599,7 @@ Public Class CathayBabyCare
                 Call WriteLogFile(smLogFilePath, "[I_04_Decode]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             Else
-                mReturn.decode = decode(encode)
+                mReturn.decode = Decrypt(encode)
                 Call WriteLogFile(smLogFilePath, "[I_04_Decode]" & "step2." & "[Output] :" & JsonConvert.SerializeObject(mReturn))
                 Return JsonConvert.SerializeObject(mReturn)
             End If
@@ -10624,7 +10635,7 @@ Public Class CathayBabyCare
             adoConnection.ConnectionString = DbConString(smDbIP)
             adoConnection.Open()
             If adoConnection.State = ConnectionState.Open Then '開啟資料庫
-                mama_id = decode(mama_id)
+                mama_id = Decrypt(mama_id)
                 Dim mMamaChk As New customer_mama_t
                 If String.IsNullOrEmpty(mama_id) Then
                     adoConnection.Close()
@@ -10710,8 +10721,8 @@ Public Class CathayBabyCare
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
-                                    Dim sMamaId As String = encode(mama_id.Trim)
-                                    Dim sRoomno As String = encode(mRoom.room_no)
+                                    Dim sMamaId As String = Encrypt(mama_id.Trim)
+                                    Dim sRoomno As String = Encrypt(mRoom.room_no)
                                     sUrl = sUrl & "roomno=" & sRoomno & "&mama=" & sMamaId
                                     '取得寶寶資料
                                     adoConnection.Close()
@@ -10751,8 +10762,8 @@ Public Class CathayBabyCare
                                     Dim sRoomListno As Int32 = mMama.room_list_no
                                     Dim mRoom As New room_list_t
                                     Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
-                                    Dim sMamaId As String = encode(mama_id.Trim)
-                                    Dim sRoomno As String = encode(mRoom.room_no)
+                                    Dim sMamaId As String = Encrypt(mama_id.Trim)
+                                    Dim sRoomno As String = Encrypt(mRoom.room_no)
                                     sUrl = sUrl & "roomno=" & sRoomno & "&mama=" & sMamaId
                                     '取得寶寶資料
                                     adoConnection.Close()
@@ -10794,8 +10805,8 @@ Public Class CathayBabyCare
                                 Dim sRoomListno As Int32 = mMama.room_list_no
                                 Dim mRoom As New room_list_t
                                 Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
-                                Dim sMamaId As String = encode(mama_id.Trim)
-                                Dim sRoomno As String = encode(mRoom.room_no)
+                                Dim sMamaId As String = Encrypt(mama_id.Trim)
+                                Dim sRoomno As String = Encrypt(mRoom.room_no)
                                 sUrl = sUrl & "roomno=" & sRoomno & "&mama=" & sMamaId
                                 '取得寶寶資料
                                 adoConnection.Close()
@@ -10836,8 +10847,8 @@ Public Class CathayBabyCare
                             Dim sRoomListno As Int32 = mMama.room_list_no
                             Dim mRoom As New room_list_t
                             Dim nbFlag As Boolean = GetRoom(adoConnection, sRoomListno, mRoom)
-                            Dim sMamaId As String = encode(mama_id.Trim)
-                            Dim sRoomno As String = encode(mRoom.room_no)
+                            Dim sMamaId As String = Encrypt(mama_id.Trim)
+                            Dim sRoomno As String = Encrypt(mRoom.room_no)
                             sUrl = sUrl & "roomno=" & sRoomno & "&mama=" & sMamaId
                             '取得寶寶資料
                             adoConnection.Close()
@@ -10907,7 +10918,7 @@ Public Class CathayBabyCare
                 adoConnection.ConnectionString = DbConString(smDbIP)
                 adoConnection.Open()
                 If adoConnection.State = ConnectionState.Open Then '開啟資料庫
-                    mama_id = decode(mama_id)
+                    mama_id = Decrypt(mama_id)
                     Dim mMamaChk As New customer_mama_t
                     If GetCustomerMamaByAPP(adoConnection, mama_id, mMamaChk) = False Then
                         adoConnection.Close()
@@ -11336,8 +11347,8 @@ Public Class CathayBabyCare
         Dim mMessage As New messagecode_t
 
         Try
-            room_no = decode(room_no)
-            mama_id = decode(mama_id)
+            room_no = Decrypt(room_no)
+            mama_id = Decrypt(mama_id)
             Dim sUserHostIP As String = HttpContext.Current.Request.UserHostAddress
             'Dim sUserHostIP As String = HttpContext.Current.Request.ServerVariables("HTTP_X_FORWARDED_FOR")
             Call WriteLogFile(smLogFilePath, "[I_11_GetAppRoomLight]" & "step1." & "[Input] :" & sUserHostIP & ";" & "room_no:" & room_no & ";" & "mama_id:" & mama_id)
@@ -11497,6 +11508,7 @@ Public Class CathayBabyCare
     Public Function I_12_SetAppRoomLight(sJsonString As String) As String
         Dim mReturn As New GetAPPRoomLightModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -11535,10 +11547,10 @@ Public Class CathayBabyCare
                 '取得編輯資料
                 Dim mSetRoomLight As New SetAPPRoomLightModel
                 mSetRoomLight.operatemode = objJoson("operatemode")
-                'mSetRoomLight.room_no = decode(objJoson("room_no"))
-                'mSetRoomLight.mama_id = decode(objJoson("mama_id"))
-                mSetRoomLight.room_no = decode(objJoson("room_no"))
-                mSetRoomLight.mama_id = decode(objJoson("mama_id"))
+                'mSetRoomLight.room_no = Decrypt(objJoson("room_no"))
+                'mSetRoomLight.mama_id = Decrypt(objJoson("mama_id"))
+                mSetRoomLight.room_no = Decrypt(objJoson("room_no"))
+                mSetRoomLight.mama_id = Decrypt(objJoson("mama_id"))
                 mSetRoomLight.roomstatus_code = objJoson("roomstatus_code")
                 mSetRoomLight.status = objJoson("status")
                 adoConnection.ConnectionString = DbConString(smDbIP)
@@ -11828,6 +11840,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12120,6 +12133,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12181,6 +12195,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12244,6 +12259,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12296,6 +12312,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12347,6 +12364,7 @@ Public Class CathayBabyCare
         Dim sSql As String = "" 'SQL 語法
         Dim sSqlWhere As String = ""
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -12366,7 +12384,7 @@ Public Class CathayBabyCare
                 adoDaReader.UpdateCommand = adoCbReader.GetUpdateCommand
                 For ni = 0 To nReaderCnt - 1
                     adoDataRowEmp = adoDsReader.Tables("employee_t").Rows(ni)
-                    adoDataRowEmp("password") = encode(adoDataRowEmp("password"))
+                    adoDataRowEmp("password") = Encrypt(adoDataRowEmp("password"))
                 Next
                 adoDaReader.Update(adoDsReader.Tables("employee_t"))
                 adoDsReader.Tables("employee_t").AcceptChanges()
@@ -14514,6 +14532,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 
@@ -14584,6 +14603,7 @@ Public Class CathayBabyCare
         Dim sSqlWhere As String = ""
         Dim mReaderOpen As New SetReaderOpenModel
         Dim wsWeakControl As New WeakControl.CathayWeakControl()
+        Dim wsMachineControl As New MachineControl.MachineControlService()
         Dim adoConnection As New MySqlConnector.MySqlConnection
         Dim mMessage As New messagecode_t
 

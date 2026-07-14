@@ -127,10 +127,34 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="CathayBabyCare.asmx" />
+    <Content Include="Web References\MachineControl\DoorCardInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MachineControl\EnvironmentalInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MachineControl\EventLogInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <None Include="Web References\MachineControl\MachineControlService.wsdl" />
+    <Content Include="Web References\MachineControl\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.vb</LastGenOutput>
+    </Content>
+    <Content Include="Web References\MachineControl\ResultInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MachineControl\ReturnInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
+    <Content Include="Web References\MachineControl\UserInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </Content>
     <None Include="Web References\WeakControl\CathayWeakControl.disco" />
     <None Include="Web References\WebRtspA\IoTControl.disco" />
     <None Include="Web References\WebRtspB\IoTControl.disco" />
     <None Include="Web References\WebRtspC\IoTControl.disco" />
+    <None Include="Web References\MachineControl\MachineControlService.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -162,6 +186,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Web References\MachineControl\Reference.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
     </Compile>
     <Compile Include="Web References\WeakControl\Reference.vb">
       <AutoGen>True</AutoGen>
@@ -298,6 +327,17 @@
       </CachedDynamicPropName>
       <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>prjBayaCareContral_WebRtspC_IoTControl</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://localhost:44305/MachineControlService.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\MachineControl\</RelPath>
+      <UpdateFromURL>https://localhost:44305/MachineControlService.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>MySettings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>prjBayaCareContral_MachineControl_MachineControlService</CachedSettingsPropName>
     </WebReferenceUrl>
   </ItemGroup>
   <PropertyGroup>

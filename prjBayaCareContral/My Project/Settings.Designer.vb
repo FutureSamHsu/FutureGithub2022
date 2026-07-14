@@ -57,7 +57,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("http://api.future-center.com.tw/CathayWeakControl.asmx")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("http://10.1.1.8/WEAK/CathayWeakControl.asmx")>  _
         Public ReadOnly Property prjBayaCareContral_WeakControl_CathayWeakControl() As String
             Get
                 Return CType(Me("prjBayaCareContral_WeakControl_CathayWeakControl"),String)
@@ -67,7 +67,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("http://api.future-center.com.tw/WEBIOT/IoTControl.asmx")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("http://10.1.1.8/WEBIOT/IoTControl.asmx")>  _
         Public ReadOnly Property prjBayaCareContral_WebRtspA_IoTControl() As String
             Get
                 Return CType(Me("prjBayaCareContral_WebRtspA_IoTControl"),String)
@@ -77,7 +77,7 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("http://api.future-center.com.tw/WEBIOTB/IoTControl.asmx")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("http://10.1.1.8/WEBIOTB/IoTControl.asmx")>  _
         Public ReadOnly Property prjBayaCareContral_WebRtspB_IoTControl() As String
             Get
                 Return CType(Me("prjBayaCareContral_WebRtspB_IoTControl"),String)
@@ -87,10 +87,20 @@ Namespace My
         <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
          Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("http://api.future-center.com.tw/WEBIOTC/IoTControl.asmx")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("http://10.1.1.8/WEBIOTC/IoTControl.asmx")>  _
         Public ReadOnly Property prjBayaCareContral_WebRtspC_IoTControl() As String
             Get
                 Return CType(Me("prjBayaCareContral_WebRtspC_IoTControl"),String)
+            End Get
+        End Property
+        
+        <Global.System.Configuration.ApplicationScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.SpecialSettingAttribute(Global.System.Configuration.SpecialSetting.WebServiceUrl),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("https://localhost:44305/MachineControlService.asmx")>  _
+        Public ReadOnly Property prjBayaCareContral_MachineControl_MachineControlService() As String
+            Get
+                Return CType(Me("prjBayaCareContral_MachineControl_MachineControlService"),String)
             End Get
         End Property
     End Class

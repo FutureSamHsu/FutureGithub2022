@@ -209,7 +209,7 @@ Public Class room_rtsp_t
     Public Property status As Int32
     Public Property camip As String
     Public Property camws As String
-
+    Public Property aescode As String
 End Class
 Public Class material_t
     Public Property no As Int32

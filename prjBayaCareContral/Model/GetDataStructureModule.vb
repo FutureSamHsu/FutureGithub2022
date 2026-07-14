@@ -2035,6 +2035,7 @@
                 tBuf.status = adoDataSet.Tables("TmpCode").Rows(0)("status")
                 tBuf.camip = adoDataSet.Tables("TmpCode").Rows(0)("camip")
                 tBuf.camws = adoDataSet.Tables("TmpCode").Rows(0)("camws")
+                tBuf.aescode = adoDataSet.Tables("TmpCode").Rows(0)("aescode")
                 adoDataSet.Dispose()
                 adoAdapter.Dispose()
                 adoDataSet = Nothing
